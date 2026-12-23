@@ -90,6 +90,7 @@ public class MathGameScript : MonoBehaviour
 	private void Start()
 	{
 		gc.ActivateLearningGame();
+		playerAnswer.shouldHideSoftKeyboard = true;
 		if (gc.notebooks == 1)
 		{
 			QueueAudio(bal_intro);

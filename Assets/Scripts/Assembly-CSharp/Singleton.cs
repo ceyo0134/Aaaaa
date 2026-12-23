@@ -28,15 +28,6 @@ public class Singleton<T> : MonoBehaviour where T : Component
 
 	public static bool Exist => instance != null;
 
-	[RuntimeInitializeOnLoadMethod]
-	private static void Init()
-	{
-		Application.quitting += delegate
-		{
-			isApplicationQuitting = true;
-		};
-	}
-
 	protected virtual void Awake()
 	{
 		isApplicationQuitting = false;
@@ -51,6 +42,12 @@ public class Singleton<T> : MonoBehaviour where T : Component
 		{
 			Object.DontDestroyOnLoad(base.gameObject);
 		}
+	}
+
+	// IL2CPP generic sinifta RuntimeInitializeOnLoadMethod calistiramiyor.
+	protected virtual void OnApplicationQuit()
+	{
+		isApplicationQuitting = true;
 	}
 
 	protected virtual void OnDestroy()

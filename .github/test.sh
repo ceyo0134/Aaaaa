@@ -1,7 +1,7 @@
 #!/bin/bash
 # APK'yi emulatorde acar, ekran goruntusu ve kayit toplar.
 mkdir -p shots
-adb shell wm size 1080x2400
+adb shell wm size 1080x2400; adb shell wm density 420; sleep 5
 adb install -r app.apk || exit 1
 adb logcat -c
 adb shell monkey -p com.ceyo.lankelevurmayin -c android.intent.category.LAUNCHER 1

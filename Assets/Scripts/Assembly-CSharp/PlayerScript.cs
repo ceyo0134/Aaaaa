@@ -148,6 +148,12 @@ public class PlayerScript : MonoBehaviour
 		{
 			vector2 = base.transform.right;
 		}
+		Vector2 stick = MobileInput.Stick;
+		if (stick.sqrMagnitude > 0.04f)
+		{
+			vector = base.transform.forward * stick.y;
+			vector2 = base.transform.right * stick.x;
+		}
 		if (stamina > 0f)
 		{
 			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))

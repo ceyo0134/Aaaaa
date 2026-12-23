@@ -9,14 +9,14 @@ Sprite:
   m_Name: HEEEH0019
   m_Rect:
     serializedVersion: 2
-    x: 112.07612
-    y: 91.02675
-    width: 114.89713
-    height: 200.92192
-  m_Offset: {x: 30.475317, y: -41.48771}
+    x: 0
+    y: 0
+    width: 400
+    height: 300
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.76524, y: 0.29351327}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 112.07612
-      y: 91.02675
-      width: 114.89713
-      height: 200.92192
-    textureRectOffset: {x: 0, y: 0}
+      x: 112.076118
+      y: 91.026749
+      width: 114.897133
+      height: 200.921921
+    textureRectOffset: {x: 112.076118, y: 91.026749}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 200, z: 100, w: 150}

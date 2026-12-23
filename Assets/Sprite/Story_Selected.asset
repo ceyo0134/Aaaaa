@@ -9,14 +9,14 @@ Sprite:
   m_Name: Story_Selected
   m_Rect:
     serializedVersion: 2
-    x: 4.0761204
-    y: 3.0761204
-    width: 246.84775
-    height: 238.84775
-  m_Offset: {x: 384.5, y: 5.500005}
+    x: 0
+    y: 0
+    width: 1024
+    height: 256
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 2.0576403, y: 0.52302724}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 4.0761204
-      y: 3.0761204
-      width: 246.84775
-      height: 238.84775
-    textureRectOffset: {x: 0, y: 0}
+      x: 4.07612
+      y: 3.07612
+      width: 246.847748
+      height: 238.847748
+    textureRectOffset: {x: 4.07612, y: 3.07612}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 512, z: 100, w: 128}

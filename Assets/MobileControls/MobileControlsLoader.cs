@@ -34,6 +34,8 @@ public static class MobileControlsLoader
 			return;
 		}
 		GameObject rig = Object.Instantiate(prefab);
+		rig.AddComponent<MobileControlsVisibility>();
+		Debug.Log("Mobil kontroller eklendi");
 		foreach (ItemImageScript image in rig.GetComponentsInChildren<ItemImageScript>(true))
 		{
 			image.gs = game;

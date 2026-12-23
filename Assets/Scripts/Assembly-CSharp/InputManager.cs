@@ -47,7 +47,7 @@ public class InputManager : Singleton<InputManager>
 		{
 			if (KeyboardMapping.TryGetValue((InputAction)i, out var value))
 			{
-				bool flag = (value.primaryKey != KeyCode.None && GetKeyState(value.primaryKey)) || (value.secondaryKey != KeyCode.None && GetKeyState(value.secondaryKey));
+				bool flag = (value.primaryKey != KeyCode.None && GetKeyState(value.primaryKey)) || (value.secondaryKey != KeyCode.None && GetKeyState(value.secondaryKey)) || MobileInput.GetAction((InputAction)i);
 				currentKeyStates[i] = flag;
 			}
 		}
