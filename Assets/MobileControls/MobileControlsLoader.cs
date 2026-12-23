@@ -1,0 +1,38 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// Oyun sahnesi açılınca dokunmatik kontrolleri ekler. Sahne dosyalarına dokunmaz.
+public static class MobileControlsLoader
+{
+	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+	private static void Init()
+	{
+		SceneManager.sceneLoaded += OnSceneLoaded;
+	}
+
+	private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+	{
+		GameControllerScript game = Object.FindObjectOfType<GameControllerScript>();
+		if (game == null)
+		{
+			return;
+		}
+		GameObject prefab = Resources.Load<GameObject>("CF2-Rig");
+		if (prefab == null)
+		{
+			Debug.LogError("CF2-Rig bulunamadi");
+			return;
+		}
+		GameObject rig = Object.Instantiate(prefab);
+		foreach (ItemImageScript image in rig.GetComponentsInChildren<ItemImageScript>(true))
+		{
+			image.gs = game;
+			Button button = image.GetComponent<Button>();
+			if (button != null)
+			{
+				button.onClick.AddListener(game.UseItem);
+			}
+		}
+	}
+}

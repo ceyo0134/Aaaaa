@@ -1,0 +1,97 @@
+name: APK Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Disk alanı aç
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          tool-cache: false
+
+      - uses: actions/checkout@v4
+
+      - name: Hazır lisans var mı?
+        run: |
+          if [ -n "${{ secrets.UNITY_LICENSE }}" ]; then echo "HAVE_ULF=1" >> "$GITHUB_ENV"; fi
+
+      - name: Unity Hub kur
+        if: env.HAVE_ULF != '1'
+        run: |
+          wget -qO - https://hub.unity3d.com/linux/keys/public | gpg --dearmor | sudo tee /usr/share/keyrings/Unity_Technologies_ApS.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/Unity_Technologies_ApS.gpg] https://hub.unity3d.com/linux/repos/deb stable main" | sudo tee /etc/apt/sources.list.d/unityhub.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unityhub
+
+      - name: Unity lisansını al (ULF)
+        if: env.HAVE_ULF != '1'
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          L=$(dpkg -L unityhub | grep -E '/Unity\.Licensing\.Client$' | head -1)
+          echo "Licensing Client: $L"
+          set +e
+          "$L" --activate-ulf --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" 2>&1 | cat
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then
+            echo "activate-ulf başarısız ($rc), --activate-all --include-personal deneniyor"
+            "$L" --activate-all --include-personal --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" 2>&1 | cat
+          fi
+          set -e
+          ULF=$(find "$HOME/.local/share/unity3d" /usr/share/unity3d -name 'Unity_lic.ulf' 2>/dev/null | head -1)
+          echo "ULF: ${ULF:-YOK}"
+          tail -40 "$HOME/.config/unity3d/Unity/Unity.Licensing.Client.log" 2>/dev/null || true
+          [ -n "$ULF" ] || { echo "Lisans dosyası oluşmadı"; exit 1; }
+          grep -o '<Feature [^/]*/>' "$ULF" | head -3 || true
+          grep -o 'StartDate Value="[^"]*\|StopDate Value="[^"]*' "$ULF" || true
+          { echo 'UNITY_LICENSE<<ULF_EOF'; cat "$ULF"; echo; echo 'ULF_EOF'; } >> "$GITHUB_ENV"
+
+      - name: Library önbelleği
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-Android-
+
+      - name: Unity ile APK derle
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ env.UNITY_LICENSE || secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.62f3
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildName: LAN_KELE_VURMAYIN
+          versioning: None
+
+      - name: APK'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: LAN_KELE_VURMAYIN-apk
+          path: build/Android/*.apk
+          if-no-files-found: error
+
+      - name: APK'yı Release olarak yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          sudo cp build/Android/LAN_KELE_VURMAYIN.apk LAN_KELE_VURMAYIN.apk
+          gh release create "$TAG" LAN_KELE_VURMAYIN.apk --repo "${{ github.repository }}" --title "LAN_KELE_VURMAYIN APK #${{ github.run_number }}" --notes "LAN KELE VURMAYIN + mobil kontroller. Doğrudan indir: LAN_KELE_VURMAYIN.apk" --latest
+          echo "İndirme: https://github.com/${{ github.repository }}/releases/latest/download/LAN_KELE_VURMAYIN.apk"
