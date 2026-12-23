@@ -67,6 +67,9 @@ jobs:
           key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-Android-
 
+      - name: Gercek TMP shader'larini koy
+        run: python3 .github/fix_shaders.py
+
       - name: Unity ile APK derle
         uses: game-ci/unity-builder@v4
         env:

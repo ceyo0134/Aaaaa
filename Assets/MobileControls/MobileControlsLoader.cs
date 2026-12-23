@@ -13,6 +13,15 @@ public static class MobileControlsLoader
 
 	private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 	{
+		// Genis telefon ekraninda menu ve yazilar tasmasin.
+		foreach (CanvasScaler scaler in Resources.FindObjectsOfTypeAll<CanvasScaler>())
+		{
+			if (scaler.gameObject.scene.IsValid() && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
+			{
+				scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+			}
+		}
+
 		GameControllerScript game = Object.FindObjectOfType<GameControllerScript>();
 		if (game == null)
 		{
