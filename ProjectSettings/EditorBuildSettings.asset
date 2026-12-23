@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scene/Warning.unity
+    guid: 240bf93d0dc610640b2dd88029247948
+  - enabled: 1
+    path: Assets/Scene/MainMenu.unity
+    guid: def8592a1a070f042b6546464378e3ae
+  - enabled: 1
+    path: Assets/Scene/School.unity
+    guid: 02778db063e5ee846980944a550e48a8
+  - enabled: 1
+    path: Assets/Scene/GameOver.unity
+    guid: d699cde1486107d41991a5850a7ed015
+  - enabled: 1
+    path: Assets/Scene/Results.unity
+    guid: 4e8f9713637b8c14f96be066ecf9e94d
+  - enabled: 1
+    path: Assets/Scene/Secret.unity
+    guid: e186b5056bb5c7840ad196e4369dc8e9
+  - enabled: 1
+    path: Assets/Scene/TestRoom.unity
+    guid: 671b06db12f9d344cb93fce3065fb145
+  - enabled: 1
+    path: Assets/Scene/BunlarıGörün.unity
+    guid: b852141a2d0345acbd23c7220b7c9163
+  - enabled: 1
+    path: Assets/Scene/QuintupleCar.unity
+    guid: f3643c4a253d433c8fc8df6d7a135245
+  - enabled: 1
+    path: Assets/Scene/Kahretsin.unity
+    guid: 5def47316074458caa3f28e235c2d9a9
+  - enabled: 1
+    path: Assets/Scene/LongMod.unity
+    guid: 4a51870db190ad1418a2be5154dff8af
+  - enabled: 1
+    path: Assets/Scene/Zoinks.unity
+    guid: 5c07db8de61c460987a8c98749fef88e
+  - enabled: 1
+    path: Assets/Scene/İkiliBela.unity
+    guid: 1792548dc1f9491cb5ccea8d95a57312
+  - enabled: 1
+    path: Assets/Scene/Easy.unity
+    guid: 0c6936cea56f474184e6175f01015462
+  - enabled: 1
+    path: Assets/Scene/55Defter.unity
+    guid: 52b11c406557d05459cc38c632a213c8
+  - enabled: 1
+    path: Assets/Scene/ArabaKazasıKötüSon.unity
+    guid: 3f8a26d676a31704a87b4a66325b4c34
+  - enabled: 1
+    path: Assets/Scene/ArabaKazasıNormal.unity
+    guid: fad872a008886b547ad64b26911aee3d
+  - enabled: 1
+    path: Assets/Scene/BunlarıGörmeyin.unity
+    guid: 800d476145b380b4689f46625ed3ebca
+  - enabled: 1
+    path: Assets/Scene/Kahretmesin.unity
+    guid: b7c1b539b1154d208de02bd0cc2ae3a7
+  - enabled: 1
+    path: Assets/Scene/OlayBüyük.unity
+    guid: a72c25531723454ba02e9a5decfb8399
+  - enabled: 1
+    path: Assets/Scene/Dananina.unity
+    guid: 85789d192f4f49708830f14b437a7565
+  - enabled: 1
+    path: Assets/Scene/DefeMode.unity
+    guid: 5d187a2e12c7435ba21091ca614a7974
+  - enabled: 1
+    path: Assets/Scene/DokuzluMod.unity
+    guid: 0b41291b78d74fe7a63447948b48cc03
+  - enabled: 1
+    path: Assets/Scene/Karanlik.unity
+    guid: 3011011035c546ed8dbce396969af928
+  - enabled: 1
+    path: Assets/Scene/BGL.unity
+    guid: f13a8ca249a036046a32dd5e183f3603
+  - enabled: 1
+    path: Assets/Scene/ResultsBG.unity
+    guid: 37ce14d516435cb4e8ca4a81f029513c
+  - enabled: 1
+    path: Assets/Scene/ResultsBGM.unity
+    guid: 61a4dc7df8c0fd24fb3f496875302264
+  - enabled: 1
+    path: Assets/Scene/ResultsDF.unity
+    guid: 50481e5ded6afbe419725eb9122146e7
+  - enabled: 1
+    path: Assets/Scene/ResultsTT.unity
+    guid: 883e5176befe8e547bec0a232abdffa6
+  - enabled: 1
+    path: Assets/Scene/ResultsKHM.unity
+    guid: d5c603cbbd4a69d4fa090d7b4c406541
+  - enabled: 1
+    path: Assets/Scene/ÜçlüBela2.unity
+    guid: e6e2856aed0f4d5cb3353fc3ad67347c
+  - enabled: 1
+    path: Assets/Scene/ResultsDN.unity
+    guid: f4e70b574e3acbe40996e9b9db51a436
+  - enabled: 1
+    path: Assets/Scene/SwappedMode.unity
+    guid: 3419e7bc3fac406298d5fe6a2ff727be
+  - enabled: 1
+    path: Assets/Scene/ANGY.unity
+    guid: 2567c4ecdb1a4a0e824fc8cc69005505
+  - enabled: 1
+    path: Assets/Scene/Impossible.unity
+    guid: b1ff17e94a7f41eeb07c493ac8a6d5cf
+  - enabled: 1
+    path: Assets/Scene/Impossible2.unity
+    guid: a8355b6ecf4c4d5399cb6e8087c99590
+  - enabled: 1
+    path: Assets/Scene/Retro.unity
+    guid: 7ad9ade62ca64a3596a73ad454bae13a
+  - enabled: 1
+    path: Assets/Scene/ÜçlüBela.unity
+    guid: 28a3f27a12a14f3e85231dbd12df09bb
+  - enabled: 1
+    path: Assets/Scene/ExponentialMode.unity
+    guid: 3241abcca8d44b47bd69e9bc959a169c
+  - enabled: 1
+    path: Assets/Scene/55.unity
+    guid: 3aceac53151c45b9af209e90dfdcb8ec
+  - enabled: 1
+    path: Assets/Scene/İkiliBela2.unity
+    guid: 07cb914033334b358fc9f04c68c7c0ff
+  - enabled: 1
+    path: Assets/Scene/Easiest.unity
+    guid: d89169f7ce3d42d39282e6ba1dea350b
+  - enabled: 1
+    path: Assets/Scene/BunlarıBilin.unity
+    guid: bdbaefc5c8ed4e04ad0f23d1737107ff
+  - enabled: 1
+    path: Assets/Scene/K.unity
+    guid: cd073fb231414f088c4c94a010852bc5
+  - enabled: 1
+    path: Assets/Scene/ResultsBB.unity
+    guid: e8191ea3de69ff2458e65acb26eaacdc
+  - enabled: 1
+    path: Assets/Scene/ResultsImpossible.unity
+    guid: 455886d92d93535488baaf98fe7f63b2
+  - enabled: 1
+    path: Assets/Scene/ResultsBGL.unity
+    guid: fd79bc40aa6c36f44a1554af5fc617b3
+  - enabled: 1
+    path: Assets/Scene/ResultsŞMLB.unity
+    guid: b63b16ea46dbb454bade05cbc9a2a734
+  - enabled: 1
+    path: Assets/Scene/ŞakaMıLanBu.unity
+    guid: f410e114ad0448dfba3e081128c87bf3
+  - enabled: 1
+    path: Assets/Scene/İkiliBela3.unity
+    guid: e3003ecc3638464bbe5d838f03eb3f0d
+  - enabled: 1
+    path: Assets/Scene/QuadrupleTrouble.unity
+    guid: d074caea9b2441cf90f47627556e0907
+  m_configObjects: {}

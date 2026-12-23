@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1120 &112000000
+LightingDataAsset:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LightingData
+  m_Scene: {fileID: 102900000, guid: 02778db063e5ee846980944a550e48a8, type: 3}
+  m_Lightmaps: []
+  m_AOTextures: []
+  m_LightmapsCacheFiles: []
+  m_LightProbes: {fileID: 0}
+  m_LightmapsMode: 1
+  m_BakedAmbientProbeInLinear:
+    sh[ 0]: 0.009126228
+    sh[ 1]: 0.0016811267
+    sh[ 2]: 0.0012729093
+    sh[ 3]: -0.00034233395
+    sh[ 4]: -0.00051417085
+    sh[ 5]: 0.001853161
+    sh[ 6]: -0.0014700219
+    sh[ 7]: -0.00038517258
+    sh[ 8]: -0.00504951
+    sh[ 9]: 0.1747734
+    sh[10]: -0.003746584
+    sh[11]: -0.002861796
+    sh[12]: 0.00078808324
+    sh[13]: 0.0011763338
+    sh[14]: -0.0042275717
+    sh[15]: -0.03279344
+    sh[16]: 0.0008947046
+    sh[17]: -0.096931644
+    sh[18]: 0.28868732
+    sh[19]: -0.008085743
+    sh[20]: -0.0061593107
+    sh[21]: 0.0016773128
+    sh[22]: 0.0024616264
+    sh[23]: -0.009062365
+    sh[24]: -0.054417387
+    sh[25]: 0.0018856787
+    sh[26]: -0.16012952
+  m_LightmappedRendererData: []
+  m_LightmappedRendererDataIDs: []
+  m_EnlightenSceneMapping:
+    m_Renderers: []
+    m_Systems: []
+    m_Probesets: []
+    m_SystemAtlases: []
+    m_TerrainChunks: []
+  m_EnlightenSceneMappingRendererIDs: []
+  m_Lights:
+  - targetObject: 20789
+    targetPrefab: 0
+  - targetObject: 20790
+    targetPrefab: 0
+  - targetObject: 20791
+    targetPrefab: 0
+  - targetObject: 20792
+    targetPrefab: 0
+  m_LightBakingOutputs:
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  m_BakedReflectionProbeCubemapCacheFiles: []
+  m_BakedReflectionProbeCubemaps: []
+  m_BakedReflectionProbes: []
+  m_EnlightenData: 556e69747946530000000008352e782e7800323032322e332e3632663300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenDataVersion: 112

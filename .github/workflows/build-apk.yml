@@ -1,0 +1,139 @@
+name: Kahretsin APK Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [kahretsin]
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Disk alanı aç
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          tool-cache: false
+
+      - uses: actions/checkout@v4
+
+      - name: Hazır lisans var mı?
+        run: |
+          if [ -n "${{ secrets.UNITY_LICENSE }}" ]; then echo "HAVE_ULF=1" >> "$GITHUB_ENV"; fi
+
+      - name: Unity Hub kur
+        if: env.HAVE_ULF != '1'
+        run: |
+          wget -qO - https://hub.unity3d.com/linux/keys/public | gpg --dearmor | sudo tee /usr/share/keyrings/Unity_Technologies_ApS.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/Unity_Technologies_ApS.gpg] https://hub.unity3d.com/linux/repos/deb stable main" | sudo tee /etc/apt/sources.list.d/unityhub.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unityhub
+
+      - name: Unity lisansını al (ULF)
+        if: env.HAVE_ULF != '1'
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          L=$(dpkg -L unityhub | grep -E '/Unity\.Licensing\.Client$' | head -1)
+          echo "Licensing Client: $L"
+          set +e
+          "$L" --activate-ulf --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" 2>&1 | cat
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then
+            echo "activate-ulf başarısız ($rc), --activate-all --include-personal deneniyor"
+            "$L" --activate-all --include-personal --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" 2>&1 | cat
+          fi
+          set -e
+          ULF=$(find "$HOME/.local/share/unity3d" /usr/share/unity3d -name 'Unity_lic.ulf' 2>/dev/null | head -1)
+          echo "ULF: ${ULF:-YOK}"
+          tail -40 "$HOME/.config/unity3d/Unity/Unity.Licensing.Client.log" 2>/dev/null || true
+          [ -n "$ULF" ] || { echo "Lisans dosyası oluşmadı"; exit 1; }
+          grep -o '<Feature [^/]*/>' "$ULF" | head -3 || true
+          grep -o 'StartDate Value="[^"]*\|StopDate Value="[^"]*' "$ULF" || true
+          { echo 'UNITY_LICENSE<<ULF_EOF'; cat "$ULF"; echo; echo 'ULF_EOF'; } >> "$GITHUB_ENV"
+
+      - name: Library önbelleği
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Kahretsin-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-Kahretsin-
+
+      - name: Gercek TMP shader'larini koy
+        run: python3 .github/fix_shaders.py
+
+      - name: Unity ile APK derle
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ env.UNITY_LICENSE || secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.62f3
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildName: KAHRETSIN
+          versioning: None
+
+      - name: APK'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: KAHRETSIN-apk
+          path: build/Android/*.apk
+          if-no-files-found: error
+
+      - name: APK'yı Release olarak yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="kahretsin-${{ github.run_number }}"
+          sudo cp build/Android/KAHRETSIN.apk KAHRETSIN.apk
+          gh release create "$TAG" KAHRETSIN.apk --repo "${{ github.repository }}" --title "KAHRETSIN APK #${{ github.run_number }}" --notes "KAHRETSIN + mobil kontroller. Doğrudan indir: KAHRETSIN.apk" --target kahretsin --latest=false
+
+  test:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KAHRETSIN-apk
+      - run: mv KAHRETSIN.apk app.apk || mv */KAHRETSIN.apk app.apk
+      - name: KVM ac
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash .github/test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-goruntuleri
+          path: shots
+      - name: Sonuclari test-kahretsin dalina yaz
+        if: always()
+        run: |
+          cp -r shots /tmp/shots
+          cd /tmp/shots
+          git init -q -b test-kahretsin
+          git add -A
+          git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "Test sonucu"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-kahretsin
