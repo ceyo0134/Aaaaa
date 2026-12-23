@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: APK indir
@@ -35,3 +35,12 @@ jobs:
         with:
           name: test-goruntuleri
           path: shots
+      - name: Sonuclari test-sonuc dalina yaz
+        if: always()
+        run: |
+          cp -r shots /tmp/shots
+          cd /tmp/shots
+          git init -q -b test-sonuc
+          git add -A
+          git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "Test sonucu"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-sonuc
