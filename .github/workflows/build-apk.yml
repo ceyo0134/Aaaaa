@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [kahretsin]
+    paths: ['Assets/**', 'Packages/**', 'ProjectSettings/**', '.github/workflows/build-apk.yml', '.github/fix_shaders.py']
 
 permissions:
   contents: write

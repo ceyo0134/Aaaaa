@@ -9,5 +9,15 @@ adb logcat -c
 adb shell monkey -p com.ceyo.kahretsin -c android.intent.category.LAUNCHER 1
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 sleep 60; shot 01
+P=com.ceyo.kahretsin
+dondu() { ! adb logcat -d | grep -q "Unity   : MemoryManager"; }
+if dondu; then
+  echo "ILK ACILIS DONDU"; adb root; sleep 5
+  adb shell "debuggerd -b \$(pidof $P)" > shots/yigin1.txt 2>&1
+  adb logcat -d > shots/logcat-ilk.txt
+  adb shell am force-stop $P; sleep 3; adb logcat -c
+  adb shell monkey -p $P -c android.intent.category.LAUNCHER 1; sleep 75; shot 01
+  if dondu; then echo "IKINCI ACILIS DA DONDU"; adb shell "debuggerd -b \$(pidof $P)" > shots/yigin2.txt 2>&1; adb logcat -d > shots/logcat.txt; exit 0; fi
+fi
 source .github/test-steps.sh
 adb logcat -d > shots/logcat.txt
