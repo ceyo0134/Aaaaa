@@ -40214,7 +40214,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 7.6293945E-06}
-  m_SizeDelta: {x: 0, y: 647.15}
+  m_SizeDelta: {x: 0, y: 720}
   m_Pivot: {x: 0, y: 1}
 --- !u!224 &2667
 RectTransform:
@@ -58228,7 +58228,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CREDITS\n\nModun Yapımcısı: Vacant Guy\nKodlayan: Vacant Guy\nOkul Müziğini Yapan: Vacant Guy\nBu hayran modunu hazırlayan: WyattAccount2\n\n(Mobil sürümü filan gelmeyecek. Mobil sürümünü benden istemek emeğime saygısızlıktır. Tehdit ederseniz de kanalımdan gizlerim, ona göre.)\n\nArkaplan Müzikleri:\nKovalama Müziği: Revenant (Instrumental) (Kane Sucks, Coquers_ (ft. Juno Songs))\nBUNLARI GÖRÜN: Lawn Reality - MotherShips\nRetro Modu: Mauzer2137 - So Retro Mode\nRetro Modu Chase Müziği: Revenant (Aethos) (Intrumental) (Sandi)"
+  m_text: "CREDITS\n\nModun Yapımcısı: Vacant Guy\nKodlayan: Vacant Guy\nOkul Müziğini Yapan: Vacant Guy\nBu hayran modunu hazırlayan: WyattAccount2\nMobil Yapımcı: ceyo0134\n\n(Mobil sürümü filan gelmeyecek. Mobil sürümünü benden istemek emeğime saygısızlıktır. Tehdit ederseniz de kanalımdan gizlerim, ona göre.)\n(NAH EKLEDİ CEYO0134 moda mobil)\n\nArkaplan Müzikleri:\nKovalama Müziği: Revenant (Instrumental) (Kane Sucks, Coquers_ (ft. Juno Songs))\nBUNLARI GÖRÜN: Lawn Reality - MotherShips\nRetro Modu: Mauzer2137 - So Retro Mode\nRetro Modu Chase Müziği: Revenant (Aethos) (Intrumental) (Sandi)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: eca97d6f4bf5387479bc3e75f5de684e, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: b2b83267747159944a2a94cc536c7044, type: 2}
