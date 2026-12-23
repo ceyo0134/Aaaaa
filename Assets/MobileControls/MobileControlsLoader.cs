@@ -34,6 +34,21 @@ public static class MobileControlsLoader
 			}
 		}
 
+		// Sag taraftaki menu yazilari sol kenara bagli; genis ekranda karakterin ustune kaymasin diye sag kenara bagla.
+		if (scene.name == "MainMenu")
+		{
+			foreach (RectTransform rect in Resources.FindObjectsOfTypeAll<RectTransform>())
+			{
+				if (rect.gameObject.scene.IsValid() && rect.parent != null && rect.parent.name == "MainMenu" && rect.anchorMin.x == 0f && rect.anchorMax.x == 0f && rect.anchoredPosition.x > 600f)
+				{
+					Vector2 position = rect.anchoredPosition;
+					rect.anchorMin = new Vector2(1f, rect.anchorMin.y);
+					rect.anchorMax = new Vector2(1f, rect.anchorMax.y);
+					rect.anchoredPosition = new Vector2(position.x - 853.33f, position.y);
+				}
+			}
+		}
+
 		GameControllerScript game = Object.FindObjectOfType<GameControllerScript>();
 		if (game == null)
 		{

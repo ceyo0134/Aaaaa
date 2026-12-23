@@ -9,11 +9,11 @@ Sprite:
   m_Name: Kelbacak_Run0007
   m_Rect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 512
-    height: 512
-  m_Offset: {x: -25.54541, y: 27.590759}
+    x: 211.042908
+    y: 148.076126
+    width: 99.880981
+    height: 194.847763
+  m_Offset: {x: -4.9834, y: 10.499995}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
   m_Pivot: {x: 0.450107, y: 0.553888}
@@ -111,7 +111,7 @@ Sprite:
       y: 148.076126
       width: 99.880981
       height: 194.847763
-    textureRectOffset: {x: 211.042908, y: 148.076126}
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 256, z: 100, w: 256}

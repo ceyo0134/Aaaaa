@@ -9,11 +9,11 @@ Sprite:
   m_Name: 5x-5CAR
   m_Rect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1000
-    height: 562
-  m_Offset: {x: -1.001495, y: -6.074524}
+    x: 257.051331
+    y: 32.076122
+    width: 486.872559
+    height: 508.847778
+  m_Offset: {x: -0.487606, y: -5.500017}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
   m_Pivot: {x: 0.498998, y: 0.489191}
@@ -111,7 +111,7 @@ Sprite:
       y: 32.076122
       width: 486.872559
       height: 508.847778
-    textureRectOffset: {x: 257.051331, y: 32.076122}
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 500, z: 100, w: 281}

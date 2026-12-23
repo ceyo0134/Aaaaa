@@ -9,11 +9,11 @@ Sprite:
   m_Name: BunlarıGörmeyin0004
   m_Rect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 400
-    height: 300
-  m_Offset: {x: -11.274597, y: 33.33699}
+    x: 175.026749
+    y: 62.076122
+    width: 52.930344
+    height: 143.872559
+  m_Offset: {x: -1.491921, y: 15.987597}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
   m_Pivot: {x: 0.471813, y: 0.611123}
@@ -111,7 +111,7 @@ Sprite:
       y: 62.076122
       width: 52.930344
       height: 143.872559
-    textureRectOffset: {x: 175.026749, y: 62.076122}
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 200, z: 100, w: 150}

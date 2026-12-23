@@ -9,11 +9,11 @@ Sprite:
   m_Name: Kahretmesin
   m_Rect:
     serializedVersion: 2
-    x: 81.076118
+    x: 0
     y: 0
-    width: 185.847778
-    height: 538.923889
-  m_Offset: {x: -7.500009, y: 30.538059}
+    width: 333
+    height: 600
+  m_Offset: {x: -13.438431, y: 33.998932}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
   m_Pivot: {x: 0.459644, y: 0.556665}
@@ -111,7 +111,7 @@ Sprite:
       y: 0
       width: 185.847778
       height: 538.923889
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 81.076118, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 153.06157, z: 100, w: 333.99893}

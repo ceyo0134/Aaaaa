@@ -9,11 +9,11 @@ Sprite:
   m_Name: Controls
   m_Rect:
     serializedVersion: 2
-    x: 44.026752
-    y: 50.026752
-    width: 168.946503
-    height: 26.946499
-  m_Offset: {x: -0.5, y: 0.499998}
+    x: 0
+    y: 0
+    width: 256
+    height: 128
+  m_Offset: {x: -0.757637, y: 2.375069}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
   m_Pivot: {x: 0.49704, y: 0.518555}
@@ -111,7 +111,7 @@ Sprite:
       y: 50.026752
       width: 168.946503
       height: 26.946499
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 44.026752, y: 50.026752}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 127.24236, z: 100, w: 66.37507}

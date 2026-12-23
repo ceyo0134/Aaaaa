@@ -9,11 +9,11 @@ Sprite:
   m_Name: BunlarıGörün_Chase0000
   m_Rect:
     serializedVersion: 2
-    x: 169.026749
-    y: 46.076122
-    width: 59.946503
-    height: 147.897125
-  m_Offset: {x: 1.000001, y: 29.975311}
+    x: 0
+    y: 0
+    width: 400
+    height: 300
+  m_Offset: {x: 6.672623, y: 60.80304}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
   m_Pivot: {x: 0.516682, y: 0.702677}
@@ -111,7 +111,7 @@ Sprite:
       y: 46.076122
       width: 59.946503
       height: 147.897125
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 169.026749, y: 46.076122}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 206.67262, z: 100, w: 210.80304}
