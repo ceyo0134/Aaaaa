@@ -39,10 +39,19 @@ public static class MobileControlsLoader
 		foreach (ItemImageScript image in rig.GetComponentsInChildren<ItemImageScript>(true))
 		{
 			image.gs = game;
-			Button button = image.GetComponent<Button>();
+			// Button, resmin ust nesnesinde.
+			Button button = image.GetComponentInParent<Button>(true);
 			if (button != null)
 			{
-				button.onClick.AddListener(game.UseItem);
+				button.onClick.AddListener(delegate
+				{
+					Debug.Log("Esya dugmesi: yuva " + game.itemSelected + " esya " + game.item[game.itemSelected]);
+					game.UseItem();
+				});
+			}
+			else
+			{
+				Debug.LogError("Esya dugmesi bulunamadi");
 			}
 		}
 	}

@@ -11,3 +11,10 @@ tap 120 400; sleep 40; shot 04-oyun
 swipe 130 780 130 550 4000 & sleep 3; shot 05-yurume; wait
 sleep 1; shot 06-yurudu
 swipe 550 600 700 600 600; sleep 2; shot 07-dondu
+swipe 700 600 550 600 600; sleep 1
+tap 900 495; sleep 1; shot 08-esya-dugmesi
+tap 840 60; sleep 1; tap 900 495; sleep 1; shot 09-yuva2
+swipe 590 800 591 800 2500 & sleep 1; shot 10-ayna; wait
+tap 745 800; sleep 1
+swipe 130 780 130 550 4000 & sleep 3; shot 11-kosma; wait
+tap 700 270; sleep 3; shot 12-duraklat
