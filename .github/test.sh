@@ -2,7 +2,8 @@
 # APK'yi emulatorde acar, ekran goruntusu ve kayit toplar.
 mkdir -p shots
 adb shell wm size 1080x2400; adb shell wm density 420; sleep 5
-mkdir -p /tmp/apk && unzip -qo app.apk 'res/*' -d /tmp/apk; n=0; find /tmp/apk -path '*xxxhdpi*' -name '*.png' | while read f; do cp "$f" shots/ikon-$(basename "$f"); done
+mkdir -p /tmp/apk && unzip -qo app.apk 'res/*' -d /tmp/apk
+find /tmp/apk -type f -size +8k \( -name '*.png' -o -name '*.webp' \) | head -8 | while read f; do cp "$f" "shots/ikon-$(basename "$f")"; done
 adb install -r app.apk || exit 1
 adb logcat -c
 adb shell monkey -p com.ceyo.lankelevurmayin -c android.intent.category.LAUNCHER 1

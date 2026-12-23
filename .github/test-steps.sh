@@ -18,3 +18,6 @@ swipe 590 800 591 800 2500 & sleep 1; shot 10-ayna; wait
 tap 745 800; sleep 1
 swipe 130 780 130 550 4000 & sleep 3; shot 11-kosma; wait
 tap 700 270; sleep 3; shot 12-duraklat
+tap 335 630; sleep 25; shot 13-cikis
+tap 930 955; sleep 4; shot 14-menu2
+tap 500 567; sleep 4; shot 15-credits
