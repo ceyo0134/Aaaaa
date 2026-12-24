@@ -31,6 +31,17 @@ public static class MobileControlsLoader
 				{
 					continue;
 				}
+				if (rect.name == "Background2")
+				{
+					// Soldaki koyu menu seridi ekranin kenarina kadar uzasin; icindeki dugme yerinde kalsin.
+					const float extra = 200f;
+					rect.offsetMin -= new Vector2(extra, 0f);
+					foreach (RectTransform child in rect)
+					{
+						child.anchoredPosition += new Vector2(extra * 0.5f, 0f);
+					}
+					continue;
+				}
 				float shift = 0f;
 				if (rect.anchorMin.x == 0f && rect.anchoredPosition.x >= 100f)
 				{

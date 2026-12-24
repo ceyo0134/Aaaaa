@@ -9,9 +9,9 @@ key() { adb shell input keyevent $1; }
 F5=135; F6=136
 tap 500 500; sleep 20; shot 02-menu
 W48=$((W*480/H)); cx() { echo $(( 500 + $1 * 1000 / W48 )); }   # 480 yukseklikte merkeze gore x
-tap $(cx 45) 960; sleep 4; shot 03-menumenu
+tap 188 848; sleep 4; shot 03-menumenu
 tap 500 567; sleep 4; shot 04-credits
-tap 50 960; sleep 3; tap 500 960; sleep 3
+tap 50 960; sleep 3; shot 04b-credits-geri; tap 500 960; sleep 3
 tap $(cx -250) 400; sleep 5; shot 05-sayfa1
 tap $(cx 340) 802; sleep 4; shot 06-sayfa2
 tap $(cx 340) 802; sleep 4; shot 07-sayfa3
