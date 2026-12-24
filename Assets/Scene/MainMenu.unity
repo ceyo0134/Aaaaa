@@ -17077,7 +17077,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Zirvex Studio: Creator Mode\nMobil Yapımcı: ceyo0134\n\nOrginal Game Creator: mystman12\n\nWin Sound: Sculpturing Studioz\n\nThe person who inspired me: Vacant Guy\n\nEscape music: Vacant Guy\n\nBay Topalak and Parmi Lan O sound: DS_187"
+  m_text: "Zirvex Studio: Creator Mode\nMobil Yapimci: ceyo0134\n\nOrginal Game Creator: mystman12\n\nWin Sound: Sculpturing Studioz\n\nThe person who inspired me: Vacant Guy\n\nEscape music: Vacant Guy\n\nBay Topalak and Parmi Lan O sound: DS_187"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb71303125d98e74694a546592aa91b8, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 0278212900e17cb4caa2b3fbc198f091, type: 2}
