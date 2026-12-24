@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scene/Warning.unity
+    guid: 2052dfa36f5e47842862d64892ca11e1
+  - enabled: 1
+    path: Assets/Scene/MainMenu.unity
+    guid: 14af86f58578f36438aa1637a2237149
+  - enabled: 1
+    path: Assets/Scene/School.unity
+    guid: 02778db063e5ee846980944a550e48a8
+  - enabled: 1
+    path: Assets/Scene/GameOver.unity
+    guid: fad4fb38b1b4c6f4387ee80c680d0d54
+  - enabled: 1
+    path: Assets/Scene/Secret.unity
+    guid: e2263d49100350a49a9e8d8312d593c8
+  - enabled: 1
+    path: Assets/Scene/TestRoom.unity
+    guid: cb7d0666ebe047144afb3a67ba6925e9
+  - enabled: 1
+    path: Assets/Scene/pembemod.unity
+    guid: 560cea2b6764411badb86d3d8ed5103b
+  - enabled: 1
+    path: Assets/Scene/2libela.unity
+    guid: b44aa5de97d8497486c6d755601891df
+  - enabled: 1
+    path: Assets/Scene/easy.unity
+    guid: b09132fbf60743c884bec25729c93088
+  - enabled: 1
+    path: Assets/Scene/Schoo3.unity
+    guid: 08cd39ce07fd4bb2b9a949f92a9ba45e
+  - enabled: 1
+    path: Assets/Scene/gor.unity
+    guid: 7b7ab70f4d4c4cff992f176a68dcd415
+  m_configObjects: {}
