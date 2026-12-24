@@ -17,6 +17,7 @@ tap 950 904; sleep 4; shot 05-credits2
 tap 500 470; sleep 12; shot 06-link; key 4; sleep 2
 adb shell am start -n com.ceyo.needion/com.unity3d.player.UnityPlayerActivity; sleep 5; shot 07-geri-dondu
 tap 40 87; sleep 4
+tap 500 950; sleep 4
 tap 500 950; sleep 4; shot 08-sayfa1
 tap 960 835; sleep 4; shot 09-sayfa2
 tap $(cx 381) 835; sleep 4; shot 10-sayfa3

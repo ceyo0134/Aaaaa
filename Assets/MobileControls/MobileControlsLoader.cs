@@ -38,6 +38,15 @@ public static class MobileControlsLoader
 				{
 					continue;
 				}
+				if (rect.name == "Credits" && rect.sizeDelta.x > 850f)
+				{
+					// Credits arka plani ekranin tamamini kaplasin.
+					rect.anchorMin = Vector2.zero;
+					rect.anchorMax = Vector2.one;
+					rect.offsetMin = Vector2.zero;
+					rect.offsetMax = Vector2.zero;
+					continue;
+				}
 				float shift = 0f;
 				float center = rect.anchoredPosition.x + (0.5f - rect.pivot.x) * rect.sizeDelta.x;
 				if (rect.anchorMin.x == 0f && center >= 100f)
