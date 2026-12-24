@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scene/Warning.unity
+    guid: e63cb1e271a015948bf408d76c0afd33
+  - enabled: 1
+    path: Assets/Scene/MainMenu.unity
+    guid: 1b9b56a7c09bc9e4a85e6d3e2cd081e8
+  - enabled: 1
+    path: Assets/Scene/School.unity
+    guid: 02778db063e5ee846980944a550e48a8
+  - enabled: 1
+    path: Assets/Scene/EasySchool.unity
+    guid: d0e6acccb2644cc4b46744f269331875
+  - enabled: 1
+    path: Assets/Scene/İkiliBela.unity
+    guid: 4d6529c621f14c23b85a602fceb7cc8e
+  - enabled: 1
+    path: Assets/Scene/KimLanBu.unity
+    guid: 2934f34f08a34809a2e0e3f7b873b3d4
+  - enabled: 1
+    path: Assets/Scene/NeDioOlm.unity
+    guid: 629ad85f914d43179f5e1e83de0999cd
+  - enabled: 1
+    path: Assets/Scene/Recep.unity
+    guid: 2da0e6556afd4b2da85d81890f33a591
+  - enabled: 1
+    path: Assets/Scene/YokYav.unity
+    guid: 2e4fd73a48ed48f293690398b24b7d0c
+  - enabled: 1
+    path: Assets/Scene/BunlaraGirin.unity
+    guid: d3f24d0ed3814dd3a58ca16259ef45ca
+  - enabled: 1
+    path: Assets/Scene/ParamıLanO.unity
+    guid: 2f892a91dae4439682ecb63df7e982e1
+  - enabled: 1
+    path: Assets/Scene/BayTopalak.unity
+    guid: a1b14a2406324efcaa69fb1c38b76b40
+  - enabled: 1
+    path: Assets/Scene/ParaVerseneLan.unity
+    guid: 7d632f64f5314cf8b81899f07b85d727
+  - enabled: 1
+    path: Assets/Scene/Bela.unity
+    guid: 2e0e758bb4d141908543e994e67686f9
+  - enabled: 1
+    path: Assets/Scene/TamamUlan.unity
+    guid: e36f34587f97424685d832450b983663
+  - enabled: 1
+    path: Assets/Scene/gizligamer.unity
+    guid: ac1d159f4f0c4355bb0eabfa60451a53
+  - enabled: 1
+    path: Assets/Scene/GameOver.unity
+    guid: 73792f7dc246a57408baa98cd69453a2
+  - enabled: 1
+    path: Assets/Scene/Results.unity
+    guid: ad033d8518054534cb05976206f72e66
+  - enabled: 1
+    path: Assets/Scene/Secret.unity
+    guid: 4fe56ed673fe9a943b8454e68a098538
+  - enabled: 1
+    path: Assets/Scene/TestRoom.unity
+    guid: a9ddadd4942bbd448a4ac4b37b83bca5
+  m_configObjects: {}

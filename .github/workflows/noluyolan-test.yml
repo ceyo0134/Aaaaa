@@ -1,0 +1,50 @@
+name: Noluyo Lan Test
+on:
+  push:
+    branches: [noluyolan]
+    paths: ['.github/test*', '.github/workflows/noluyolan-test.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: APK indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T=$(gh release list -L 30 | grep -o 'noluyolan-[0-9]*' | sort -t- -k2 -n | tail -1)
+          echo "surum $T"
+          gh release download "$T" --pattern '*.apk' --output app.apk
+          ls -la app.apk; unzip -v app.apk | sort -k1 -n | tail -8
+      - name: KVM ac
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash .github/test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-goruntuleri
+          path: shots
+      - name: Sonuclari test-noluyolan dalina yaz
+        if: always()
+        run: |
+          cp -r shots /tmp/shots
+          cd /tmp/shots
+          git init -q -b test-noluyolan
+          git add -A
+          git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "Test sonucu"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-noluyolan
