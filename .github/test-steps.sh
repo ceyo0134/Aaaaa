@@ -15,7 +15,7 @@ tap 930 950; sleep 4; shot 03-menumenu
 tap 500 567; sleep 4; shot 04-credits
 tap 950 904; sleep 4; shot 05-credits2
 tap 500 470; sleep 12; shot 06-link; key 4; sleep 2
-adb shell am start -n com.ceyo.needion/com.unity3d.player.UnityPlayerActivity; sleep 5; shot 07-geri-dondu
+adb shell am start -n com.ceyo.needion/com.unity3d.player.UnityPlayerActivity --ez ceyotest true; sleep 5; shot 07-geri-dondu
 tap 40 87; sleep 4
 tap 500 950; sleep 4
 tap 500 950; sleep 4; shot 08-sayfa1
@@ -26,7 +26,7 @@ tap $(cx -190) 640; sleep 40; shot 11-oyun
 swipe 130 780 130 550 3000 & sleep 2; shot 12-yurume; wait
 key $F6; sleep 1; shot 13-esya-var
 tap 900 495; sleep 1; shot 14-esya-kullanildi
-key $F6; key $F6; sleep 1; tap 960 40; sleep 1; shot 15-yuva5
+key $F6; key $F6; sleep 1; tap 978 40; sleep 1; shot 15-yuva5
 key $F5; sleep 2; shot 16-defter-onu
 tap 900 800; sleep 2; shot 17-defter1
 for q in 2 3; do key $F5; sleep 2; tap 900 800; sleep 2; done

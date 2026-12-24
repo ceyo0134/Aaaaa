@@ -180,6 +180,7 @@ public class GameControllerScript : MonoBehaviour
 		UpdateNotebookCount();
 		itemSelected = 0;
 		gameOverDelay = 0.5f;
+		UpdateItemSelection();
 	}
 
 	private void Update()

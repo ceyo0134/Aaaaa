@@ -408278,7 +408278,7 @@ MonoBehaviour:
   warning: {fileID: 3618}
   reticle: {fileID: 2486}
   itemSelect: {fileID: 21731}
-  itemSelectOffset: 59ffff/f82ffff/fabffff/fd4ffff/ffdffff/f
+  itemSelectOffset: 59ffffff82ffffffabffffffd4fffffffdffffff
   itemSelectPosition: -3
   GameOverScene: GameOver
   aud_Soda: {fileID: 8300000, guid: a304e1d499c5e8b41be542f6b76ff38e, type: 3}

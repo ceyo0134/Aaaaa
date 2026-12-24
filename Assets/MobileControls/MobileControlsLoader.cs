@@ -15,6 +15,7 @@ public static class MobileControlsLoader
 
 	private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 	{
+		TestHelper.ReadRequest();
 		// Genis telefon ekraninda menu ve yazilar tasmasin.
 		foreach (CanvasScaler scaler in Resources.FindObjectsOfTypeAll<CanvasScaler>())
 		{
