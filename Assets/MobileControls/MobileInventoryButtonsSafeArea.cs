@@ -10,6 +10,7 @@ public class MobileInventoryButtonsSafeArea : MonoBehaviour
 	private RectTransform panelRect;
 	private RectTransform inventorySlotsRect;
 	private RectTransform[] itemButtons;
+	private RectTransform[] slotImages;
 	private readonly Vector3[] inventoryCorners = new Vector3[4];
 	private readonly Vector2[] panelCorners = new Vector2[4];
 	private Canvas mobileCanvas;
@@ -38,6 +39,14 @@ public class MobileInventoryButtonsSafeArea : MonoBehaviour
 			}
 		}
 		itemButtons = new RectTransform[slotCount];
+		slotImages = new RectTransform[slotCount];
+		for (int i = 0; game != null && i < slotCount; i++)
+		{
+			if (game.itemSlot[i] != null)
+			{
+				slotImages[i] = game.itemSlot[i].rectTransform;
+			}
+		}
 		for (int i = 0; i < itemButtons.Length; i++)
 		{
 			Transform button = panel.Find("Item" + i);
@@ -94,6 +103,19 @@ public class MobileInventoryButtonsSafeArea : MonoBehaviour
 			RectTransform button = itemButtons[i];
 			if (button == null)
 			{
+				continue;
+			}
+
+			if (slotImages[i] != null)
+			{
+				// Cubuk resminin kenar bosluklari oyundan oyuna degisiyor; dugmeyi esya resminin tam ustune koy.
+				slotImages[i].GetWorldCorners(inventoryCorners);
+				Vector2 low = ScreenToPanelLocal(
+					RectTransformUtility.WorldToScreenPoint(inventoryCamera, inventoryCorners[0]), mobileCamera);
+				Vector2 high = ScreenToPanelLocal(
+					RectTransformUtility.WorldToScreenPoint(inventoryCamera, inventoryCorners[2]), mobileCamera);
+				button.anchoredPosition = (low + high) * 0.5f - anchorOrigin;
+				button.sizeDelta = (high - low) * 1.15f;
 				continue;
 			}
 

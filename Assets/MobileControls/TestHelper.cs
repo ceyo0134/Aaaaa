@@ -35,6 +35,14 @@ public class TestHelper : MonoBehaviour
 
 	private void Update()
 	{
+		if (Input.GetKeyDown(KeyCode.F7))
+		{
+			foreach (UnityEngine.AI.NavMeshAgent agent in Object.FindObjectsOfType<UnityEngine.AI.NavMeshAgent>())
+			{
+				Debug.Log("Test: " + agent.name + " konum " + agent.transform.position + " navmesh " + agent.isOnNavMesh + " yol " + agent.hasPath + " hiz " + agent.velocity.magnitude.ToString("F1") + " uzaklik " + Vector3.Distance(agent.transform.position, game.player.transform.position).ToString("F0"));
+			}
+			Debug.Log("Test: yuva " + game.itemSelected + " defter " + game.notebooks + " spoop " + game.spoopMode);
+		}
 		if (Input.GetKeyDown(KeyCode.F6))
 		{
 			game.CollectItem(4);

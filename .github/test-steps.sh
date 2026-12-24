@@ -26,10 +26,11 @@ tap $(cx -190) 640; sleep 40; shot 11-oyun
 swipe 130 780 130 550 3000 & sleep 2; shot 12-yurume; wait
 key $F6; sleep 1; shot 13-esya-var
 tap 900 495; sleep 1; shot 14-esya-kullanildi
-key $F6; key $F6; sleep 1; tap 978 40; sleep 1; shot 15-yuva5
+key $F6; key $F6; sleep 1; tap 978 40; sleep 1; key 137; shot 15-yuva5
 key $F5; sleep 2; shot 16-defter-onu
 tap 900 800; sleep 2; shot 17-defter1
 for q in 2 3; do key $F5; sleep 2; tap 900 800; sleep 2; done
-sleep 5; shot 18-kovalamaca
+sleep 6; key 137; sleep 2; key 137; shot 18-kovalamaca
 swipe 590 800 591 800 2000 & sleep 1; shot 19-ayna; wait
-sleep 25; shot 20-sonra
+for k in 1 2 3 4 5 6; do key 137; sleep 5; done; shot 20-sonra
+sleep 30; key 137; shot 21-sonra2
