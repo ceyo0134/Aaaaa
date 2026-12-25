@@ -1,0 +1,35 @@
+name: Virus taramasi
+on: push
+permissions:
+  contents: read
+env:
+  URL: https://github.com/ceyo0134/Aaaaa/releases/download/needion-22/NEE_DIYON_OLMMM.apk
+  SHA: ea53d2ca01a921baedf80d8ce7286959697fb351ea707c67472fa70fa90e0221
+jobs:
+  clamav:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq clamav >/dev/null
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          mkdir s && curl -fsSL -o s/oyun.apk "$URL"
+          echo "$SHA  s/oyun.apk" | sha256sum -c
+          mkdir s/ic && unzip -q s/oyun.apk -d s/ic
+          clamscan -r --max-filesize=1000M --max-scansize=2000M --alert-exceeds-max=yes s | tail -25
+          exit ${PIPESTATUS[0]}
+  defender:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          mkdir C:\s | Out-Null
+          curl.exe -fsSL -o C:\s\oyun.apk $env:URL
+          $h=(Get-FileHash C:\s\oyun.apk).Hash.ToLower(); "hash $h"; if($h -ne $env:SHA){throw "hash farkli"}
+          Copy-Item C:\s\oyun.apk C:\s\o.zip; Expand-Archive C:\s\o.zip C:\s\ic
+          $m=(Get-ChildItem "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe","C:\Program Files\Windows Defender\MpCmdRun.exe" -ea 0 | Select -First 1).FullName
+          Get-Service WinDefend | Out-String
+          & $m -SignatureUpdate
+          Get-MpComputerStatus | Select AMServiceEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated | Out-String
+          & $m -Scan -ScanType 3 -File C:\s -DisableRemediation
+          "cikis kodu $LASTEXITCODE"; exit $LASTEXITCODE
