@@ -15,7 +15,9 @@ key $F7; sleep 1
 swipe 155 684 155 480 3000; sleep 1; key $F7; sleep 1; shot 08a-ileri
 swipe 155 684 190 640 3000; sleep 1; key $F7; sleep 1; shot 08d-capraz
 swipe 600 400 850 400 1500; sleep 1; key $F7; sleep 1; shot 08b-sag
-swipe 850 400 450 400 1500; sleep 1; key $F7; sleep 1; shot 08c-sol
+swipe 780 300 420 300 1500; sleep 1; key $F7; sleep 1; shot 08c-sol
+swipe 780 300 560 300 1200; sleep 1; key $F7; sleep 1
+( adb shell input swipe $((745*W/1000)) $((800*H/1000)) $((746*W/1000)) $((800*H/1000)) 1500 ) & sleep 0.7; shot 08e-kosma; wait
 key $F6; sleep 1; shot 09-esya-var
 tap 900 495; sleep 1; shot 10-esya-kullanildi
 key $F6; key $F6; sleep 1; tap 975 44; sleep 1; key $F7; shot 11-yuva5
