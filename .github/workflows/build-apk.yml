@@ -1,9 +1,9 @@
-name: Vacant Guyin Mekani APK Derle
+name: Gamer Foxy Mekani APK Derle
 
 on:
   workflow_dispatch:
   push:
-    branches: [vacantguy]
+    branches: [gamerfoxy]
     paths: ['Assets/**', 'Packages/**', 'ProjectSettings/**', '.github/workflows/build-apk.yml', '.github/fix_shaders.py']
 
 permissions:
@@ -65,8 +65,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-VacantGuy-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: Library-VacantGuy-
+          key: Library-GamerFoxy-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-GamerFoxy-
 
       - name: Gercek TMP shader'larini koy
         run: python3 .github/fix_shaders.py
@@ -81,13 +81,13 @@ jobs:
           unityVersion: 2022.3.62f3
           targetPlatform: Android
           androidExportType: androidPackage
-          buildName: VACANT_GUYIN_MEKANI
+          buildName: GAMER_FOXY_MEKANI
           versioning: None
 
       - name: APK'yı yükle
         uses: actions/upload-artifact@v4
         with:
-          name: VACANT_GUYIN_MEKANI-apk
+          name: GAMER_FOXY_MEKANI-apk
           path: build/Android/*.apk
           if-no-files-found: error
 
@@ -95,9 +95,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="vacantguy-${{ github.run_number }}"
-          sudo cp build/Android/VACANT_GUYIN_MEKANI.apk VACANT_GUYIN_MEKANI.apk
-          gh release create "$TAG" VACANT_GUYIN_MEKANI.apk --repo "${{ github.repository }}" --title "VACANT_GUYIN_MEKANI APK #${{ github.run_number }}" --notes "VACANT_GUYIN_MEKANI + mobil kontroller. Doğrudan indir: VACANT_GUYIN_MEKANI.apk" --target vacantguy --latest=false
+          TAG="gamerfoxy-${{ github.run_number }}"
+          sudo cp build/Android/GAMER_FOXY_MEKANI.apk GAMER_FOXY_MEKANI.apk
+          gh release create "$TAG" GAMER_FOXY_MEKANI.apk --repo "${{ github.repository }}" --title "GAMER_FOXY_MEKANI APK #${{ github.run_number }}" --notes "GAMER_FOXY_MEKANI + mobil kontroller. Doğrudan indir: GAMER_FOXY_MEKANI.apk" --target gamerfoxy --latest=false
 
   test:
     needs: android
@@ -109,8 +109,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: VACANT_GUYIN_MEKANI-apk
-      - run: mv VACANT_GUYIN_MEKANI.apk app.apk || mv */VACANT_GUYIN_MEKANI.apk app.apk
+          name: GAMER_FOXY_MEKANI-apk
+      - run: mv GAMER_FOXY_MEKANI.apk app.apk || mv */GAMER_FOXY_MEKANI.apk app.apk
       - name: KVM ac
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -129,12 +129,12 @@ jobs:
         with:
           name: test-goruntuleri
           path: shots
-      - name: Sonuclari test-vacantguy dalina yaz
+      - name: Sonuclari test-gamerfoxy dalina yaz
         if: always()
         run: |
           cp -r shots /tmp/shots
           cd /tmp/shots
-          git init -q -b test-vacantguy
+          git init -q -b test-gamerfoxy
           git add -A
           git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "Test sonucu"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-vacantguy
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-gamerfoxy

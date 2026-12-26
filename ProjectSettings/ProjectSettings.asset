@@ -17,7 +17,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   companyName: Vacant Guy
-  productName: Vacant Guy'ın Mekanı
+  productName: Gamer Foxy'nin Mekanı
   defaultCursor: {fileID: 2800000, guid: 0ae1f5f66b2dd6c489f332191cd324a4, type: 3}
   cursorHotspot: {x: 10, y: 2}
   m_SplashScreenBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
@@ -175,7 +175,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.ceyo.vacantguymekani
+    Android: com.ceyo.vacantguyfoxy
   buildNumber: {}
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1

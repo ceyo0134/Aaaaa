@@ -33,18 +33,18 @@ Sprite:
     m_SubMeshes:
     - serializedVersion: 2
       firstByte: 0
-      indexCount: 27
+      indexCount: 6
       topology: 0
       baseVertex: 0
       firstVertex: 0
-      vertexCount: 11
+      vertexCount: 4
       localAABB:
         m_Center: {x: 0, y: 0, z: 0}
         m_Extent: {x: 0, y: 0, z: 0}
-    m_IndexBuffer: 0a0009000800070008000900060008000700050006000700040006000500030004000500010004000300000001000300020001000000
+    m_IndexBuffer: 000001000200020001000300
     m_VertexData:
       serializedVersion: 3
-      m_VertexCount: 11
+      m_VertexCount: 4
       m_Channels:
       - stream: 0
         offset: 0
@@ -102,16 +102,16 @@ Sprite:
         offset: 0
         format: 0
         dimension: 0
-      m_DataSize: 232
-      _typelessdata: cdccac3f1f856b3f00000000f6289c3f1f856bbe00000000cdccac3f85eb113f000000006666e63e9a99d93f0000000014aec73e8fc2b5bf000000001f85ebbe9a99d93f00000000d7a3f0be8fc2b5bf000000005c8f02bf7b14ce3f00000000a4703dbf1f85abbf00000000713daabfa4709d3f00000000713daabfc3f5a83e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      m_DataSize: 80
+      _typelessdata: 3333b3bf9a99d93f000000003333b33f9a99d93f000000003333b3bf9a99d9bf000000003333b33f9a99d9bf000000000000000000000000000000000000000000000000000000000000000000000000
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 1127.0762
-      y: 28.07612
-      width: 267.84778
-      height: 311.9239
-    textureRectOffset: {x: 7.0761719, y: 28.07612}
+      x: 1120
+      y: 0
+      width: 280
+      height: 340
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 1260, z: 100, w: 170}
