@@ -78,7 +78,7 @@ public class PlaytimeScript : MonoBehaviour
 		if (!ps.jumpRope)
 		{
 			Vector3 direction = player.position - transform.position;
-			if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
+			if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
 			{
 				playerSeen = true;
 				TargetPlayer();

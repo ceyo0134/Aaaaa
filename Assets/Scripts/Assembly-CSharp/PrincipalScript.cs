@@ -37,7 +37,7 @@ public class PrincipalScript : MonoBehaviour
 
 	private int detentions;
 
-	private int[] lockTime = new int[5] { 15, 30, 45, 60, 99 };
+	private int lockTime;
 
 	public AudioClip[] audTimes = new AudioClip[5];
 
@@ -61,6 +61,8 @@ public class PrincipalScript : MonoBehaviour
 
 	public AudioClip audNoEscaping;
 
+	public AudioClip audNoShooting;
+
 	public AudioClip aud_Whistle;
 
 	public AudioClip aud_Delay;
@@ -79,11 +81,18 @@ public class PrincipalScript : MonoBehaviour
 
 	public CharacterController cc;
 
+	public SpriteRenderer principalSprite;
+
+	public Sprite handsUp;
+
+	public Sprite normalSprite;
+
 	private void Start()
 	{
 		agent = GetComponent<NavMeshAgent>();
 		audioQueue = GetComponent<AudioQueueScript>();
 		audioDevice = GetComponent<AudioSource>();
+		principalSprite.sprite = normalSprite;
 	}
 
 	private void Update()
@@ -115,7 +124,7 @@ public class PrincipalScript : MonoBehaviour
 		if (!angry)
 		{
 			aim = player.position - transform.position;
-			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hit.transform.tag == "Player") & (playerScript.guilt > 0f) & !inOffice & !angry)
+			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hit.transform.tag == "Player") & (playerScript.guilt > 0f) & !inOffice & !angry)
 			{
 				seesRuleBreak = true;
 			}
@@ -128,7 +137,7 @@ public class PrincipalScript : MonoBehaviour
 				}
 			}
 			aim = bully.position - transform.position;
-			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769) & (hit.transform.name == "Its a Bully") & (bullyScript.guilt > 0f) & !inOffice & !angry)
+			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769) && (hit.transform.name == "Its a Bully") & (bullyScript.guilt > 0f) & !inOffice & !angry)
 			{
 				TargetBully();
 			}
@@ -173,6 +182,7 @@ public class PrincipalScript : MonoBehaviour
 
 	private void CorrectPlayer()
 	{
+		principalSprite.sprite = handsUp;
 		audioQueue.ClearAudioQueue();
 		if (playerScript.guiltType == "faculty")
 		{
@@ -190,6 +200,10 @@ public class PrincipalScript : MonoBehaviour
 		{
 			audioQueue.QueueAudio(audNoEscaping);
 		}
+		else if (playerScript.guiltType == "shooting")
+		{
+			audioQueue.QueueAudio(audNoShooting);
+		}
 	}
 
 	private void OnTriggerStay(Collider other)
@@ -201,16 +215,30 @@ public class PrincipalScript : MonoBehaviour
 		if ((other.tag == "Player") & angry)
 		{
 			inOffice = true;
+			if (player.GetComponent<PlayerScript>().currentHP > 2f)
+			{
+				player.GetComponent<PlayerScript>().Damage(2f);
+			}
 			playerScript.principalBugFixer = 0;
 			agent.Warp(principalDetentionPoint.position);
 			agent.isStopped = true;
 			other.transform.position = new Vector3(playerDetentionPoint.position.x, 4f, playerDetentionPoint.position.z);
 			audioQueue.QueueAudio(aud_Delay);
-			audioQueue.QueueAudio(audTimes[detentions]);
+			if (playerScript.guiltType == "shooting")
+			{
+				lockTime = 99;
+				audioQueue.QueueAudio(audTimes[4]);
+			}
+			else
+			{
+				lockTime = 15;
+				audioQueue.QueueAudio(audTimes[0]);
+			}
 			audioQueue.QueueAudio(audDetention);
 			int num = Mathf.RoundToInt(Random.Range(0f, 2f));
 			audioQueue.QueueAudio(audScolds[num]);
-			officeDoor.LockDoor(lockTime[detentions]);
+			principalSprite.sprite = normalSprite;
+			officeDoor.LockDoor(lockTime);
 			if (baldiScript.isActiveAndEnabled)
 			{
 				baldiScript.Hear(transform.position, 8f);

@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class CameraScript : MonoBehaviour
 {
+	public BaldersonScript baldersonScript;
+
+	private GameControllerScript gc;
+
 	public GameObject player;
 
 	public PlayerScript ps;
 
 	public Transform baldi;
 
-	public Vector3 BaldiOffset;
+	public Transform balderson;
 
 	public float initVelocity;
 
@@ -24,9 +28,13 @@ public class CameraScript : MonoBehaviour
 
 	public Vector3 jumpHeightV3;
 
+	public float FreecamLookX;
+
 	private void Start()
 	{
 		offset = transform.position - player.transform.position;
+		GetComponent<Camera>().fieldOfView = Mathf.Max(PlayerPrefs.GetFloat("FOV", 60f), 30f);
+		gc = Object.FindObjectOfType<GameControllerScript>();
 	}
 
 	private void Update()
@@ -38,7 +46,7 @@ public class CameraScript : MonoBehaviour
 			if (jumpHeight <= 0f)
 			{
 				jumpHeight = 0f;
-				if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Jump))
+				if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Interact))
 				{
 					velocity = initVelocity;
 				}
@@ -57,26 +65,29 @@ public class CameraScript : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		if (!ps.gameOver & !ps.jumpRope)
+		float num = ControlFreak2.CF2Input.GetAxis("Mouse Y") * MobileInput.LookScale * ps.mouseSensitivity;
+		FreecamLookX -= num;
+		FreecamLookX = Mathf.Clamp(FreecamLookX, -90f, 90f);
+		transform.position = player.transform.position + offset;
+		if (!ps.gameOver & !ps.jumpRope & !gc.gamePaused & !gc.learningActive & !baldersonScript.isStunning)
 		{
 			transform.position = player.transform.position + offset;
-			float z = transform.localEulerAngles.z;
-			Vector3 eulerAngles = (player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f)).eulerAngles;
-			eulerAngles.z = z;
-			transform.rotation = Quaternion.Euler(eulerAngles);
+			transform.rotation = player.transform.rotation * Quaternion.Euler(FreecamLookX, lookBehind, 0f);
 		}
 		else if (ps.gameOver)
 		{
-			transform.position = baldi.transform.position + baldi.transform.forward * BaldiOffset.z + new Vector3(0f, BaldiOffset.y, 0f);
-			transform.LookAt(new Vector3(baldi.position.x, baldi.position.y + BaldiOffset.y, baldi.position.z));
+			transform.position = baldi.transform.position + baldi.transform.forward * 2f + new Vector3(0f, 5f, 0f);
+			transform.LookAt(new Vector3(baldi.position.x, baldi.position.y + 5f, baldi.position.z));
 		}
 		else if (ps.jumpRope)
 		{
 			transform.position = player.transform.position + offset + jumpHeightV3;
-			float z2 = transform.localEulerAngles.z;
-			Vector3 eulerAngles2 = player.transform.rotation.eulerAngles;
-			eulerAngles2.z = z2;
-			transform.rotation = Quaternion.Euler(eulerAngles2);
+			transform.rotation = player.transform.rotation * Quaternion.Euler(FreecamLookX, lookBehind, 0f);
+		}
+		else if (baldersonScript.isStunning)
+		{
+			transform.position = balderson.transform.position + balderson.transform.forward * 2f + new Vector3(0f, 5f, 0f);
+			transform.LookAt(new Vector3(balderson.position.x, balderson.position.y + 5f, balderson.position.z));
 		}
 	}
 }

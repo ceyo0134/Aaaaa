@@ -7,9 +7,9 @@ public class InputManager : Singleton<InputManager>
 
 	private Dictionary<KeyCode, SimulatedKeyState> simulatedKeys = new Dictionary<KeyCode, SimulatedKeyState>();
 
-	private bool[] currentKeyStates = new bool[15];
+	private bool[] currentKeyStates = new bool[19];
 
-	private bool[] previousKeyStates = new bool[15];
+	private bool[] previousKeyStates = new bool[19];
 
 	private const string SavePrefix = "InputBinding_";
 
@@ -43,7 +43,7 @@ public class InputManager : Singleton<InputManager>
 		previousKeyStates = currentKeyStates;
 		currentKeyStates = array;
 		UpdateSimulatedKeys();
-		for (int i = 0; i < 15; i++)
+		for (int i = 0; i < 19; i++)
 		{
 			if (KeyboardMapping.TryGetValue((InputAction)i, out var value))
 			{
@@ -180,7 +180,7 @@ public class InputManager : Singleton<InputManager>
 	public void Load()
 	{
 		KeyboardMapping.Clear();
-		for (int i = 0; i < 15; i++)
+		for (int i = 0; i < 19; i++)
 		{
 			InputAction inputAction = (InputAction)i;
 			string key = "InputBinding_" + inputAction;
@@ -200,7 +200,7 @@ public class InputManager : Singleton<InputManager>
 	public void SetDefaults()
 	{
 		KeyboardMapping.Clear();
-		for (int i = 0; i < 15; i++)
+		for (int i = 0; i < 19; i++)
 		{
 			InputAction inputAction = (InputAction)i;
 			KeyboardMapping[inputAction] = GetDefaultBinding(inputAction);
@@ -210,79 +210,51 @@ public class InputManager : Singleton<InputManager>
 
 	public string KeyCodeToDisplayString(KeyCode key)
 	{
-		switch (key)
+		return key switch
 		{
-		case KeyCode.Escape:
-			return "ESC";
-		case KeyCode.Mouse0:
-			return "Left Mouse Button";
-		case KeyCode.Mouse1:
-			return "Right Mouse Button";
-		case KeyCode.Mouse2:
-			return "Middle Mouse Button";
-		case KeyCode.Alpha0:
-			return "0";
-		case KeyCode.Alpha1:
-			return "1";
-		case KeyCode.Alpha2:
-			return "2";
-		case KeyCode.Alpha3:
-			return "3";
-		case KeyCode.Alpha4:
-			return "4";
-		case KeyCode.Alpha5:
-			return "5";
-		case KeyCode.Alpha6:
-			return "6";
-		case KeyCode.Alpha7:
-			return "7";
-		case KeyCode.Alpha8:
-			return "8";
-		case KeyCode.Alpha9:
-			return "9";
-		case KeyCode.None:
-			return "";
-		default:
-			return key.ToString();
-		}
+			KeyCode.Escape => "ESC", 
+			KeyCode.Mouse0 => "Left Mouse Button", 
+			KeyCode.Mouse1 => "Right Mouse Button", 
+			KeyCode.Mouse2 => "Middle Mouse Button", 
+			KeyCode.Alpha0 => "0", 
+			KeyCode.Alpha1 => "1", 
+			KeyCode.Alpha2 => "2", 
+			KeyCode.Alpha3 => "3", 
+			KeyCode.Alpha4 => "4", 
+			KeyCode.Alpha5 => "5", 
+			KeyCode.Alpha6 => "6", 
+			KeyCode.Alpha7 => "7", 
+			KeyCode.Alpha8 => "8", 
+			KeyCode.Alpha9 => "9", 
+			KeyCode.None => "", 
+			_ => key.ToString(), 
+		};
 	}
 
 	private InputBinding GetDefaultBinding(InputAction action)
 	{
-		switch (action)
+		return action switch
 		{
-		case InputAction.Slot4:
-			return new InputBinding(KeyCode.Alpha5);
-		case InputAction.Slot3:
-			return new InputBinding(KeyCode.Alpha4);
-		case InputAction.MoveLeft:
-			return new InputBinding(KeyCode.A);
-		case InputAction.MoveRight:
-			return new InputBinding(KeyCode.D);
-		case InputAction.MoveForward:
-			return new InputBinding(KeyCode.W);
-		case InputAction.MoveBackward:
-			return new InputBinding(KeyCode.S);
-		case InputAction.Interact:
-			return new InputBinding(KeyCode.None, KeyCode.Mouse0);
-		case InputAction.UseItem:
-			return new InputBinding(KeyCode.None, KeyCode.Mouse1);
-		case InputAction.Slot0:
-			return new InputBinding(KeyCode.Alpha1);
-		case InputAction.Slot1:
-			return new InputBinding(KeyCode.Alpha2);
-		case InputAction.Slot2:
-			return new InputBinding(KeyCode.Alpha3);
-		case InputAction.Run:
-			return new InputBinding(KeyCode.LeftShift);
-		case InputAction.LookBehind:
-			return new InputBinding(KeyCode.Space);
-		case InputAction.Jump:
-			return new InputBinding(KeyCode.Space);
-		case InputAction.PauseOrCancel:
-			return new InputBinding(KeyCode.Escape);
-		default:
-			return new InputBinding(KeyCode.None);
-		}
+			InputAction.MoveLeft => new InputBinding(KeyCode.A), 
+			InputAction.MoveRight => new InputBinding(KeyCode.D), 
+			InputAction.MoveForward => new InputBinding(KeyCode.W), 
+			InputAction.MoveBackward => new InputBinding(KeyCode.S), 
+			InputAction.Interact => new InputBinding(KeyCode.None, KeyCode.Mouse0), 
+			InputAction.UseItem => new InputBinding(KeyCode.None, KeyCode.Mouse1), 
+			InputAction.Slot0 => new InputBinding(KeyCode.Alpha1), 
+			InputAction.Slot1 => new InputBinding(KeyCode.Alpha2), 
+			InputAction.Slot2 => new InputBinding(KeyCode.Alpha3), 
+			InputAction.Slot3 => new InputBinding(KeyCode.Alpha4), 
+			InputAction.Slot4 => new InputBinding(KeyCode.Alpha5), 
+			InputAction.Slot5 => new InputBinding(KeyCode.Alpha6), 
+			InputAction.Slot6 => new InputBinding(KeyCode.Alpha7), 
+			InputAction.Slot7 => new InputBinding(KeyCode.Alpha8), 
+			InputAction.Slot8 => new InputBinding(KeyCode.Alpha9), 
+			InputAction.Run => new InputBinding(KeyCode.LeftShift), 
+			InputAction.LookBehind => new InputBinding(KeyCode.Space), 
+			InputAction.Jump => new InputBinding(KeyCode.Space), 
+			InputAction.PauseOrCancel => new InputBinding(KeyCode.Escape), 
+			_ => new InputBinding(KeyCode.None), 
+		};
 	}
 }

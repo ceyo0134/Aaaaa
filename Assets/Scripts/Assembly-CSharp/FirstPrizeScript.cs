@@ -99,12 +99,17 @@ public class FirstPrizeScript : MonoBehaviour
 			crazyTime -= Time.deltaTime;
 		}
 		motorAudio.pitch = (agent.velocity.magnitude + 1f) * Time.timeScale;
+		if (prevSpeed - agent.velocity.magnitude > 15f)
+		{
+			audioDevice.PlayOneShot(audBang);
+		}
+		prevSpeed = agent.velocity.magnitude;
 	}
 
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
+		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
 		{
 			if (!playerSeen && !audioDevice.isPlaying)
 			{

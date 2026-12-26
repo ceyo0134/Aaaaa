@@ -1,4 +1,5 @@
 using System.Collections;
+using FluidMidi;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -90,11 +91,13 @@ public class GameControllerScript : MonoBehaviour
 
 	public int itemSelected;
 
+	public int lastestExit;
+
 	public int[] item = new int[3];
 
 	public RawImage[] itemSlot = new RawImage[3];
 
-	private string[] itemNames = new string[12]
+	public string[] itemNames = new string[12]
 	{
 		"Nothing", "Energy flavored Zesty Bar", "Yellow Door Lock", "Principal's Keys", "BSODA", "Quarter", "Baldi Anti Hearing and Disorienting Tape", "Alarm Clock", "WD-NoSquee (Door Type)", "Safety Scissors",
 		"Big Ol' Boots", "Teleportation Teleporter"
@@ -102,9 +105,13 @@ public class GameControllerScript : MonoBehaviour
 
 	public TMP_Text itemText;
 
+	public TMP_Text itemTextShadow;
+
 	public Texture[] itemTextures = new Texture[10];
 
 	public GameObject bsodaSpray;
+
+	public GameObject nerfAmmo;
 
 	public GameObject alarmClock;
 
@@ -126,21 +133,23 @@ public class GameControllerScript : MonoBehaviour
 
 	public int itemSelectPosition;
 
-	private bool gamePaused;
+	public bool gamePaused;
 
-	private bool learningActive;
+	public bool learningActive;
 
 	private float gameOverDelay;
 
 	public string GameOverScene;
 
-	private AudioSource audioDevice;
+	public AudioSource audioDevice;
 
 	public AudioClip aud_Soda;
 
+	public AudioClip aud_Shoot;
+
 	public AudioClip aud_Spray;
 
-	public AudioClip aud_buzz;
+	public AudioClip[] aud_buzz;
 
 	public AudioClip aud_Hang;
 
@@ -154,38 +163,33 @@ public class GameControllerScript : MonoBehaviour
 
 	public AudioClip aud_Switch;
 
-	public AudioSource schoolMusic;
-
 	public AudioSource learnMusic;
 
-	public GameObject yazi;
+	public bool hasTag;
 
-	public AudioSource intro;
+	public AudioSource jazzyMusic;
 
-	public AudioSource chase;
+	public bool isJazzy;
 
-	public AudioSource asker;
+	public AudioSource nightMusic;
 
-	public GameObject otto;
+	public BossController bossController;
 
-	public GameObject ottoh;
+	public EntranceScript[] entrances;
 
-	public Camera cam;
+	public GameObject kingSamme;
 
-	public Animator animatorBileseni;
+	public SongPlayer[] songPlayers;
 
-	public GameObject askert;
+	public string sceneName;
 
-	public GameObject askerh;
+	public bool isObjectasks;
 
-	public bool askerw;
-
-	public GameObject intimageo;
-
-	public bool fog;
+	public AudioClip sfx_Trash;
 
 	private void Start()
 	{
+		sceneName = SceneManager.GetActiveScene().name;
 		cullingMask = playerCamera.cullingMask;
 		audioDevice = GetComponent<AudioSource>();
 		mode = PlayerPrefs.GetString("CurrentMode");
@@ -193,7 +197,25 @@ public class GameControllerScript : MonoBehaviour
 		{
 			baldiScrpt.endless = true;
 		}
-		schoolMusic.Play();
+		if (mode == "null")
+		{
+			RenderSettings.ambientLight = new Color(0.2f, 0.2f, 0.2f, 1f);
+			nightMusic.Play();
+			RenderSettings.skybox = player.blackSky;
+			baldiTutor.SetActive(value: false);
+			GameObject[] array = GameObject.FindGameObjectsWithTag("Item");
+			foreach (GameObject gameObject in array)
+			{
+				if (gameObject.name == "Pickup_SafetyScissors" || gameObject.name == "Pickup_BigBoots" || gameObject.name == "Pickup_Key" || gameObject.name == "Pickup_NerfGun" || gameObject.name == "Pickup_MagentaKey")
+				{
+					Object.Destroy(gameObject, 0f);
+				}
+			}
+		}
+		else
+		{
+			RenderSettings.ambientLight = Color.white;
+		}
 		LockMouse();
 		UpdateNotebookCount();
 		itemSelected = 0;
@@ -223,7 +245,7 @@ public class GameControllerScript : MonoBehaviour
 			{
 				UnpauseGame();
 			}
-			if (!gamePaused & (Time.timeScale != 1f))
+			if ((!gamePaused & !isObjectasks) && Time.timeScale != 1f)
 			{
 				Time.timeScale = 1f;
 			}
@@ -266,6 +288,26 @@ public class GameControllerScript : MonoBehaviour
 					itemSelected = 4;
 					UpdateItemSelection();
 				}
+				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot5))
+				{
+					itemSelected = 5;
+					UpdateItemSelection();
+				}
+				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot6))
+				{
+					itemSelected = 6;
+					UpdateItemSelection();
+				}
+				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot7))
+				{
+					itemSelected = 7;
+					UpdateItemSelection();
+				}
+				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot8))
+				{
+					itemSelected = 8;
+					UpdateItemSelection();
+				}
 			}
 		}
 		else if (Time.timeScale != 0f)
@@ -289,7 +331,8 @@ public class GameControllerScript : MonoBehaviour
 			Time.timeScale = 0f;
 			gameOverDelay -= Time.unscaledDeltaTime * 0.5f;
 			playerCamera.farClipPlane = gameOverDelay * 400f;
-			audioDevice.PlayOneShot(aud_buzz);
+			int num = Random.Range(0, aud_buzz.Length);
+			audioDevice.PlayOneShot(aud_buzz[num]);
 			if (gameOverDelay <= 0f)
 			{
 				if (mode == "endless")
@@ -314,15 +357,15 @@ public class GameControllerScript : MonoBehaviour
 
 	private void UpdateNotebookCount()
 	{
-		if (mode == "story")
+		if (mode != "endless")
 		{
-			notebookCount.text = notebooks + "/17 OttoBooks";
+			notebookCount.text = notebooks + "/10";
 		}
 		else
 		{
-			notebookCount.text = notebooks + " Notebooks";
+			notebookCount.text = notebooks.ToString();
 		}
-		if ((notebooks == 17) & (mode == "story"))
+		if ((notebooks == 10) & (mode != "endless"))
 		{
 			ActivateFinaleMode();
 		}
@@ -332,13 +375,6 @@ public class GameControllerScript : MonoBehaviour
 	{
 		notebooks++;
 		UpdateNotebookCount();
-		yazi.SetActive(value: false);
-		yazi.SetActive(value: true);
-		if (notebooks == 2)
-		{
-			ActivateSpoopMode();
-			intro.Play();
-		}
 	}
 
 	public void LockMouse()
@@ -360,12 +396,38 @@ public class GameControllerScript : MonoBehaviour
 
 	public void PauseGame()
 	{
-		if (!learningActive)
+		if (learningActive)
 		{
-			UnlockMouse();
-			Time.timeScale = 0f;
-			gamePaused = true;
-			pauseMenu.SetActive(value: true);
+			return;
+		}
+		AudioSource[] array = Object.FindObjectsOfType<AudioSource>();
+		foreach (AudioSource audioSource in array)
+		{
+			if (!audioSource.loop)
+			{
+				audioSource.Pause();
+			}
+		}
+		UnlockMouse();
+		Time.timeScale = 0f;
+		gamePaused = true;
+		pauseMenu.SetActive(value: true);
+		if (!(sceneName != "Secret"))
+		{
+			return;
+		}
+		if (songPlayers == null || songPlayers.Length == 0)
+		{
+			Debug.LogWarning("No SongPlayers assigned in the inspector!");
+			return;
+		}
+		SongPlayer[] array2 = songPlayers;
+		foreach (SongPlayer songPlayer in array2)
+		{
+			if (songPlayer != null)
+			{
+				songPlayer.Pause();
+			}
 		}
 	}
 
@@ -377,10 +439,23 @@ public class GameControllerScript : MonoBehaviour
 
 	public void UnpauseGame()
 	{
+		AudioSource[] array = Object.FindObjectsOfType<AudioSource>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].UnPause();
+		}
 		Time.timeScale = 1f;
 		gamePaused = false;
 		pauseMenu.SetActive(value: false);
 		LockMouse();
+		if (sceneName != "Secret")
+		{
+			SongPlayer[] array2 = Object.FindObjectsOfType<SongPlayer>();
+			for (int i = 0; i < array2.Length; i++)
+			{
+				array2[i].Resume();
+			}
+		}
 	}
 
 	public void ActivateSpoopMode()
@@ -392,10 +467,18 @@ public class GameControllerScript : MonoBehaviour
 		entrance_3.Lower();
 		baldiTutor.SetActive(value: false);
 		baldi.SetActive(value: true);
+		if (mode != "null")
+		{
+			principal.SetActive(value: true);
+			crafters.SetActive(value: true);
+			playtime.SetActive(value: true);
+			gottaSweep.SetActive(value: true);
+			bully.SetActive(value: true);
+			firstPrize.SetActive(value: true);
+			kingSamme.SetActive(value: true);
+		}
 		audioDevice.PlayOneShot(aud_Hang);
 		learnMusic.Stop();
-		schoolMusic.Stop();
-		intimageo.SetActive(value: true);
 	}
 
 	private void ActivateFinaleMode()
@@ -418,7 +501,13 @@ public class GameControllerScript : MonoBehaviour
 
 	public void ActivateLearningGame()
 	{
+		learningActive = true;
+		UnlockMouse();
 		tutorBaldi.Stop();
+		if (!spoopMode)
+		{
+			learnMusic.Play();
+		}
 	}
 
 	public void DeactivateLearningGame(GameObject subject)
@@ -433,7 +522,6 @@ public class GameControllerScript : MonoBehaviour
 		}
 		if (!spoopMode)
 		{
-			schoolMusic.Play();
 			learnMusic.Stop();
 		}
 		if ((notebooks == 1) & !spoopMode)
@@ -441,7 +529,7 @@ public class GameControllerScript : MonoBehaviour
 			quarter.SetActive(value: true);
 			tutorBaldi.PlayOneShot(aud_Prize);
 		}
-		else if ((notebooks == 17) & (mode == "story"))
+		else if ((notebooks == 10) & (mode == "story"))
 		{
 			audioDevice.PlayOneShot(aud_AllNotebooks, 0.8f);
 		}
@@ -450,11 +538,11 @@ public class GameControllerScript : MonoBehaviour
 	private void IncreaseItemSelection()
 	{
 		itemSelected++;
-		if (itemSelected > 4)
+		if (itemSelected > 8)
 		{
 			itemSelected = 0;
 		}
-		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
+		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], -82f);
 		UpdateItemName();
 	}
 
@@ -463,15 +551,15 @@ public class GameControllerScript : MonoBehaviour
 		itemSelected--;
 		if (itemSelected < 0)
 		{
-			itemSelected = 4;
+			itemSelected = 8;
 		}
-		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
+		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], -82f);
 		UpdateItemName();
 	}
 
-	private void UpdateItemSelection()
+	public void UpdateItemSelection()
 	{
-		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
+		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], -82f);
 		UpdateItemName();
 	}
 
@@ -502,6 +590,26 @@ public class GameControllerScript : MonoBehaviour
 			item[4] = item_ID;
 			itemSlot[4].texture = itemTextures[item_ID];
 		}
+		else if (item[5] == 0)
+		{
+			item[5] = item_ID;
+			itemSlot[5].texture = itemTextures[item_ID];
+		}
+		else if (item[6] == 0)
+		{
+			item[6] = item_ID;
+			itemSlot[6].texture = itemTextures[item_ID];
+		}
+		else if (item[7] == 0)
+		{
+			item[7] = item_ID;
+			itemSlot[7].texture = itemTextures[item_ID];
+		}
+		else if (item[8] == 0)
+		{
+			item[8] = item_ID;
+			itemSlot[8].texture = itemTextures[item_ID];
+		}
 		else
 		{
 			item[itemSelected] = item_ID;
@@ -516,14 +624,29 @@ public class GameControllerScript : MonoBehaviour
 		{
 			return;
 		}
+		RaycastHit hitInfo9;
 		if (item[itemSelected] == 1)
 		{
-			player.stamina = player.maxStamina * 2f;
+			if (crafters.GetComponent<CraftersAttackerScript>().canGetZestyBar)
+			{
+				crafters.GetComponent<CraftersScript>().CalmDown();
+				if (PlayerPrefs.GetInt("Objectasks") == 1 && PlayerPrefs.GetInt("Theodore") == 0)
+				{
+					PlayerPrefs.SetInt("Theodore", 1);
+					TaskPointScript.Instance.AddPoint();
+				}
+			}
+			else
+			{
+				player.Heal(1f);
+				player.stamina = player.maxStamina * 2f;
+				CollectItem(17);
+			}
 			ResetItem();
 		}
 		else if (item[itemSelected] == 2)
 		{
-			if (Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.collider.tag == "SwingingDoor") & (Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)))
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo) && ((hitInfo.collider.tag == "SwingingDoor") & (Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)))
 			{
 				hitInfo.collider.gameObject.GetComponent<SwingingDoorScript>().LockDoor(15f);
 				ResetItem();
@@ -531,7 +654,7 @@ public class GameControllerScript : MonoBehaviour
 		}
 		else if (item[itemSelected] == 3)
 		{
-			if (Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo2) && ((hitInfo2.collider.tag == "Door") & (Vector3.Distance(playerTransform.position, hitInfo2.transform.position) <= 10f)))
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo2) && ((hitInfo2.collider.tag == "Door") & (Vector3.Distance(playerTransform.position, hitInfo2.transform.position) <= 10f)))
 			{
 				DoorScript component = hitInfo2.collider.gameObject.GetComponent<DoorScript>();
 				if (component.DoorLocked)
@@ -547,11 +670,12 @@ public class GameControllerScript : MonoBehaviour
 			Object.Instantiate(bsodaSpray, playerTransform.position, cameraTransform.rotation);
 			ResetItem();
 			player.ResetGuilt("drink", 1f);
+			CollectItem(18);
 			audioDevice.PlayOneShot(aud_Soda);
 		}
 		else if (item[itemSelected] == 5)
 		{
-			if (Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo3))
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo3))
 			{
 				if ((hitInfo3.collider.name == "BSODAMachine") & (Vector3.Distance(playerTransform.position, hitInfo3.transform.position) <= 10f))
 				{
@@ -568,11 +692,16 @@ public class GameControllerScript : MonoBehaviour
 					hitInfo3.collider.gameObject.GetComponent<TapePlayerScript>().Play();
 					ResetItem();
 				}
+				else if ((hitInfo3.collider.name == "Arcade") & (Vector3.Distance(playerTransform.position, hitInfo3.transform.position) <= 10f))
+				{
+					hitInfo3.collider.gameObject.GetComponent<ArcadeActivator>().StartCoroutine(hitInfo3.collider.gameObject.GetComponent<ArcadeActivator>().FadeIn());
+					ResetItem();
+				}
 			}
 		}
 		else if (item[itemSelected] == 6)
 		{
-			if (Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo4) && ((hitInfo4.collider.name == "TapePlayer") & (Vector3.Distance(playerTransform.position, hitInfo4.transform.position) <= 10f)))
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo4) && ((hitInfo4.collider.name == "TapePlayer") & (Vector3.Distance(playerTransform.position, hitInfo4.transform.position) <= 10f)))
 			{
 				hitInfo4.collider.gameObject.GetComponent<TapePlayerScript>().Play();
 				ResetItem();
@@ -585,7 +714,7 @@ public class GameControllerScript : MonoBehaviour
 		}
 		else if (item[itemSelected] == 8)
 		{
-			if (Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo5) && ((hitInfo5.collider.tag == "Door") & (Vector3.Distance(playerTransform.position, hitInfo5.transform.position) <= 10f)))
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo5) && ((hitInfo5.collider.tag == "Door") & (Vector3.Distance(playerTransform.position, hitInfo5.transform.position) <= 10f)))
 			{
 				hitInfo5.collider.gameObject.GetComponent<DoorScript>().SilenceDoor();
 				ResetItem();
@@ -594,7 +723,7 @@ public class GameControllerScript : MonoBehaviour
 		}
 		else if (item[itemSelected] == 9)
 		{
-			Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f));
+			Ray ray = Camera.main.ScreenPointToRay(MobileInput.AimPoint);
 			RaycastHit hitInfo6;
 			if (player.jumpRope)
 			{
@@ -605,6 +734,11 @@ public class GameControllerScript : MonoBehaviour
 			else if (Physics.Raycast(ray, out hitInfo6) && hitInfo6.collider.name == "1st Prize")
 			{
 				firstPrizeScript.GoCrazy();
+				if (PlayerPrefs.GetInt("Objectasks") == 1 && PlayerPrefs.GetInt("CrystalPrize") == 0)
+				{
+					PlayerPrefs.SetInt("CrystalPrize", 1);
+					TaskPointScript.Instance.AddPoint();
+				}
 				ResetItem();
 			}
 		}
@@ -619,6 +753,74 @@ public class GameControllerScript : MonoBehaviour
 			StartCoroutine(Teleporter());
 			ResetItem();
 		}
+		else if (item[itemSelected] == 12)
+		{
+			if (!player.shieldOn)
+			{
+				player.shieldOn = true;
+			}
+			if (player.currentShield <= player.maxShield)
+			{
+				player.GetShield(2.5f);
+			}
+			ResetItem();
+		}
+		else if (item[itemSelected] == 13)
+		{
+			hasTag = true;
+			ResetItem();
+		}
+		else if (item[itemSelected] == 14)
+		{
+			Object.Instantiate(nerfAmmo, playerTransform.position, cameraTransform.rotation);
+			ResetItem();
+			player.ResetGuilt("shooting", 1f);
+			audioDevice.PlayOneShot(aud_Shoot);
+		}
+		else if (item[itemSelected] == 15)
+		{
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo7) && ((hitInfo7.collider.tag == "ArcadeDoor") & (Vector3.Distance(playerTransform.position, hitInfo7.transform.position) <= 10f)))
+			{
+				DoorScript component2 = hitInfo7.collider.gameObject.GetComponent<DoorScript>();
+				if (component2.DoorLocked)
+				{
+					component2.UnlockDoor();
+					component2.OpenDoor();
+					ResetItem();
+				}
+			}
+		}
+		else if (item[itemSelected] == 16)
+		{
+			if (!isJazzy)
+			{
+				StartCoroutine(JazzyJuice());
+				ResetItem();
+			}
+		}
+		else if (item[itemSelected] == 17)
+		{
+			if (Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo8) && ((hitInfo8.collider.tag == "Trashcan") & (Vector3.Distance(playerTransform.position, hitInfo8.transform.position) <= 15f)))
+			{
+				audioDevice.PlayOneShot(sfx_Trash);
+				ResetItem();
+			}
+		}
+		else if (item[itemSelected] == 18 && Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out hitInfo9) && ((hitInfo9.collider.tag == "Trashcan") & (Vector3.Distance(playerTransform.position, hitInfo9.transform.position) <= 15f)))
+		{
+			audioDevice.PlayOneShot(sfx_Trash);
+			ResetItem();
+		}
+	}
+
+	private IEnumerator JazzyJuice()
+	{
+		isJazzy = true;
+		jazzyMusic.Play();
+		player.OnSpeedChange(2f);
+		yield return new WaitForSeconds(19f);
+		player.OnSpeedChange(1f);
+		isJazzy = false;
 	}
 
 	private IEnumerator BootAnimation()
@@ -717,38 +919,17 @@ public class GameControllerScript : MonoBehaviour
 	private void UpdateItemName()
 	{
 		itemText.text = itemNames[item[itemSelected]];
+		itemTextShadow.text = itemNames[item[itemSelected]];
 	}
 
 	public void ExitReached()
 	{
 		exitsReached++;
-		if (exitsReached == 1)
+		audioDevice.PlayOneShot(aud_Switch, 0.8f);
+		audioDevice.clip = aud_MachineQuiet;
+		if (exitsReached >= 3 && mode == "null")
 		{
-			RenderSettings.fog = true;
-			audioDevice.PlayOneShot(aud_Switch, 0.8f);
-			audioDevice.clip = aud_MachineQuiet;
-			audioDevice.loop = true;
-			chase.Stop();
-			otto.SetActive(value: false);
-			ottoh.SetActive(value: true);
-			player.walkSpeed = 30f;
-			player.runSpeed = 40f;
-			cam.fieldOfView = 70f;
-			animatorBileseni.runtimeAnimatorController = null;
-			if (askerw)
-			{
-				askert.SetActive(value: false);
-				askerh.SetActive(value: true);
-			}
-		}
-		if (exitsReached == 2)
-		{
-			audioDevice.volume = 0.8f;
-			audioDevice.loop = true;
-		}
-		if (exitsReached == 3)
-		{
-			audioDevice.loop = false;
+			nightMusic.Stop();
 		}
 	}
 

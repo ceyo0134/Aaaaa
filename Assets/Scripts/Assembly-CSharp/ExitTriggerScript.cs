@@ -11,9 +11,16 @@ public class ExitTriggerScript : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if ((gc.notebooks >= 17) & (other.tag == "Player"))
+		if ((gc.notebooks >= 10) & (other.tag == "Player"))
 		{
-			SceneManager.LoadScene(ResultsScene);
+			if (gc.failedNotebooks >= 10)
+			{
+				SceneManager.LoadScene(SecretScene);
+			}
+			else
+			{
+				SceneManager.LoadScene(ResultsScene);
+			}
 		}
 	}
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class YouWonScript : MonoBehaviour
 {
@@ -6,7 +7,11 @@ public class YouWonScript : MonoBehaviour
 
 	private void Start()
 	{
-		delay = 10f;
+		delay = 19.3f;
+		if (PlayerPrefs.GetInt("StoryMode") == 0)
+		{
+			PlayerPrefs.SetInt("StoryMode", 1);
+		}
 	}
 
 	private void Update()
@@ -14,7 +19,7 @@ public class YouWonScript : MonoBehaviour
 		delay -= Time.deltaTime;
 		if (delay <= 0f)
 		{
-			Application.Quit();
+			SceneManager.LoadScene("MainMenu");
 		}
 	}
 }

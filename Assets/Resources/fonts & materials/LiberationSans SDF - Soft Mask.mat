@@ -2,31 +2,36 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LiberationSans SDF - Soft Mask
-  m_Shader: {fileID: 4800000, guid: 299d4b04a9a36424086159b76162f44f, type: 3}
-  m_ShaderKeywords:
+  m_Shader: {fileID: 4800000, guid: a130baed0651d894081ca4ec98039bab, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 6ad24058e9213ce46af7a6733b973b4c, type: 3}
+        m_Texture: {fileID: 2800000, guid: bf3ad3f56a5817241bb3841616bdb39e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MaskTex:
-        m_Texture: {fileID: 2800000, guid: 2df686a3616645c4d9a59b0a4394c53a, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9c562854c575084419fc528e1febeddc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: {}
     m_Floats:
       _Ambient: 0.5
       _Bevel: 0.5
@@ -92,3 +97,4 @@ Material:
       _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
       _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
       _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_BuildTextureStacks: []

@@ -8,6 +8,7 @@ public class PlatformSpecificMenu : MonoBehaviour
 
 	private void Start()
 	{
-		pC.SetActive(value: true);
+		// Tus atama ekrani telefonda ise yaramaz.
+		pC.SetActive(value: false);
 	}
 }

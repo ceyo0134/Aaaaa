@@ -1165,7 +1165,7 @@ MonoBehaviour:
       positiveAxisAsPositive: 1
       negativeAxisAsPositive: 1
   vertSwipeBinding:
-    enabled: 0
+    enabled: 1
     targetList:
     - separateAxes: 0
       singleAxis: Mouse Y
@@ -5874,7 +5874,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2052090101105836213}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35d4b2d770f206a47b800ebcb999d617, type: 3}
+  m_Script: {fileID: 11500000, guid: 74f3c4e8660cd6cf2e7287c2cfa10e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   sprite: {fileID: 8600033988849562490}

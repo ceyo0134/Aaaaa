@@ -13,6 +13,14 @@ TagManager:
   - BSODA
   - YCTP_Button
   - Button
+  - OutsideTrigger
+  - Ammo
+  - Arcade
+  - ArcadeDoor
+  - BlackScreen
+  - Projectile
+  - Ruler
+  - Trashcan
   layers:
   - Default
   - TransparentFX
@@ -26,7 +34,7 @@ TagManager:
   - Player
   - Trigger
   - PlayerTrigger
-  - 
+  - StatusCamera
   - 
   - 
   - 

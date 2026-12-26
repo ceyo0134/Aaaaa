@@ -15,33 +15,33 @@ LightingDataAsset:
   m_LightProbes: {fileID: 0}
   m_LightmapsMode: 1
   m_BakedAmbientProbeInLinear:
-    sh[ 0]: 0
-    sh[ 1]: 0
-    sh[ 2]: 0
-    sh[ 3]: 0
-    sh[ 4]: 0
-    sh[ 5]: 0
-    sh[ 6]: 0
-    sh[ 7]: 0
-    sh[ 8]: 0
-    sh[ 9]: 0
-    sh[10]: 0
-    sh[11]: 0
-    sh[12]: 0
-    sh[13]: 0
-    sh[14]: 0
-    sh[15]: 0
-    sh[16]: 0
-    sh[17]: 0
-    sh[18]: 0
-    sh[19]: 0
-    sh[20]: 0
-    sh[21]: 0
-    sh[22]: 0
-    sh[23]: 0
-    sh[24]: 0
-    sh[25]: 0
-    sh[26]: 0
+    sh[ 0]: 0.03817912
+    sh[ 1]: 0.0076208096
+    sh[ 2]: 0.007254866
+    sh[ 3]: -0.004996373
+    sh[ 4]: -0.0012956865
+    sh[ 5]: 0.0023939493
+    sh[ 6]: 0.00041598745
+    sh[ 7]: -0.0052367747
+    sh[ 8]: 0.002794788
+    sh[ 9]: 0.57207084
+    sh[10]: -0.009179637
+    sh[11]: -0.0027035475
+    sh[12]: 0.00077618053
+    sh[13]: -0.0018212604
+    sh[14]: 0.0033247788
+    sh[15]: 0.00020513311
+    sh[16]: 0.00071514776
+    sh[17]: -0.0032995737
+    sh[18]: 0.9346064
+    sh[19]: -0.023388758
+    sh[20]: -0.012772694
+    sh[21]: 0.007016895
+    sh[22]: -0.0013593042
+    sh[23]: 0.0026022443
+    sh[24]: -0.0001762025
+    sh[25]: 0.0072378693
+    sh[26]: -0.0086688
   m_LightmappedRendererData: []
   m_LightmappedRendererDataIDs: []
   m_EnlightenSceneMapping:
@@ -52,9 +52,27 @@ LightingDataAsset:
     m_TerrainChunks: []
   m_EnlightenSceneMappingRendererIDs: []
   m_Lights:
-  - targetObject: 20795
+  - targetObject: 30977
+    targetPrefab: 0
+  - targetObject: 30978
+    targetPrefab: 0
+  - targetObject: 30979
     targetPrefab: 0
   m_LightBakingOutputs:
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
   - serializedVersion: 2
     probeOcclusionLightIndex: -1
     occlusionMaskChannel: -1
@@ -65,5 +83,5 @@ LightingDataAsset:
   m_BakedReflectionProbeCubemapCacheFiles: []
   m_BakedReflectionProbeCubemaps: []
   m_BakedReflectionProbes: []
-  m_EnlightenData: 556e69747946530000000006352e782e7800323031392e342e313566310000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenData: 556e69747946530000000008352e782e7800323032322e332e3632663300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_EnlightenDataVersion: 112

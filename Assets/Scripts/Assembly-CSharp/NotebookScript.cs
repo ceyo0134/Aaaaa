@@ -41,7 +41,7 @@ public class NotebookScript : MonoBehaviour
 				audioDevice.Play();
 			}
 		}
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < openingDistance)))
+		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(MobileInput.AimPoint), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < openingDistance)))
 		{
 			transform.position = new Vector3(transform.position.x, -20f, transform.position.z);
 			up = false;

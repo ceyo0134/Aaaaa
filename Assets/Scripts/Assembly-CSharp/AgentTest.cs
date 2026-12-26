@@ -32,7 +32,7 @@ public class AgentTest : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 3, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
+		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 3, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
 		{
 			db = true;
 			TargetPlayer();

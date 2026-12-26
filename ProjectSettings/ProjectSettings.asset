@@ -16,9 +16,9 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: otto
-  productName: TAMAM ULAN OTTO
-  defaultCursor: {fileID: 2800000, guid: bf14ed872bf135c4b8d8bd516b23a4a3, type: 3}
+  companyName: Vacant Guy
+  productName: Vacant Guy'ın Mekanı
+  defaultCursor: {fileID: 2800000, guid: 0ae1f5f66b2dd6c489f332191cd324a4, type: 3}
   cursorHotspot: {x: 10, y: 2}
   m_SplashScreenBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_ShowUnitySplashScreen: 1
@@ -44,15 +44,13 @@ PlayerSettings:
     width: 1
     height: 1
   m_SplashScreenLogos:
-  - logo: {fileID: 10404, guid: 0000000000000000e000000000000000, type: 0}
+  - logo: {fileID: 21300000, guid: 63eaace506b2ba24baef07c89c125487, type: 2}
     duration: 3
-  - logo: {fileID: 21300000, guid: f6a1baee546604146a18f9735327579e, type: 2}
+  - logo: {fileID: 21300000, guid: 083dc825fc12aaa4e933b823f719ccd4, type: 2}
     duration: 3
-  - logo: {fileID: 21300000, guid: 5aebf1e193da42145a24cdd839a1bdb4, type: 2}
+  - logo: {fileID: 21300000, guid: 9ded386233a7fb649950cb5a58ddc087, type: 2}
     duration: 3
-  - logo: {fileID: 21300000, guid: 1881584730e98d84f9637ef5fe8344e5, type: 2}
-    duration: 3
-  - logo: {fileID: 21300000, guid: b9b90814b76512847a870e595b622ee5, type: 2}
+  - logo: {fileID: 21300000, guid: 3827ee9a077d0da44b07147fbc5407e8, type: 2}
     duration: 3
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
@@ -177,7 +175,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.ceyo.tamamulanotto
+    Android: com.ceyo.vacantguymekani
   buildNumber: {}
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1

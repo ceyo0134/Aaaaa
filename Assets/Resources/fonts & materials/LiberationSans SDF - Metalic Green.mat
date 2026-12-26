@@ -2,20 +2,28 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LiberationSans SDF - Metalic Green
-  m_Shader: {fileID: 4800000, guid: e4cc474f822b1134ba956d52cdb5b681, type: 3}
-  m_ShaderKeywords: BEVEL_ON GLOW_ON OUTLINE_ON UNDERLAY_ON
+  m_Shader: {fileID: 4800000, guid: 65b55972ba9c79c4295612107a39de30, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - BEVEL_ON
+  - GLOW_ON
+  - OUTLINE_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -28,17 +36,18 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: d1e3174ab98d20c46a8e07ef4b4bf777, type: 3}
+        m_Texture: {fileID: 2800000, guid: 720af2e3a41d0944b9aa93da61a307bb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 6ad24058e9213ce46af7a6733b973b4c, type: 3}
+        m_Texture: {fileID: 2800000, guid: bf3ad3f56a5817241bb3841616bdb39e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 40f9778c508ca4f498856cd4fac69300, type: 3}
+        m_Texture: {fileID: 2800000, guid: a5866ddc630905b4dbe0689acb98a344, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: {}
     m_Floats:
       _Ambient: 0
       _Bevel: 1
@@ -100,3 +109,4 @@ Material:
       _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
       _SpecularColor: {r: 0.7689687, g: 1, b: 0.75000346, a: 1}
       _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_BuildTextureStacks: []

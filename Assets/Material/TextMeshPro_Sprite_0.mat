@@ -2,27 +2,32 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TextMeshPro/Sprite
-  m_Shader: {fileID: 4800000, guid: 07f3a27269aa27e4aaaf0d0c04a25546, type: 3}
-  m_ShaderKeywords:
+  m_Shader: {fileID: 4800000, guid: ad0767f4adf8f6b44903f1951661e9e0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 33e1fac75ae597049a06462ec887b1fd, type: 3}
+        m_Texture: {fileID: 2800000, guid: d404e3e7965412440b0632e60f147374, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: {}
     m_Floats:
       _ColorMask: 15
       _Stencil: 0
@@ -34,3 +39,4 @@ Material:
     m_Colors:
       _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
       _Color: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []

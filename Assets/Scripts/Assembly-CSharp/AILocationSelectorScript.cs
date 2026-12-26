@@ -6,25 +6,25 @@ public class AILocationSelectorScript : MonoBehaviour
 
 	public AmbienceScript ambience;
 
-	private int id;
+	public int id;
 
 	public void GetNewTarget()
 	{
-		id = Mathf.RoundToInt(Random.Range(0f, 28f));
+		id = Mathf.RoundToInt(Random.Range(0f, 42f));
 		transform.position = newLocation[id].position;
 		ambience.PlayAudio();
 	}
 
 	public void GetNewTargetHallway()
 	{
-		id = Mathf.RoundToInt(Random.Range(0f, 15f));
+		id = Mathf.RoundToInt(Random.Range(0f, 23f));
 		transform.position = newLocation[id].position;
 		ambience.PlayAudio();
 	}
 
 	public void QuarterExclusive()
 	{
-		id = Mathf.RoundToInt(Random.Range(1f, 15f));
+		id = Mathf.RoundToInt(Random.Range(1f, 23f));
 		transform.position = newLocation[id].position;
 	}
 }

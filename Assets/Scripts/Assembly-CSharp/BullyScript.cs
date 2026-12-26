@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class BullyScript : MonoBehaviour
@@ -33,7 +34,7 @@ public class BullyScript : MonoBehaviour
 	private void Start()
 	{
 		audioDevice = GetComponent<AudioSource>();
-		waitTime = Random.Range(60f, 120f);
+		waitTime = Random.Range(20f, 40f);
 	}
 
 	private void Update()
@@ -63,7 +64,7 @@ public class BullyScript : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
+		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
 		{
 			if (!spoken)
 			{
@@ -93,19 +94,23 @@ public class BullyScript : MonoBehaviour
 		{
 			return;
 		}
-		if ((gc.item[0] == 0) & (gc.item[1] == 0) & (gc.item[2] == 0))
+		if ((gc.item[0] == 0) & (gc.item[1] == 0) & (gc.item[2] == 0) & (gc.item[3] == 0) & (gc.item[4] == 0) & (gc.item[5] == 0) & (gc.item[6] == 0) & (gc.item[7] == 0) & (gc.item[8] == 0))
 		{
 			audioDevice.PlayOneShot(aud_Denied);
 			return;
 		}
-		int num = Mathf.RoundToInt(Random.Range(0f, 2f));
-		while (gc.item[num] == 0)
+		int num = Mathf.RoundToInt(Random.Range(0f, 8f));
+		int num2 = Mathf.RoundToInt(Random.Range(0f, 8f));
+		while (gc.item[num] == 0 && gc.item[num2] == 0)
 		{
-			num = Mathf.RoundToInt(Random.Range(0f, 2f));
+			num = Mathf.RoundToInt(Random.Range(0f, 8f));
+			num2 = Mathf.RoundToInt(Random.Range(0f, 8f));
 		}
 		gc.LoseItem(num);
-		int num2 = Mathf.RoundToInt(Random.Range(0f, 1f));
-		audioDevice.PlayOneShot(aud_Thanks[num2]);
+		gc.LoseItem(num2);
+		StartCoroutine(PlayerStun());
+		int num3 = Mathf.RoundToInt(Random.Range(0f, 1f));
+		audioDevice.PlayOneShot(aud_Thanks[num3]);
 		Reset();
 	}
 
@@ -120,9 +125,19 @@ public class BullyScript : MonoBehaviour
 	private void Reset()
 	{
 		transform.position -= new Vector3(0f, 20f, 0f);
-		waitTime = Random.Range(60f, 120f);
+		waitTime = Random.Range(20f, 40f);
 		active = false;
 		activeTime = 0f;
 		spoken = false;
+	}
+
+	public IEnumerator PlayerStun()
+	{
+		gc.player.Damage(4f);
+		gc.player.walkSpeed /= 2f;
+		gc.player.runSpeed /= 2f;
+		yield return new WaitForSeconds(5f);
+		gc.player.walkSpeed *= 2f;
+		gc.player.runSpeed *= 2f;
 	}
 }

@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-guid: 5a9e4f17ecc8d9545911881bf38152a5
-timeCreated: 1798294474
+guid: 8374a81d0f42e984d8059ab9f51257f1
+timeCreated: 1798307534
 licenseType: Free
 TextureImporter:
-  serializedVersion: 11
+  serializedVersion: 13
   internalIDToNameTable: []
   externalObjects: {}
   mipmaps:
@@ -22,9 +22,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -56,10 +59,15 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 0
+  flipbookColumns: 0
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -71,6 +79,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -86,7 +95,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-  spritePackingTag:
+    nameFileIdTable: {}
+  mipmapLimitGroupName:
   output:
     textureImportInstructions:
       compressedFormat: 0
@@ -97,8 +107,13 @@ TextureImporter:
       androidETC2FallbackFormat: 0
       width: 0
       height: 0
+      depth: 0
+      cubeIntermediateSize: 0
+      cubeMode: 0
+      cubeLayout: 0
       compressionQuality: 0
       androidETC2FallbackDownscale: 0
+      vtOnly: 0
     sourceTextureInformation:
       width: 0
       height: 0
@@ -106,7 +121,6 @@ TextureImporter:
       sourceWasHDR: 0
     importInspectorWarnings:
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData:
   assetBundleName:
   assetBundleVariant:

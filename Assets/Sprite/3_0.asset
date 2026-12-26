@@ -27,7 +27,7 @@ Sprite:
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: d2dfa18aa1e287f45a3566d98f5e1dbc, type: 3}
+    texture: {fileID: 2800000, guid: 3e90eda0db6400f4dbd2c26918f23d32, type: 3}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:

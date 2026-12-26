@@ -37,14 +37,16 @@ public class PlayerScript : MonoBehaviour
 
 	public Vector3 frozenPosition;
 
-	private bool sensitivityActive;
-
-	private float sensitivity;
-
 	public float mouseSensitivity;
 
+	public float baseWalkSpeed = 15f;
+
+	public float baseRunSpeed = 24f;
+
+	[HideInInspector]
 	public float walkSpeed;
 
+	[HideInInspector]
 	public float runSpeed;
 
 	public float slowSpeed;
@@ -85,27 +87,73 @@ public class PlayerScript : MonoBehaviour
 
 	public Canvas hud;
 
-	public RectTransform staminaIndicator;
+	public float staminaDoubleMax = 200f;
+
+	public bool isOutside;
+
+	public bool isPunched;
+
+	public BaldersonScript baldersonScript;
+
+	public float speedMultiplier = 1f;
+
+	[Header("Sağlık Sistemi")]
+	public float currentHP;
+
+	public float maxHP;
+
+	public Slider healthBar;
+
+	public AudioSource healthAudio;
+
+	public AudioClip damageHealth;
+
+	public bool canBeDamaged;
+
+	[Header("Kalkan Sistemi")]
+	public float currentShield;
+
+	public float maxShield;
+
+	public Slider shieldBar;
+
+	public bool shieldOn;
+
+	public AudioClip damageShield;
+
+	[Header("Flash Sistemi")]
+	public Image healthFill;
+
+	public Sprite healthNormal;
+
+	public Sprite healthFlash;
+
+	public Image shieldFill;
+
+	public Sprite shieldNormal;
+
+	public Sprite shieldFlash;
 
 	private void Start()
 	{
-		if (PlayerPrefs.GetInt("AnalogMove") == 1)
-		{
-			sensitivityActive = true;
-		}
 		height = transform.position.y;
 		stamina = maxStamina;
 		playerRotation = transform.rotation;
-		mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
+		mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 1f);
 		if (mouseSensitivity < 0.1f)
 		{
-			mouseSensitivity = 2f;
+			mouseSensitivity = 1f;
 		}
 		principalBugFixer = 1;
 		flipaturn = 1f;
+		GetComponent<NavMeshObstacle>().enabled = false;
+		canBeDamaged = true;
+		walkSpeed = baseWalkSpeed;
+		runSpeed = baseRunSpeed;
+		UpdateHealthBar();
 	}
 
-	private void Update()
+	public void Update()
 	{
 		transform.position = new Vector3(transform.position.x, height, transform.position.z);
 		MouseMove();
@@ -123,22 +171,34 @@ public class PlayerScript : MonoBehaviour
 		if (sweepingFailsave > 0f)
 		{
 			sweepingFailsave -= Time.deltaTime;
-			return;
 		}
-		sweeping = false;
-		hugging = false;
+		else
+		{
+			sweeping = false;
+			hugging = false;
+		}
+		if (baldersonScript.isStunning && !isPunched && (ControlFreak2.CF2Input.GetKeyDown(KeyCode.E) || Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.Interact)))
+		{
+			if (PlayerPrefs.GetInt("Objectasks") == 1 && PlayerPrefs.GetInt("Balderson") == 0)
+			{
+				PlayerPrefs.SetInt("Balderson", 1);
+				TaskPointScript.Instance.AddPoint();
+			}
+			baldersonScript.StopScreaming();
+			isPunched = true;
+		}
 	}
 
 	private void MouseMove()
 	{
 		playerRotation.eulerAngles = new Vector3(playerRotation.eulerAngles.x, playerRotation.eulerAngles.y, fliparoo);
-		playerRotation.eulerAngles = playerRotation.eulerAngles + Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
+		playerRotation.eulerAngles += Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * MobileInput.LookScale * mouseSensitivity * Time.timeScale * flipaturn;
 		transform.rotation = playerRotation;
 	}
 
 	private void PlayerMove()
 	{
-		// Joystick: kendi olu bolgesi var; burada sadece kisa bir yumusatma, itme miktari hizi belirler.
+		// Joystick'in kendi olu bolgesi var; burada kisa bir yumusatma, itme miktari hizi belirler.
 		Vector2 stick = Vector2.ClampMagnitude(new Vector2(ControlFreak2.CF2Input.GetAxis("Strafe"), ControlFreak2.CF2Input.GetAxis("Forward")), 1f);
 		smoothStick = Vector2.Lerp(smoothStick, stick, 1f - Mathf.Exp(-25f * Time.deltaTime));
 		if (stick == Vector2.zero && smoothStick.sqrMagnitude < 0.001f)
@@ -149,7 +209,7 @@ public class PlayerScript : MonoBehaviour
 		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
 			playerSpeed = runSpeed;
-			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
+			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping & !isOutside)
 			{
 				ResetGuilt("running", 0.1f);
 			}
@@ -195,22 +255,23 @@ public class PlayerScript : MonoBehaviour
 		{
 			stamina += staminaRate * Time.deltaTime;
 		}
-		float t = Mathf.Clamp01(stamina / maxStamina);
-		float x = Mathf.Lerp(-64f, 65f, t);
-		staminaIndicator.anchoredPosition = new Vector2(x, staminaIndicator.anchoredPosition.y);
+		staminaBar.value = stamina / maxStamina * 100f;
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if ((other.transform.name == "Baldi") & !gc.debugMode)
+		if (((other.transform.name == "Baldi") & !gc.debugMode) && (!baldi.GetComponent<AmmoEffect>().isDead & canBeDamaged))
 		{
-			gameOver = true;
-			RenderSettings.skybox = blackSky;
-			StartCoroutine(KeepTheHudOff());
+			Die();
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
+		else if (other.tag == "OutsideTrigger")
 		{
-			ActivateJumpRope();
+			isOutside = true;
+		}
+		else if (other.transform.name == "Gotta Sweep" && bootsActive && PlayerPrefs.GetInt("Objectasks") == 1 && PlayerPrefs.GetInt("MK187") == 0)
+		{
+			PlayerPrefs.SetInt("MK187", 1);
+			TaskPointScript.Instance.AddPoint();
 		}
 	}
 
@@ -236,6 +297,19 @@ public class PlayerScript : MonoBehaviour
 			hugging = true;
 			sweepingFailsave = 1f;
 		}
+		else if (other.tag == "OutsideTrigger")
+		{
+			staminaRate *= 2f;
+			if (stamina < staminaDoubleMax)
+			{
+				stamina += staminaRate * Time.deltaTime;
+			}
+			staminaBar.value = stamina / staminaDoubleMax * 200f;
+		}
+		else
+		{
+			staminaRate = 10f;
+		}
 	}
 
 	private void OnTriggerExit(Collider other)
@@ -243,6 +317,11 @@ public class PlayerScript : MonoBehaviour
 		if (other.transform.name == "Office Trigger")
 		{
 			ResetGuilt("escape", door.lockTime);
+			if (PlayerPrefs.GetInt("Objectasks") == 1 && PlayerPrefs.GetInt("GamerFoxy") == 0 && guiltType == "escape" && door.lockTime > 0f)
+			{
+				PlayerPrefs.SetInt("GamerFoxy", 1);
+				TaskPointScript.Instance.AddPoint();
+			}
 		}
 		else if (other.transform.name == "Gotta Sweep")
 		{
@@ -251,6 +330,10 @@ public class PlayerScript : MonoBehaviour
 		else if (other.transform.name == "1st Prize")
 		{
 			hugging = false;
+		}
+		else if (other.tag == "OutsideTrigger")
+		{
+			isOutside = false;
 		}
 	}
 
@@ -299,5 +382,98 @@ public class PlayerScript : MonoBehaviour
 			yield return null;
 		}
 		bootsActive = false;
+	}
+
+	public void Die()
+	{
+		gameOver = true;
+		RenderSettings.skybox = blackSky;
+		StartCoroutine(KeepTheHudOff());
+	}
+
+	public void Heal(float amount)
+	{
+		currentHP += amount;
+		if (currentHP >= maxHP)
+		{
+			currentHP = maxHP;
+		}
+		UpdateHealthBar();
+	}
+
+	public void Damage(float amount)
+	{
+		if (!canBeDamaged)
+		{
+			return;
+		}
+		float pitch = Random.Range(0.8f, 1.2f);
+		healthAudio.pitch = pitch;
+		if (shieldOn)
+		{
+			healthAudio.PlayOneShot(damageShield);
+			currentShield -= amount;
+			if (currentShield <= 0f)
+			{
+				shieldOn = false;
+			}
+		}
+		else
+		{
+			healthAudio.PlayOneShot(damageHealth);
+			currentHP -= amount;
+			if (currentHP <= 0f)
+			{
+				Die();
+			}
+		}
+		UpdateHealthBar();
+	}
+
+	public void GetShield(float amount)
+	{
+		if (shieldOn)
+		{
+			currentShield += amount;
+			if (currentShield >= maxShield)
+			{
+				currentShield = maxShield;
+			}
+		}
+		UpdateHealthBar();
+	}
+
+	public void UpdateHealthBar()
+	{
+		shieldBar.value = currentShield;
+		healthBar.value = currentHP;
+		if (shieldOn)
+		{
+			StartCoroutine(BarFlashShield());
+		}
+		else
+		{
+			StartCoroutine(BarFlashHealth());
+		}
+	}
+
+	public IEnumerator BarFlashShield()
+	{
+		shieldFill.sprite = shieldFlash;
+		yield return new WaitForSeconds(0.05f);
+		shieldFill.sprite = shieldNormal;
+	}
+
+	public IEnumerator BarFlashHealth()
+	{
+		healthFill.sprite = healthFlash;
+		yield return new WaitForSeconds(0.05f);
+		healthFill.sprite = healthNormal;
+	}
+
+	public void OnSpeedChange(float multiply)
+	{
+		walkSpeed = baseWalkSpeed * multiply;
+		runSpeed = baseRunSpeed * multiply;
 	}
 }

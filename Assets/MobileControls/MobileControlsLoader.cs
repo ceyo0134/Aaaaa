@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Oyun sahnesi açılınca dokunmatik kontrolleri ekler. Sahne dosyalarına dokunmaz.
+// Oyun sahnesi acilinca dokunmatik kontrolleri ekler.
 public static class MobileControlsLoader
 {
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -15,53 +15,9 @@ public static class MobileControlsLoader
 		SceneManager.sceneLoaded += OnSceneLoaded;
 	}
 
-	// Envanteri (cubuk, resimler, secim, isim) sag ust kosesi sabit kalacak sekilde buyutur.
-	private static void EnlargeInventory(GameControllerScript game, float scale)
-	{
-		GameObject hud = GameObject.Find("Hud");
-		if (hud == null || game.itemSelect == null)
-		{
-			return;
-		}
-		RectTransform parent = game.itemSelect.parent as RectTransform;
-		if (parent == null)
-		{
-			return;
-		}
-		RectTransform slots = parent.Find("ItemSlots") as RectTransform;
-		if (slots == null)
-		{
-			return;
-		}
-		Canvas.ForceUpdateCanvases();
-		Vector2 size = parent.rect.size;
-		RectTransform box = new GameObject("BuyukEnvanter", typeof(RectTransform)).GetComponent<RectTransform>();
-		box.SetParent(parent, false);
-		box.SetSiblingIndex(slots.GetSiblingIndex());
-		box.anchorMin = Vector2.zero;
-		box.anchorMax = Vector2.one;
-		box.pivot = new Vector2(1f + slots.anchoredPosition.x / size.x, 1f + slots.anchoredPosition.y / size.y);
-		box.offsetMin = Vector2.zero;
-		box.offsetMax = Vector2.zero;
-		// Oyundaki cizim sirasi korunmali: secim karesi esya resimlerinin arkasinda kalir.
-		string[] names = { "ItemBG", "ItemSlots", "ItemImages", "ItemSelect", "ItemText" };
-		System.Collections.Generic.List<Transform> parts = new System.Collections.Generic.List<Transform>();
-		foreach (Transform child in parent)
-		{
-			if (System.Array.IndexOf(names, child.name) >= 0)
-			{
-				parts.Add(child);
-			}
-		}
-		foreach (Transform part in parts)
-		{
-			part.SetParent(box, false);
-		}
-		box.localScale = new Vector3(scale, scale, 1f);
-	}
-
 	private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 	{
+		MobileInput.menuOpen = false;
 		// Genis telefon ekraninda menu ve yazilar tasmasin.
 		foreach (CanvasScaler scaler in Resources.FindObjectsOfTypeAll<CanvasScaler>())
 		{
@@ -82,59 +38,116 @@ public static class MobileControlsLoader
 			Debug.LogError("CF2-Rig bulunamadi");
 			return;
 		}
-		EnlargeInventory(game, 1.25f);
-		MoveDistanceText();
+		EnlargeHotbar(game);
 		GameObject rig = Object.Instantiate(prefab);
 		rig.AddComponent<MobileControlsVisibility>();
+		ArrangeButtons(rig, game);
 		TestHelper.AttachIfRequested(rig, game);
 		Debug.Log("Mobil kontroller eklendi");
-		foreach (ItemImageScript image in rig.GetComponentsInChildren<ItemImageScript>(true))
-		{
-			image.gs = game;
-			// Button, resmin ust nesnesinde.
-			Button button = image.GetComponentInParent<Button>(true);
-			if (button != null)
-			{
-				button.onClick.AddListener(delegate
-				{
-					Debug.Log("Esya dugmesi: yuva " + game.itemSelected + " esya " + game.item[game.itemSelected]);
-					game.UseItem();
-				});
-			}
-			else
-			{
-				Debug.LogError("Esya dugmesi bulunamadi");
-			}
-		}
 	}
 
-	// "BAY OTTO SENDEN ... METRE UZAK" kutusu sag altta dugmelerin altinda kaliyordu; ust ortaya tasi.
-	private static void MoveDistanceText()
+	// 9 yuvali cubugu, alt orta noktasi sabit kalacak sekilde parmakla basilabilecek boya getirir.
+	private static void EnlargeHotbar(GameControllerScript game)
 	{
-		DistanceScript distance = Object.FindObjectOfType<DistanceScript>();
-		if (distance == null || distance.distanceText == null)
+		if (game.itemSelect == null)
 		{
 			return;
 		}
-		RectTransform box = distance.distanceText.transform.parent as RectTransform;
-		if (box == null || box.GetComponent<Image>() == null)
+		RectTransform holder = game.itemSelect.parent as RectTransform;
+		RectTransform slots = holder != null ? holder.Find("ItemSlots") as RectTransform : null;
+		if (slots == null)
 		{
-			box = distance.distanceText.rectTransform;
-		}
-		RectTransform label = distance.distanceText.rectTransform;
-		if (box != label)
-		{
-			// Kutu defter sayacina binmesin: yazi kadar olsun.
-			box.sizeDelta = new Vector2(350f, 30f);
-			label.anchorMin = Vector2.zero;
-			label.anchorMax = Vector2.one;
-			label.offsetMin = Vector2.zero;
-			label.offsetMax = Vector2.zero;
-			distance.distanceText.alignment = TMPro.TextAlignmentOptions.Center;
+			Debug.LogError("Envanter cubugu bulunamadi");
+			return;
 		}
 		Canvas.ForceUpdateCanvases();
+		RectTransform canvas = holder.GetComponentInParent<Canvas>(true).rootCanvas.transform as RectTransform;
+		// Solda joystick, sagda dugmeler icin yer kalsin.
+		float scale = Mathf.Clamp((canvas.rect.width - 430f) / slots.rect.width, 1f, 1.6f);
 		Vector3[] corners = new Vector3[4];
-		box.GetWorldCorners(corners);
-		box.position += new Vector3(Screen.width * 0.5f - (corners[0].x + corners[2].x) * 0.5f, Screen.height - corners[1].y, 0f);
+		slots.GetWorldCorners(corners);
+		Vector3 bottom = (corners[0] + corners[3]) * 0.5f;
+		holder.localScale = new Vector3(holder.localScale.x * scale, holder.localScale.y * scale, 1f);
+		slots.GetWorldCorners(corners);
+		holder.position += bottom - (corners[0] + corners[3]) * 0.5f;
+	}
+
+	private static void Place(Transform panel, string name, float x, float y)
+	{
+		RectTransform rect = panel.Find(name) as RectTransform;
+		if (rect == null)
+		{
+			Debug.LogError(name + " dugmesi bulunamadi");
+			return;
+		}
+		rect.anchoredPosition = new Vector2(x, y);
+	}
+
+	private static void ArrangeButtons(GameObject rig, GameControllerScript game)
+	{
+		Transform panel = rig.transform.Find("CF2-Canvas/CF2-Panel");
+		if (panel == null)
+		{
+			Debug.LogError("CF2-Panel bulunamadi");
+			return;
+		}
+		// Eski 5 yuvali envanterin dugmeleri bu oyunda yok.
+		foreach (MobileInventoryButtonsSafeArea old in rig.GetComponentsInChildren<MobileInventoryButtonsSafeArea>(true))
+		{
+			old.enabled = false;
+			Object.Destroy(old);
+		}
+		for (int i = 0; i < 5; i++)
+		{
+			Transform item = panel.Find("Item" + i);
+			if (item != null)
+			{
+				item.gameObject.SetActive(false);
+			}
+		}
+		// Bakma alani tum ekran olsun ama diger dugmelerin altinda kalsin.
+		RectTransform look = panel.Find("TrackPad") as RectTransform;
+		if (look != null)
+		{
+			look.anchorMin = Vector2.zero;
+			look.SetAsFirstSibling();
+		}
+		// Altta can/dayaniklilik cubuklari var; dugmeler onlarin ustunde dursun.
+		Place(panel, "Joystick-Region", 105f, 150f);
+		Place(panel, "Interaction", -58f, 98f);
+		Place(panel, "Run", -146f, 98f);
+		Place(panel, "Mirror", -146f, 186f);
+		Place(panel, "Pause", -112f, -34f);
+
+		RawImage icon = null;
+		foreach (ItemImageScript image in rig.GetComponentsInChildren<ItemImageScript>(true))
+		{
+			icon = image.sprite;
+			image.enabled = false;
+			Object.Destroy(image);
+			Button button = image.GetComponentInParent<Button>(true);
+			if (button == null)
+			{
+				Debug.LogError("Esya dugmesi bulunamadi");
+				continue;
+			}
+			RectTransform rect = button.transform as RectTransform;
+			if (rect.parent == panel)
+			{
+				rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
+				rect.pivot = new Vector2(0.5f, 0.5f);
+				rect.anchoredPosition = new Vector2(-58f, 186f);
+			}
+			else
+			{
+				Debug.LogError("Esya dugmesi panelde degil: " + rect.parent.name);
+			}
+			button.onClick.AddListener(delegate
+			{
+				Debug.Log("Esya dugmesi: yuva " + game.itemSelected + " esya " + game.item[game.itemSelected]);
+				game.UseItem();
+			});
+		}
+		rig.AddComponent<MobileHotbar>().Setup(game, panel as RectTransform, icon);
 	}
 }

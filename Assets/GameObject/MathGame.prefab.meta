@@ -1,12 +1,12 @@
 fileFormatVersion: 2
-guid: da589e41bf04dc44693c284f78331a83
-timeCreated: 1798294475
+guid: 2b5feb598e1c13f4cadd3d2b1d9bcabe
+timeCreated: 1798307534
 licenseType: Free
 PrefabImporter:
   externalObjects: {}
   addedObjectFileIDs:
   isPrefabVariant: 0
-  unableToImportOnPreviousDomainReload: 0
+  variantParentGUID: 00000000000000000000000000000000
   userData:
   assetBundleName:
   assetBundleVariant:

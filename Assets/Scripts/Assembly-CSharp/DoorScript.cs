@@ -32,7 +32,7 @@ public class DoorScript : MonoBehaviour
 
 	private bool bDoorOpen;
 
-	private bool bDoorLocked;
+	public bool bDoorLocked;
 
 	public int silentOpens;
 
@@ -41,6 +41,12 @@ public class DoorScript : MonoBehaviour
 	public float lockTime;
 
 	private AudioSource myAudio;
+
+	public AudioClip LockSound;
+
+	public AudioClip Rattling;
+
+	public AudioClip Unlocked;
 
 	public bool DoorLocked => bDoorLocked;
 
@@ -75,7 +81,12 @@ public class DoorScript : MonoBehaviour
 				myAudio.PlayOneShot(doorClose, 1f);
 			}
 		}
-		if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & !bDoorLocked))
+		if (!Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.Interact) || Time.timeScale == 0f)
+		{
+			return;
+		}
+		Ray ray = Camera.main.ScreenPointToRay(MobileInput.AimPoint);
+		if (Physics.Raycast(ray, out var hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & !bDoorLocked))
 		{
 			if (baldi.isActiveAndEnabled & (silentOpens <= 0))
 			{
@@ -86,6 +97,10 @@ public class DoorScript : MonoBehaviour
 			{
 				silentOpens--;
 			}
+		}
+		else if (Physics.Raycast(ray, out hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & bDoorLocked))
+		{
+			myAudio.PlayOneShot(Rattling, 1f);
 		}
 	}
 
@@ -114,12 +129,14 @@ public class DoorScript : MonoBehaviour
 	public void LockDoor(float time)
 	{
 		bDoorLocked = true;
+		myAudio.PlayOneShot(LockSound, 1f);
 		lockTime = time;
 	}
 
 	public void UnlockDoor()
 	{
 		bDoorLocked = false;
+		myAudio.PlayOneShot(Unlocked, 1f);
 	}
 
 	public void SilenceDoor()

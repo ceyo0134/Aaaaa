@@ -9,11 +9,15 @@ public enum InputAction
 	Slot0 = 6,
 	Slot1 = 7,
 	Slot2 = 8,
-	Run = 9,
-	LookBehind = 10,
-	Jump = 11,
-	PauseOrCancel = 12,
-	Slot3 = 13,
-	Slot4 = 14,
-	Count = 15
+	Slot3 = 9,
+	Slot4 = 10,
+	Slot5 = 11,
+	Slot6 = 12,
+	Slot7 = 13,
+	Slot8 = 14,
+	Run = 15,
+	LookBehind = 16,
+	Jump = 17,
+	PauseOrCancel = 18,
+	Count = 19
 }

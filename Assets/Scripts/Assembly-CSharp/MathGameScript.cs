@@ -1,9 +1,9 @@
-using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 public class MathGameScript : MonoBehaviour
 {
@@ -81,26 +81,44 @@ public class MathGameScript : MonoBehaviour
 
 	private bool impossibleMode;
 
+	private bool joystickEnabled;
+
 	private int problemsWrong;
 
 	private AudioClip[] audioQueue = new AudioClip[20];
 
 	public AudioSource baldiAudio;
 
+	public VideoPlayer videoPlayer;
+
 	private void Start()
 	{
-		gc.ActivateLearningGame();
-		gc.DeactivateLearningGame(gameObject);
-		if (gc.notebooks == 1)
+		if (gc.notebooks >= 2)
 		{
-			QueueAudio(bal_intro);
-			QueueAudio(bal_howto);
+			problemsWrong++;
+			if (gc.mode == "story")
+			{
+				baldiScript.GetAngry(1f);
+				baldiScript.GetTempAngry(0.25f);
+				if (gc.mode == "endless")
+				{
+					baldiScript.GetAngry(1f);
+				}
+			}
 		}
-		NewProblem();
+		if (gc.notebooks == 2)
+		{
+			gc.ActivateSpoopMode();
+		}
 		if (gc.spoopMode)
 		{
 			baldiFeedTransform.position = new Vector3(-1000f, -1000f, 0f);
 		}
+		if ((problemsWrong <= 0) & (gc.mode == "endless"))
+		{
+			baldiScript.GetAngry(-1f);
+		}
+		gc.DeactivateLearningGame(gameObject);
 	}
 
 	private void Update()
@@ -127,7 +145,6 @@ public class MathGameScript : MonoBehaviour
 			endDelay -= 1f * Time.unscaledDeltaTime;
 			if (endDelay <= 0f)
 			{
-				GC.Collect();
 				ExitGame();
 			}
 		}
@@ -143,9 +160,9 @@ public class MathGameScript : MonoBehaviour
 			QueueAudio(bal_problems[problem - 1]);
 			if (((gc.mode == "story") & (problem <= 2 || gc.notebooks <= 1)) || ((gc.mode == "endless") & (problem <= 2 || gc.notebooks != 2)))
 			{
-				num1 = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 9f));
-				this.num2 = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 9f));
-				sign = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 1f));
+				num1 = Mathf.RoundToInt(Random.Range(0f, 9f));
+				this.num2 = Mathf.RoundToInt(Random.Range(0f, 9f));
+				sign = Mathf.RoundToInt(Random.Range(0f, 1f));
 				QueueAudio(bal_numbers[Mathf.RoundToInt(num1)]);
 				if (sign == 0)
 				{
@@ -165,10 +182,10 @@ public class MathGameScript : MonoBehaviour
 			else
 			{
 				impossibleMode = true;
-				num1 = UnityEngine.Random.Range(1f, 9999f);
-				this.num2 = UnityEngine.Random.Range(1f, 9999f);
-				num3 = UnityEngine.Random.Range(1f, 9999f);
-				sign = Mathf.RoundToInt(UnityEngine.Random.Range(0, 1));
+				num1 = Random.Range(1f, 9999f);
+				this.num2 = Random.Range(1f, 9999f);
+				num3 = Random.Range(1f, 9999f);
+				sign = Mathf.RoundToInt(Random.Range(0, 1));
 				QueueAudio(bal_screech);
 				if (sign == 0)
 				{
@@ -186,10 +203,10 @@ public class MathGameScript : MonoBehaviour
 					QueueAudio(bal_plus);
 					QueueAudio(bal_screech);
 				}
-				num1 = UnityEngine.Random.Range(1f, 9999f);
-				this.num2 = UnityEngine.Random.Range(1f, 9999f);
-				num3 = UnityEngine.Random.Range(1f, 9999f);
-				sign = Mathf.RoundToInt(UnityEngine.Random.Range(0, 1));
+				num1 = Random.Range(1f, 9999f);
+				this.num2 = Random.Range(1f, 9999f);
+				num3 = Random.Range(1f, 9999f);
+				sign = Mathf.RoundToInt(Random.Range(0, 1));
 				if (sign == 0)
 				{
 					questionText2.text = "SOLVE MATH Q" + problem + ": \n" + num1 + "+(" + this.num2 + "X" + num3 + "=";
@@ -198,10 +215,10 @@ public class MathGameScript : MonoBehaviour
 				{
 					questionText2.text = "SOLVE MATH Q" + problem + ": \n (" + num1 + "/" + this.num2 + ")+" + num3 + "=";
 				}
-				num1 = UnityEngine.Random.Range(1f, 9999f);
-				this.num2 = UnityEngine.Random.Range(1f, 9999f);
-				num3 = UnityEngine.Random.Range(1f, 9999f);
-				sign = Mathf.RoundToInt(UnityEngine.Random.Range(0, 1));
+				num1 = Random.Range(1f, 9999f);
+				this.num2 = Random.Range(1f, 9999f);
+				num3 = Random.Range(1f, 9999f);
+				sign = Mathf.RoundToInt(Random.Range(0, 1));
 				if (sign == 0)
 				{
 					questionText3.text = "SOLVE MATH Q" + problem + ": \n" + num1 + "+(" + this.num2 + "X" + num3 + "=";
@@ -213,41 +230,35 @@ public class MathGameScript : MonoBehaviour
 				QueueAudio(bal_equals);
 			}
 			questionInProgress = true;
-			return;
-		}
-		endDelay = 5f;
-		if (!gc.spoopMode)
-		{
-			questionText.text = "WOW! YOU EXIST!";
-		}
-		else if ((gc.mode == "endless") & (problemsWrong <= 0))
-		{
-			int num = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 1f));
-			questionText.text = endlessHintText[num];
-		}
-		else if ((gc.mode == "story") & (problemsWrong >= 3))
-		{
-			questionText.text = "I HEAR MATH THAT BAD";
-			questionText2.text = string.Empty;
-			questionText3.text = string.Empty;
-			if (baldiScript.isActiveAndEnabled)
-			{
-				baldiScript.Hear(playerPosition, 7f);
-			}
-			gc.failedNotebooks++;
 		}
 		else
 		{
-			int num2 = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 1f));
-			questionText.text = hintText[num2];
-			questionText2.text = string.Empty;
-			questionText3.text = string.Empty;
+			endDelay = 5f;
+			if (!gc.spoopMode)
+			{
+				questionText.text = "WOW! YOU EXIST!";
+			}
+			else if ((gc.mode == "endless") & (problemsWrong <= 0))
+			{
+				int num = Mathf.RoundToInt(Random.Range(0f, 1f));
+				questionText.text = endlessHintText[num];
+			}
+			else if ((gc.mode == "story") & (problemsWrong >= 3))
+			{
+				questionText.text = "I HEAR MATH THAT BAD";
+				questionText2.text = string.Empty;
+				questionText3.text = string.Empty;
+				baldiScript.Hear(playerPosition, 7f);
+				gc.failedNotebooks++;
+			}
+			else
+			{
+				int num2 = Mathf.RoundToInt(Random.Range(0f, 1f));
+				questionText.text = hintText[num2];
+				questionText2.text = string.Empty;
+				questionText3.text = string.Empty;
+			}
 		}
-	}
-
-	public void OKButton()
-	{
-		CheckAnswer();
 	}
 
 	public void CheckAnswer()
@@ -271,7 +282,7 @@ public class MathGameScript : MonoBehaviour
 			results[problem - 1].texture = correct;
 			baldiAudio.Stop();
 			ClearAudioQueue();
-			int num = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 4f));
+			int num = Mathf.RoundToInt(Random.Range(0f, 4f));
 			QueueAudio(bal_praises[num]);
 			NewProblem();
 			return;
@@ -363,5 +374,18 @@ public class MathGameScript : MonoBehaviour
 			questionText3.text = string.Empty;
 			yield return new WaitForEndOfFrame();
 		}
+	}
+
+	public void ExitGame(VideoPlayer vp)
+	{
+		if (gc.notebooks >= 2)
+		{
+			if (!gc.spoopMode)
+			{
+				gc.ActivateSpoopMode();
+			}
+			baldiScript.GetAngry(1f);
+		}
+		gc.DeactivateLearningGame(gameObject);
 	}
 }

@@ -7,44 +7,23 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scene/Warning.unity
-    guid: 10fcb0d26d0b12148947b83c9836dd08
+    guid: 2ba579e306b48d74fbd5dc1ab4512eb8
   - enabled: 1
     path: Assets/Scene/MainMenu.unity
-    guid: 806f6dc659c7b934288b5f3ccf110228
+    guid: af7345c8822140d42a3cb48a68ef7883
   - enabled: 1
     path: Assets/Scene/School.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
     path: Assets/Scene/GameOver.unity
-    guid: b52c39f03aff16745b6747cb5feb8bd6
+    guid: 1f1f70f60086e864aa3d6d251bab036c
   - enabled: 1
     path: Assets/Scene/Results.unity
-    guid: df017437eb1a3e34e932992acf6fb47d
+    guid: 3c4821e88b2f0434a95064bdb76ca30a
   - enabled: 1
     path: Assets/Scene/Secret.unity
-    guid: 28bab9555caac0146a198a89a0a67c17
+    guid: c4c0dbba7261c27469bd1a8b01890491
   - enabled: 1
     path: Assets/Scene/TestRoom.unity
-    guid: 70c6d81b78d7c4d498b77109f6be5586
-  - enabled: 1
-    path: Assets/Scene/Basliyorum.unity
-    guid: 20d63aa716d757689764c8305425fca1
-  - enabled: 1
-    path: Assets/Scene/Versene.unity
-    guid: de0bad78c794535b8d9a928ced304345
-  - enabled: 1
-    path: Assets/Scene/Asker.unity
-    guid: 043b9d581c2f521787f341392a660b03
-  - enabled: 1
-    path: Assets/Scene/CemaliOtto.unity
-    guid: 271f17e0add854b3bf35677777021c75
-  - enabled: 1
-    path: Assets/Scene/Monitor.unity
-    guid: 9892406e53e0517fb0f72541f27ee337
-  - enabled: 1
-    path: Assets/Scene/Dalgah.unity
-    guid: e427f044e75a54eda679be4fb54d3fa8
-  - enabled: 1
-    path: Assets/Scene/Sevgili.unity
-    guid: c0c12f21c0e45f7fa32538f608f8088a
+    guid: a4487c224f1695a4d88d49a35612587b
   m_configObjects: {}

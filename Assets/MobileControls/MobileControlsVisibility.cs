@@ -24,7 +24,7 @@ public class MobileControlsVisibility : MonoBehaviour
 
 	private void Update()
 	{
-		bool show = Time.timeScale != 0f;
+		bool show = Time.timeScale != 0f && !MobileInput.menuOpen;
 		if (panel != null && panel.activeSelf != show)
 		{
 			panel.SetActive(show);

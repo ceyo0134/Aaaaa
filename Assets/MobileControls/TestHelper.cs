@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Sadece emulator testi icin: oyun "ceyotest" parametresiyle baslatilirsa calisir, normal acilista hic eklenmez.
-// F5: en yakin deftere isinla, F6: eline BSODA ver.
+// F5 defter, F6 esya, F7 durum, F8 atari, F9 patron, F10 Balderson, F11 patrona vur, F12 ip atlama.
 public class TestHelper : MonoBehaviour
 {
 	private static bool requested;
@@ -43,29 +43,40 @@ public class TestHelper : MonoBehaviour
 			{
 				Debug.Log("Test: " + agent.name + " konum " + agent.transform.position + " navmesh " + agent.isOnNavMesh + " yol " + agent.hasPath + " hiz " + agent.velocity.magnitude.ToString("F1") + " uzaklik " + Vector3.Distance(agent.transform.position, game.player.transform.position).ToString("F0"));
 			}
-			Debug.Log("Test: OYUNCU konum " + game.player.transform.position + " yon " + game.player.transform.eulerAngles.y.ToString("F0") + " imlec " + Cursor.lockState + " fps " + (1f / Time.smoothDeltaTime).ToString("F0") + "/" + Application.targetFrameRate + " hassasiyet " + game.player.mouseSensitivity);
-			Debug.Log("Test: yuva " + game.itemSelected + " defter " + game.notebooks + " spoop " + game.spoopMode);
-		}
-		if (Input.GetKeyDown(KeyCode.F8))
-		{
-			string[] levels = { "Basliyorum", "Versene", "CemaliOtto", "Monitor", "Dalgah", "Sevgili", "Asker" };
-			string next = levels[level++ % levels.Length];
-			Debug.Log("Test: bolum " + next);
-			Time.timeScale = 1f;
-			UnityEngine.SceneManagement.SceneManager.LoadScene(next);
-		}
-		if (Input.GetKeyDown(KeyCode.F9))
-		{
-			while (game.notebooks < 17)
-			{
-				game.CollectNotebook();
-			}
-			Debug.Log("Test: 17 defter tamam");
+			Debug.Log("Test: OYUNCU konum " + game.player.transform.position + " yon " + game.player.transform.eulerAngles.y.ToString("F0") + " bakis " + Object.FindObjectOfType<CameraScript>().FreecamLookX.ToString("F0") + " imlec " + Cursor.lockState + " fps " + (1f / Time.smoothDeltaTime).ToString("F0") + "/" + Application.targetFrameRate + " hassasiyet " + game.player.mouseSensitivity);
+			Debug.Log("Test: yuva " + game.itemSelected + " defter " + game.notebooks + " spoop " + game.spoopMode + " esyalar " + string.Join(",", game.item) + " sersem " + Object.FindObjectOfType<BaldersonScript>(true)?.isStunning);
 		}
 		if (Input.GetKeyDown(KeyCode.F6))
 		{
-			game.CollectItem(4);
-			Debug.Log("Test: BSODA verildi");
+			int[] items = { 4, 1, 14, 12, 5, 10, 16, 7, 2 };
+			game.CollectItem(items[level++ % items.Length]);
+			Debug.Log("Test: esya verildi");
+		}
+		if (Input.GetKeyDown(KeyCode.F8))
+		{
+			Debug.Log("Test: atari menusu");
+			ArcadeActivator arcade = Object.FindObjectOfType<ArcadeActivator>();
+			arcade.StartCoroutine(arcade.FadeIn());
+		}
+		if (Input.GetKeyDown(KeyCode.F9))
+		{
+			Debug.Log("Test: patron");
+			game.bossController.BossIntro(0);
+		}
+		if (Input.GetKeyDown(KeyCode.F10))
+		{
+			Debug.Log("Test: Balderson");
+			Object.FindObjectOfType<BaldersonScript>().StartScreaming();
+		}
+		if (Input.GetKeyDown(KeyCode.F11))
+		{
+			Debug.Log("Test: patrona vur");
+			game.bossController.StartCoroutine(game.bossController.Hit());
+		}
+		if (Input.GetKeyDown(KeyCode.F12))
+		{
+			game.player.ActivateJumpRope();
+			Debug.Log("Test: ip atlama");
 		}
 		if (Input.GetKeyDown(KeyCode.F5))
 		{

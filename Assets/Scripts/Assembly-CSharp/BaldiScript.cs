@@ -5,14 +5,6 @@ public class BaldiScript : MonoBehaviour
 {
 	public bool db;
 
-	public AnimasyonAta pp;
-
-	public AnimasyonAta pl;
-
-	public ScreenFlash flash;
-
-	public PlayerScript pyer;
-
 	public float baseTime;
 
 	public float speed;
@@ -65,11 +57,19 @@ public class BaldiScript : MonoBehaviour
 
 	private bool rumble;
 
-	private NavMeshAgent agent;
+	public NavMeshAgent agent;
+
+	public GameObject nullSprite;
+
+	public GameObject baldiSprite;
 
 	public GameControllerScript gc;
 
-	public bool chase;
+	public Animator baldicator;
+
+	public GameObject ruler;
+
+	public float coolDownRulerSpawn = 45f;
 
 	private void Start()
 	{
@@ -77,14 +77,33 @@ public class BaldiScript : MonoBehaviour
 		agent = GetComponent<NavMeshAgent>();
 		timeToMove = baseTime;
 		Wander();
+		baldicator.enabled = false;
 		if (PlayerPrefs.GetInt("Rumble") == 1)
 		{
 			rumble = true;
+		}
+		if (gc.mode == "null")
+		{
+			nullSprite.SetActive(value: true);
+			baldiSprite.SetActive(value: false);
+			baldiWait = 2f;
+		}
+		else
+		{
+			baldiSprite.SetActive(value: true);
+			nullSprite.SetActive(value: false);
+			baldiWait = 3f;
 		}
 	}
 
 	private void Update()
 	{
+		coolDownRulerSpawn -= 1f * Time.deltaTime;
+		if (coolDownRulerSpawn <= 0f)
+		{
+			Object.Instantiate(ruler, transform.position, transform.rotation);
+			coolDownRulerSpawn = 45f;
+		}
 		if (timeToMove > 0f)
 		{
 			timeToMove -= 1f * Time.deltaTime;
@@ -92,21 +111,6 @@ public class BaldiScript : MonoBehaviour
 		else
 		{
 			Move();
-			if (!chase)
-			{
-				chase = true;
-				gc.chase.Play();
-				gc.asker.Play();
-				if (!gc.fog)
-				{
-					RenderSettings.fog = false;
-				}
-				pp.ControlleriAtaVeOynat();
-				pl.ControlleriAtaVeOynat();
-				flash.TriggerFlash(1f);
-				pyer.walkSpeed = 70f;
-				pyer.runSpeed = 100f;
-			}
 		}
 		if (coolDown > 0f)
 		{
@@ -153,7 +157,7 @@ public class BaldiScript : MonoBehaviour
 			agent.speed = 0f;
 		}
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
+		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
 		{
 			db = true;
 			TargetPlayer();
@@ -188,7 +192,11 @@ public class BaldiScript : MonoBehaviour
 		moveFrames = 10f;
 		timeToMove = baldiWait - baldiTempAnger;
 		previous = transform.position;
-		baldiAudio.PlayOneShot(slap);
+		if (gc.mode != "null")
+		{
+			baldiAudio.PlayOneShot(slap);
+			baldiAnimator.SetTrigger("slap");
+		}
 		if (rumble)
 		{
 			float num = Vector3.Distance(transform.position, player.position);
@@ -216,10 +224,19 @@ public class BaldiScript : MonoBehaviour
 
 	public void Hear(Vector3 soundLocation, float priority)
 	{
+		baldicator.enabled = true;
 		if (!antiHearing && priority >= currentPriority)
 		{
 			agent.SetDestination(soundLocation);
 			currentPriority = priority;
+			if (baldicator != null && gc.spoopMode)
+			{
+				baldicator.Play("Vacanticator_Hear", 0, 0f);
+			}
+		}
+		else
+		{
+			baldicator.Play("Vacanticator_Confused", 0, 0f);
 		}
 	}
 
