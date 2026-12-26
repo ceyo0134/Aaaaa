@@ -89,7 +89,7 @@ namespace MaterialKit
 
 		protected override void OnEnable()
 		{
-			OnEnable();
+			base.OnEnable();
 			m_Canvas = GetComponent<Canvas>();
 			Handle();
 		}
@@ -98,7 +98,7 @@ namespace MaterialKit
 		{
 			SetScaleFactor(1f);
 			SetReferencePixelsPerUnit(100f);
-			OnDisable();
+			base.OnDisable();
 		}
 
 		protected virtual void Update()

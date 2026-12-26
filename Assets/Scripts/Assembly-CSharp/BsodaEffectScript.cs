@@ -43,7 +43,7 @@ public class BsodaEffectScript : MonoBehaviour
 		else if (other.transform.name == "Gotta Sweep")
 		{
 			inBsoda = true;
-			otherVelocity = base.transform.forward * agent.speed * 0.1f + other.GetComponent<NavMeshAgent>().velocity;
+			otherVelocity = transform.forward * agent.speed * 0.1f + other.GetComponent<NavMeshAgent>().velocity;
 			failSave = 1f;
 		}
 	}

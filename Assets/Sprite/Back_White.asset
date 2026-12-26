@@ -27,7 +27,7 @@ Sprite:
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: 2649d777175298e4597a1593628a64d6, type: 3}
+    texture: {fileID: 2800000, guid: 7f6590c689e97764bbef000b6ae80a4b, type: 3}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
@@ -107,10 +107,10 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 89.076118
+      x: 89.07612
       y: 49.076122
       width: 77.847755
-      height: 28.897129
+      height: 28.89713
     textureRectOffset: {x: 89.076118, y: 49.076122}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64

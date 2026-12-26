@@ -15,7 +15,7 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			m_TextComponent = base.gameObject.GetComponent<TMP_Text>();
+			m_TextComponent = gameObject.GetComponent<TMP_Text>();
 		}
 
 		private void Start()

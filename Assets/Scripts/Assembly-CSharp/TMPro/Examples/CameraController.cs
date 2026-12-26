@@ -75,7 +75,7 @@ namespace TMPro.Examples
 			{
 				Input.simulateMouseWithTouches = false;
 			}
-			cameraTransform = base.transform;
+			cameraTransform = transform;
 			previousSmoothing = MovementSmoothing;
 		}
 

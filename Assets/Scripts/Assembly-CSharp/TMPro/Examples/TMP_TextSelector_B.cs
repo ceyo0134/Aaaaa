@@ -35,8 +35,8 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			m_TextMeshPro = base.gameObject.GetComponent<TextMeshProUGUI>();
-			m_Canvas = base.gameObject.GetComponentInParent<Canvas>();
+			m_TextMeshPro = gameObject.GetComponent<TextMeshProUGUI>();
+			m_Canvas = gameObject.GetComponentInParent<Canvas>();
 			if (m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay)
 			{
 				m_Camera = null;

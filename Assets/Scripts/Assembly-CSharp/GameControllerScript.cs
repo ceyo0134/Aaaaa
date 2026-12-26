@@ -158,13 +158,31 @@ public class GameControllerScript : MonoBehaviour
 
 	public AudioSource learnMusic;
 
-	public GameObject Yazi;
+	public GameObject yazi;
 
-	public bool GCChase;
+	public AudioSource intro;
 
-	public AudioSource Chase;
+	public AudioSource chase;
 
-	public bool eben = true;
+	public AudioSource asker;
+
+	public GameObject otto;
+
+	public GameObject ottoh;
+
+	public Camera cam;
+
+	public Animator animatorBileseni;
+
+	public GameObject askert;
+
+	public GameObject askerh;
+
+	public bool askerw;
+
+	public GameObject intimageo;
+
+	public bool fog;
 
 	private void Start()
 	{
@@ -238,6 +256,16 @@ public class GameControllerScript : MonoBehaviour
 					itemSelected = 2;
 					UpdateItemSelection();
 				}
+				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot3))
+				{
+					itemSelected = 3;
+					UpdateItemSelection();
+				}
+				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot4))
+				{
+					itemSelected = 4;
+					UpdateItemSelection();
+				}
 			}
 		}
 		else if (Time.timeScale != 0f)
@@ -288,13 +316,13 @@ public class GameControllerScript : MonoBehaviour
 	{
 		if (mode == "story")
 		{
-			notebookCount.text = notebooks + "/18 KolaCikolataBooks";
+			notebookCount.text = notebooks + "/17 OttoBooks";
 		}
 		else
 		{
 			notebookCount.text = notebooks + " Notebooks";
 		}
-		if ((notebooks == 18) & (mode == "story"))
+		if ((notebooks == 17) & (mode == "story"))
 		{
 			ActivateFinaleMode();
 		}
@@ -304,8 +332,13 @@ public class GameControllerScript : MonoBehaviour
 	{
 		notebooks++;
 		UpdateNotebookCount();
-		Yazi.SetActive(value: false);
-		Yazi.SetActive(value: true);
+		yazi.SetActive(value: false);
+		yazi.SetActive(value: true);
+		if (notebooks == 2)
+		{
+			ActivateSpoopMode();
+			intro.Play();
+		}
 	}
 
 	public void LockMouse()
@@ -359,18 +392,10 @@ public class GameControllerScript : MonoBehaviour
 		entrance_3.Lower();
 		baldiTutor.SetActive(value: false);
 		baldi.SetActive(value: true);
-		if (eben)
-		{
-			principal.SetActive(value: true);
-			crafters.SetActive(value: true);
-			playtime.SetActive(value: true);
-			gottaSweep.SetActive(value: true);
-			bully.SetActive(value: true);
-			firstPrize.SetActive(value: true);
-		}
 		audioDevice.PlayOneShot(aud_Hang);
 		learnMusic.Stop();
 		schoolMusic.Stop();
+		intimageo.SetActive(value: true);
 	}
 
 	private void ActivateFinaleMode()
@@ -393,11 +418,7 @@ public class GameControllerScript : MonoBehaviour
 
 	public void ActivateLearningGame()
 	{
-		learningActive = true;
-		if (!spoopMode)
-		{
-			learnMusic.Play();
-		}
+		tutorBaldi.Stop();
 	}
 
 	public void DeactivateLearningGame(GameObject subject)
@@ -412,17 +433,15 @@ public class GameControllerScript : MonoBehaviour
 		}
 		if (!spoopMode)
 		{
+			schoolMusic.Play();
 			learnMusic.Stop();
 		}
 		if ((notebooks == 1) & !spoopMode)
 		{
 			quarter.SetActive(value: true);
+			tutorBaldi.PlayOneShot(aud_Prize);
 		}
-		if (notebooks == 3)
-		{
-			ActivateSpoopMode();
-		}
-		else if ((notebooks == 18) & (mode == "story"))
+		else if ((notebooks == 17) & (mode == "story"))
 		{
 			audioDevice.PlayOneShot(aud_AllNotebooks, 0.8f);
 		}
@@ -431,7 +450,7 @@ public class GameControllerScript : MonoBehaviour
 	private void IncreaseItemSelection()
 	{
 		itemSelected++;
-		if (itemSelected > 2)
+		if (itemSelected > 4)
 		{
 			itemSelected = 0;
 		}
@@ -444,7 +463,7 @@ public class GameControllerScript : MonoBehaviour
 		itemSelected--;
 		if (itemSelected < 0)
 		{
-			itemSelected = 2;
+			itemSelected = 4;
 		}
 		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
 		UpdateItemName();
@@ -472,6 +491,16 @@ public class GameControllerScript : MonoBehaviour
 		{
 			item[2] = item_ID;
 			itemSlot[2].texture = itemTextures[item_ID];
+		}
+		else if (item[3] == 0)
+		{
+			item[3] = item_ID;
+			itemSlot[3].texture = itemTextures[item_ID];
+		}
+		else if (item[4] == 0)
+		{
+			item[4] = item_ID;
+			itemSlot[4].texture = itemTextures[item_ID];
 		}
 		else
 		{
@@ -695,24 +724,31 @@ public class GameControllerScript : MonoBehaviour
 		exitsReached++;
 		if (exitsReached == 1)
 		{
-			RenderSettings.ambientLight = Color.red;
+			RenderSettings.fog = true;
 			audioDevice.PlayOneShot(aud_Switch, 0.8f);
 			audioDevice.clip = aud_MachineQuiet;
 			audioDevice.loop = true;
-			audioDevice.Play();
+			chase.Stop();
+			otto.SetActive(value: false);
+			ottoh.SetActive(value: true);
+			player.walkSpeed = 30f;
+			player.runSpeed = 40f;
+			cam.fieldOfView = 70f;
+			animatorBileseni.runtimeAnimatorController = null;
+			if (askerw)
+			{
+				askert.SetActive(value: false);
+				askerh.SetActive(value: true);
+			}
 		}
 		if (exitsReached == 2)
 		{
 			audioDevice.volume = 0.8f;
-			audioDevice.clip = aud_MachineStart;
 			audioDevice.loop = true;
-			audioDevice.Play();
 		}
 		if (exitsReached == 3)
 		{
-			audioDevice.clip = aud_MachineRev;
 			audioDevice.loop = false;
-			audioDevice.Play();
 		}
 	}
 

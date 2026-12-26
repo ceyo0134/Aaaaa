@@ -18,7 +18,7 @@ AnimatorController:
   m_AnimatorLayers:
   - serializedVersion: 5
     m_Name: Base Layer
-    m_StateMachine: {fileID: 1107455593378938906}
+    m_StateMachine: {fileID: 1107709254077376921}
     m_Mask: {fileID: 0}
     m_Motions: []
     m_Behaviours: []
@@ -28,22 +28,22 @@ AnimatorController:
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
---- !u!1107 &1107455593378938906
+--- !u!1107 &1107709254077376921
 AnimatorStateMachine:
-  serializedVersion: 6
+  serializedVersion: 5
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Base Layer
   m_ChildStates:
-  - m_State: {fileID: 1102786642735495281}
+  - m_State: {fileID: 1102724804207875695}
     m_Position: {x: 0, y: 0, z: 0}
-  - m_State: {fileID: 1102203247600898723}
+  - m_State: {fileID: 1102618682377417806}
     m_Position: {x: 250, y: 0, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
-  - {fileID: 1101627530763366165}
+  - {fileID: 1101730242686860875}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
@@ -51,8 +51,8 @@ AnimatorStateMachine:
   m_EntryPosition: {x: 250, y: -100, z: 0}
   m_ExitPosition: {x: 500, y: -100, z: 0}
   m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}
-  m_DefaultState: {fileID: 1102786642735495281}
---- !u!1101 &1101627530763366165
+  m_DefaultState: {fileID: 1102724804207875695}
+--- !u!1101 &1101730242686860875
 AnimatorStateTransition:
   serializedVersion: 3
   m_ObjectHideFlags: 1
@@ -65,7 +65,7 @@ AnimatorStateTransition:
     m_ConditionEvent: ActivateJumpRope
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102203247600898723}
+  m_DstState: {fileID: 1102618682377417806}
   m_Solo: 0
   m_Mute: 0
   m_IsExit: 0
@@ -77,9 +77,9 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1102 &1102786642735495281
+--- !u!1102 &1102724804207875695
 AnimatorState:
-  serializedVersion: 6
+  serializedVersion: 5
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -97,15 +97,15 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: f4e041df25b7863419ef113bd981a3cf, type: 2}
+  m_Motion: {fileID: 7400000, guid: b695eb218dc16994eabaea4516d754d9, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
---- !u!1102 &1102203247600898723
+--- !u!1102 &1102618682377417806
 AnimatorState:
-  serializedVersion: 6
+  serializedVersion: 5
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -123,7 +123,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 6d7fbc6557c5d9a42a406fe5b0779588, type: 2}
+  m_Motion: {fileID: 7400000, guid: a7dd6804c4ff41b4c9e7aa217e51cda3, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:

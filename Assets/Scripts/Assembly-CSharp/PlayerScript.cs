@@ -91,9 +91,9 @@ public class PlayerScript : MonoBehaviour
 		{
 			sensitivityActive = true;
 		}
-		height = base.transform.position.y;
+		height = transform.position.y;
 		stamina = maxStamina;
-		playerRotation = base.transform.rotation;
+		playerRotation = transform.rotation;
 		mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
 		principalBugFixer = 1;
 		flipaturn = 1f;
@@ -101,7 +101,7 @@ public class PlayerScript : MonoBehaviour
 
 	private void Update()
 	{
-		base.transform.position = new Vector3(base.transform.position.x, height, base.transform.position.z);
+		transform.position = new Vector3(transform.position.x, height, transform.position.z);
 		MouseMove();
 		PlayerMove();
 		StaminaCheck();
@@ -110,7 +110,7 @@ public class PlayerScript : MonoBehaviour
 		{
 			gc.LockMouse();
 		}
-		if (jumpRope & ((base.transform.position - frozenPosition).magnitude >= 1f))
+		if (jumpRope & ((transform.position - frozenPosition).magnitude >= 1f))
 		{
 			DeactivateJumpRope();
 		}
@@ -125,9 +125,9 @@ public class PlayerScript : MonoBehaviour
 
 	private void MouseMove()
 	{
-		playerRotation.eulerAngles = new Vector3(playerRotation.eulerAngles.x, playerRotation.eulerAngles.y, fliparoo);
-		playerRotation.eulerAngles += Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
-		base.transform.rotation = playerRotation;
+		float num = ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
+		transform.Rotate(Vector3.up * num);
+		playerRotation = transform.rotation;
 	}
 
 	private void PlayerMove()
@@ -136,25 +136,25 @@ public class PlayerScript : MonoBehaviour
 		Vector3 vector2 = Vector3.zero;
 		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveForward))
 		{
-			vector = base.transform.forward;
+			vector = transform.forward;
 		}
 		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveBackward))
 		{
-			vector = -base.transform.forward;
+			vector = -transform.forward;
 		}
 		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveLeft))
 		{
-			vector2 = -base.transform.right;
+			vector2 = -transform.right;
 		}
 		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveRight))
 		{
-			vector2 = base.transform.right;
+			vector2 = transform.right;
 		}
 		Vector2 stick = MobileInput.Stick;
 		if (stick.sqrMagnitude > 0.04f)
 		{
-			vector = base.transform.forward * stick.y;
-			vector2 = base.transform.right * stick.x;
+			vector = transform.forward * stick.y;
+			vector2 = transform.right * stick.x;
 		}
 		if (stamina > 0f)
 		{
@@ -202,7 +202,7 @@ public class PlayerScript : MonoBehaviour
 			}
 			else if (hugging && !bootsActive)
 			{
-				moveDirection = (firstPrize.velocity * 1.2f * Time.deltaTime + (new Vector3(firstPrizeTransform.position.x, height, firstPrizeTransform.position.z) + new Vector3(Mathf.RoundToInt(firstPrizeTransform.forward.x), 0f, Mathf.RoundToInt(firstPrizeTransform.forward.z)) * 3f - base.transform.position)) * principalBugFixer;
+				moveDirection = (firstPrize.velocity * 1.2f * Time.deltaTime + (new Vector3(firstPrizeTransform.position.x, height, firstPrizeTransform.position.z) + new Vector3(Mathf.RoundToInt(firstPrizeTransform.forward.x), 0f, Mathf.RoundToInt(firstPrizeTransform.forward.z)) * 3f - transform.position)) * principalBugFixer;
 			}
 			else if (jumpRope)
 			{
@@ -309,7 +309,7 @@ public class PlayerScript : MonoBehaviour
 	{
 		jumpRopeScreen.SetActive(value: true);
 		jumpRope = true;
-		frozenPosition = base.transform.position;
+		frozenPosition = transform.position;
 	}
 
 	public void DeactivateJumpRope()

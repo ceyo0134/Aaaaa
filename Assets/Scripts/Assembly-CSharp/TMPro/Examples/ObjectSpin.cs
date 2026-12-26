@@ -33,7 +33,7 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			m_transform = base.transform;
+			m_transform = transform;
 			m_initial_Rotation = m_transform.rotation.eulerAngles;
 			m_initial_Position = m_transform.position;
 			Light component = GetComponent<Light>();

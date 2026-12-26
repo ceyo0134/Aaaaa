@@ -8,40 +8,40 @@ LightingDataAsset:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LightingData
-  m_Scene: {fileID: 102900000, guid: 15a1fbf7f9589b645826d05f11d0acb1, type: 3}
+  m_Scene: {fileID: 102900000, guid: 10fcb0d26d0b12148947b83c9836dd08, type: 3}
   m_Lightmaps: []
   m_AOTextures: []
   m_LightmapsCacheFiles: []
   m_LightProbes: {fileID: 0}
   m_LightmapsMode: 1
   m_BakedAmbientProbeInLinear:
-    sh[ 0]: 0.11480223
-    sh[ 1]: 0.0061474256
-    sh[ 2]: -0.010436032
-    sh[ 3]: 1.3901135E-06
-    sh[ 4]: 7.098735E-07
-    sh[ 5]: -0.001517477
-    sh[ 6]: 0.012213718
-    sh[ 7]: -9.174177E-06
-    sh[ 8]: 0.017304745
-    sh[ 9]: 0.11976789
-    sh[10]: 0.037203915
-    sh[11]: -0.01835667
-    sh[12]: 3.2608932E-06
-    sh[13]: 1.5658061E-06
-    sh[14]: -0.0032818792
-    sh[15]: 0.014490275
-    sh[16]: -1.1007591E-05
-    sh[17]: 0.019398259
-    sh[18]: 0.10575684
-    sh[19]: 0.06389071
-    sh[20]: -0.024779387
-    sh[21]: 5.9575195E-06
-    sh[22]: 2.940916E-06
-    sh[23]: -0.006766433
-    sh[24]: 0.012178227
-    sh[25]: -8.383577E-06
-    sh[26]: 0.013148044
+    sh[ 0]: 0
+    sh[ 1]: 0
+    sh[ 2]: 0
+    sh[ 3]: 0
+    sh[ 4]: 0
+    sh[ 5]: 0
+    sh[ 6]: 0
+    sh[ 7]: 0
+    sh[ 8]: 0
+    sh[ 9]: 0
+    sh[10]: 0
+    sh[11]: 0
+    sh[12]: 0
+    sh[13]: 0
+    sh[14]: 0
+    sh[15]: 0
+    sh[16]: 0
+    sh[17]: 0
+    sh[18]: 0
+    sh[19]: 0
+    sh[20]: 0
+    sh[21]: 0
+    sh[22]: 0
+    sh[23]: 0
+    sh[24]: 0
+    sh[25]: 0
+    sh[26]: 0
   m_LightmappedRendererData: []
   m_LightmappedRendererDataIDs: []
   m_EnlightenSceneMapping:
@@ -54,8 +54,7 @@ LightingDataAsset:
   m_Lights: []
   m_LightBakingOutputs: []
   m_BakedReflectionProbeCubemapCacheFiles: []
-  m_BakedReflectionProbeCubemaps:
-  - {fileID: 8900000, guid: 6d86aaa885b9bfe4f9795a005935ece3, type: 3}
+  m_BakedReflectionProbeCubemaps: []
   m_BakedReflectionProbes: []
-  m_EnlightenData: 556e69747946530000000008352e782e7800323032322e332e3632663300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenData: 556e69747946530000000006352e782e7800323031392e342e313566310000000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_EnlightenDataVersion: 112

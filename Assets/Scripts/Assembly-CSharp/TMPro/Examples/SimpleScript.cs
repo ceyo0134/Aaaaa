@@ -12,7 +12,7 @@ namespace TMPro.Examples
 
 		private void Start()
 		{
-			m_textMeshPro = base.gameObject.AddComponent<TextMeshPro>();
+			m_textMeshPro = gameObject.AddComponent<TextMeshPro>();
 			m_textMeshPro.autoSizeTextContainer = true;
 			m_textMeshPro.fontSize = 48f;
 			m_textMeshPro.alignment = TextAlignmentOptions.Center;

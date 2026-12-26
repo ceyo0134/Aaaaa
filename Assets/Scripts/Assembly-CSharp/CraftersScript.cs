@@ -73,7 +73,7 @@ public class CraftersScript : MonoBehaviour
 		}
 		if (!angry)
 		{
-			if ((((base.transform.position - agent.destination).magnitude <= 20f) & ((base.transform.position - player.position).magnitude >= 60f)) || forceShowTime > 0f)
+			if ((((transform.position - agent.destination).magnitude <= 20f) & ((transform.position - player.position).magnitude >= 60f)) || forceShowTime > 0f)
 			{
 				sprite.SetActive(value: true);
 			}
@@ -93,10 +93,10 @@ public class CraftersScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (gc.notebooks >= 18)
+		if (gc.notebooks >= 7)
 		{
-			Vector3 direction = player.position - base.transform.position;
-			if (Physics.Raycast(base.transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
+			Vector3 direction = player.position - transform.position;
+			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
 			{
 				gettingAngry = true;
 			}
@@ -132,7 +132,7 @@ public class CraftersScript : MonoBehaviour
 			player.position = new Vector3(playerTeleportPoint.position.x, 4f, playerTeleportPoint.position.z);
 			baldiAgent.Warp(baldiTeleportPoint.position);
 			cc.enabled = true;
-			base.gameObject.SetActive(value: false);
+			gameObject.SetActive(value: false);
 		}
 	}
 }

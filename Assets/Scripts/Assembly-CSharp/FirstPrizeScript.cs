@@ -78,24 +78,24 @@ public class FirstPrizeScript : MonoBehaviour
 		{
 			agent.autoBraking = true;
 		}
-		angleDiff = Mathf.DeltaAngle(base.transform.eulerAngles.y, Mathf.Atan2(agent.steeringTarget.x - base.transform.position.x, agent.steeringTarget.z - base.transform.position.z) * 57.29578f);
+		angleDiff = Mathf.DeltaAngle(transform.eulerAngles.y, Mathf.Atan2(agent.steeringTarget.x - transform.position.x, agent.steeringTarget.z - transform.position.z) * 57.29578f);
 		if (crazyTime <= 0f)
 		{
 			if (Mathf.Abs(angleDiff) < 5f)
 			{
-				base.transform.LookAt(new Vector3(agent.steeringTarget.x, base.transform.position.y, agent.steeringTarget.z));
+				transform.LookAt(new Vector3(agent.steeringTarget.x, transform.position.y, agent.steeringTarget.z));
 				agent.speed = currentSpeed;
 			}
 			else
 			{
-				base.transform.Rotate(new Vector3(0f, turnSpeed * Mathf.Sign(angleDiff) * Time.deltaTime, 0f));
+				transform.Rotate(new Vector3(0f, turnSpeed * Mathf.Sign(angleDiff) * Time.deltaTime, 0f));
 				agent.speed = 0f;
 			}
 		}
 		else
 		{
 			agent.speed = 0f;
-			base.transform.Rotate(new Vector3(0f, 180f * Time.deltaTime, 0f));
+			transform.Rotate(new Vector3(0f, 180f * Time.deltaTime, 0f));
 			crazyTime -= Time.deltaTime;
 		}
 		motorAudio.pitch = (agent.velocity.magnitude + 1f) * Time.timeScale;
@@ -103,8 +103,8 @@ public class FirstPrizeScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		Vector3 direction = player.position - base.transform.position;
-		if (Physics.Raycast(base.transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
+		Vector3 direction = player.position - transform.position;
+		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
 		{
 			if (!playerSeen && !audioDevice.isPlaying)
 			{
@@ -127,7 +127,7 @@ public class FirstPrizeScript : MonoBehaviour
 			playerSeen = false;
 			Wander();
 		}
-		else if ((agent.velocity.magnitude <= 1f) & (coolDown <= 0f) & ((base.transform.position - agent.destination).magnitude < 5f))
+		else if ((agent.velocity.magnitude <= 1f) & (coolDown <= 0f) & ((transform.position - agent.destination).magnitude < 5f))
 		{
 			Wander();
 		}
@@ -139,7 +139,7 @@ public class FirstPrizeScript : MonoBehaviour
 		agent.SetDestination(wanderTarget.position);
 		hugAnnounced = false;
 		int num = Mathf.RoundToInt(Random.Range(0f, 9f));
-		if ((!audioDevice.isPlaying && num == 0) & (coolDown <= 0f))
+		if (!audioDevice.isPlaying & (num == 0) & (coolDown <= 0f))
 		{
 			int num2 = Mathf.RoundToInt(Random.Range(0f, 1f));
 			audioDevice.PlayOneShot(aud_Random[num2]);

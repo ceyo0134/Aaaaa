@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PickupScript : MonoBehaviour
 {
@@ -7,66 +6,64 @@ public class PickupScript : MonoBehaviour
 
 	public Transform player;
 
-	public float pickupRange = 10f;
-
-	private void Start()
-	{
-		if (SceneManager.GetActiveScene().name == "SismanModu")
-		{
-			pickupRange = 25f;
-		}
-	}
-
 	private void Update()
 	{
-		if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && Vector3.Distance(player.position, base.transform.position) < pickupRange)
+		if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo))
 		{
-			switch (hitInfo.transform.name)
+			if ((hitInfo.transform.name == "Pickup_EnergyFlavoredZestyBar") & (Vector3.Distance(player.position, transform.position) < 10f))
 			{
-			case "Pickup_EnergyFlavoredZestyBar":
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(1);
-				break;
-			case "Pickup_YellowDoorLock":
+			}
+			else if ((hitInfo.transform.name == "Pickup_YellowDoorLock") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(2);
-				break;
-			case "Pickup_Key":
+			}
+			else if ((hitInfo.transform.name == "Pickup_Key") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(3);
-				break;
-			case "Pickup_BSODA":
+			}
+			else if ((hitInfo.transform.name == "Pickup_BSODA") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(4);
-				break;
-			case "Pickup_Quarter":
+			}
+			else if ((hitInfo.transform.name == "Pickup_Quarter") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(5);
-				break;
-			case "Pickup_Tape":
+			}
+			else if ((hitInfo.transform.name == "Pickup_Tape") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(6);
-				break;
-			case "Pickup_AlarmClock":
+			}
+			else if ((hitInfo.transform.name == "Pickup_AlarmClock") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(7);
-				break;
-			case "Pickup_WD-3D":
+			}
+			else if ((hitInfo.transform.name == "Pickup_WD-3D") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(8);
-				break;
-			case "Pickup_SafetyScissors":
+			}
+			else if ((hitInfo.transform.name == "Pickup_SafetyScissors") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(9);
-				break;
-			case "Pickup_BigBoots":
+			}
+			else if ((hitInfo.transform.name == "Pickup_BigBoots") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(10);
-				break;
-			case "Pickup_Teleporter":
+			}
+			else if ((hitInfo.transform.name == "Pickup_Teleporter") & (Vector3.Distance(player.position, transform.position) < 10f))
+			{
 				hitInfo.transform.gameObject.SetActive(value: false);
 				gc.CollectItem(11);
-				break;
 			}
 		}
 	}

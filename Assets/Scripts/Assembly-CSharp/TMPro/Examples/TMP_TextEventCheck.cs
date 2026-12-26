@@ -32,12 +32,12 @@ namespace TMPro.Examples
 
 		private void OnCharacterSelection(char c, int index)
 		{
-			Debug.Log("Character [" + c + "] at Index: " + index + " has been selected.");
+			Debug.Log("Character [" + c.ToString() + "] at Index: " + index + " has been selected.");
 		}
 
 		private void OnSpriteSelection(char c, int index)
 		{
-			Debug.Log("Sprite [" + c + "] at Index: " + index + " has been selected.");
+			Debug.Log("Sprite [" + c.ToString() + "] at Index: " + index + " has been selected.");
 		}
 
 		private void OnWordSelection(string word, int firstCharacterIndex, int length)

@@ -36,7 +36,7 @@ public class AlarmClockScript : MonoBehaviour
 		}
 		else
 		{
-			Object.Destroy(base.gameObject, 0f);
+			Object.Destroy(gameObject, 0f);
 		}
 	}
 
@@ -45,7 +45,7 @@ public class AlarmClockScript : MonoBehaviour
 		rang = true;
 		if (baldi.isActiveAndEnabled)
 		{
-			baldi.Hear(base.transform.position, 8f);
+			baldi.Hear(transform.position, 8f);
 		}
 		audioDevice.clip = ring;
 		audioDevice.loop = false;

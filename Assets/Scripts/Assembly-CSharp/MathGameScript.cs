@@ -90,8 +90,7 @@ public class MathGameScript : MonoBehaviour
 	private void Start()
 	{
 		gc.ActivateLearningGame();
-		playerAnswer.shouldHideSoftKeyboard = true;
-		gc.DeactivateLearningGame(base.gameObject);
+		gc.DeactivateLearningGame(gameObject);
 		if (gc.notebooks == 1)
 		{
 			QueueAudio(bal_intro);
@@ -336,12 +335,12 @@ public class MathGameScript : MonoBehaviour
 		{
 			baldiScript.GetAngry(-1f);
 		}
-		gc.DeactivateLearningGame(base.gameObject);
+		gc.DeactivateLearningGame(gameObject);
 	}
 
 	public void ButtonPress(int value)
 	{
-		if (value >= 0 && value <= 9)
+		if ((value >= 0) & (value <= 9))
 		{
 			playerAnswer.text += value;
 		}

@@ -5,6 +5,14 @@ public class BaldiScript : MonoBehaviour
 {
 	public bool db;
 
+	public AnimasyonAta pp;
+
+	public AnimasyonAta pl;
+
+	public ScreenFlash flash;
+
+	public PlayerScript pyer;
+
 	public float baseTime;
 
 	public float speed;
@@ -61,9 +69,7 @@ public class BaldiScript : MonoBehaviour
 
 	public GameControllerScript gc;
 
-	public GameObject Chase;
-
-	public AnimasyonAta hud;
+	public bool chase;
 
 	private void Start()
 	{
@@ -86,9 +92,21 @@ public class BaldiScript : MonoBehaviour
 		else
 		{
 			Move();
-			gc.GCChase = true;
-			Chase.SetActive(value: true);
-			hud.ControlleriAtaVeOynat();
+			if (!chase)
+			{
+				chase = true;
+				gc.chase.Play();
+				gc.asker.Play();
+				if (!gc.fog)
+				{
+					RenderSettings.fog = false;
+				}
+				pp.ControlleriAtaVeOynat();
+				pl.ControlleriAtaVeOynat();
+				flash.TriggerFlash(1f);
+				pyer.walkSpeed = 70f;
+				pyer.runSpeed = 100f;
+			}
 		}
 		if (coolDown > 0f)
 		{
@@ -127,15 +145,15 @@ public class BaldiScript : MonoBehaviour
 	{
 		if (moveFrames > 0f)
 		{
-			moveFrames -= 1f;
+			moveFrames--;
 			agent.speed = speed;
 		}
 		else
 		{
 			agent.speed = 0f;
 		}
-		Vector3 direction = player.position - base.transform.position;
-		if (Physics.Raycast(base.transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
+		Vector3 direction = player.position - transform.position;
+		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
 		{
 			db = true;
 			TargetPlayer();
@@ -163,17 +181,17 @@ public class BaldiScript : MonoBehaviour
 
 	private void Move()
 	{
-		if ((base.transform.position == previous) & (coolDown < 0f))
+		if ((transform.position == previous) & (coolDown < 0f))
 		{
 			Wander();
 		}
 		moveFrames = 10f;
 		timeToMove = baldiWait - baldiTempAnger;
-		previous = base.transform.position;
+		previous = transform.position;
 		baldiAudio.PlayOneShot(slap);
 		if (rumble)
 		{
-			float num = Vector3.Distance(base.transform.position, player.position);
+			float num = Vector3.Distance(transform.position, player.position);
 			if (num < vibrationDistance)
 			{
 				_ = num / vibrationDistance;

@@ -24,11 +24,11 @@ namespace TMPro.Examples
 		{
 			if (ObjectType == objectType.TextMeshPro)
 			{
-				m_text = GetComponent<TextMeshPro>() ?? base.gameObject.AddComponent<TextMeshPro>();
+				m_text = GetComponent<TextMeshPro>() ?? gameObject.AddComponent<TextMeshPro>();
 			}
 			else
 			{
-				m_text = GetComponent<TextMeshProUGUI>() ?? base.gameObject.AddComponent<TextMeshProUGUI>();
+				m_text = GetComponent<TextMeshProUGUI>() ?? gameObject.AddComponent<TextMeshProUGUI>();
 			}
 			m_text.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Anton SDF");
 			m_text.fontSharedMaterial = Resources.Load<Material>("Fonts & Materials/Anton SDF - Drop Shadow");

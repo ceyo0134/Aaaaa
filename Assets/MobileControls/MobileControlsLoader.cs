@@ -8,6 +8,7 @@ public static class MobileControlsLoader
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	private static void Init()
 	{
+		TestHelper.ReadRequest();
 		SceneManager.sceneLoaded += OnSceneLoaded;
 	}
 
@@ -67,43 +68,9 @@ public static class MobileControlsLoader
 			}
 		}
 
-		// Menu 853 birim genislige gore dizilmis; kenara bagli orta ogeler genis ekranda resimlerinden kaymasin.
 		if (scene.name == "MainMenu")
 		{
-			foreach (RectTransform rect in Resources.FindObjectsOfTypeAll<RectTransform>())
-			{
-				if (!rect.gameObject.scene.IsValid() || rect.parent == null || rect.parent.GetComponent<CanvasScaler>() == null || rect.anchorMin.x != rect.anchorMax.x)
-				{
-					continue;
-				}
-				if (rect.name == "Background2")
-				{
-					// Soldaki koyu menu seridi ekranin kenarina kadar uzasin; icindeki dugme yerinde kalsin.
-					const float extra = 200f;
-					rect.offsetMin -= new Vector2(extra, 0f);
-					foreach (RectTransform child in rect)
-					{
-						child.anchoredPosition += new Vector2(extra * 0.5f, 0f);
-					}
-					continue;
-				}
-				float shift = 0f;
-				if (rect.anchorMin.x == 0f && rect.anchoredPosition.x >= 100f)
-				{
-					shift = -426.67f;
-				}
-				else if (rect.anchorMin.x == 1f && rect.anchoredPosition.x <= -100f)
-				{
-					shift = 426.67f;
-				}
-				if (shift != 0f)
-				{
-					Vector2 position = rect.anchoredPosition;
-					rect.anchorMin = new Vector2(0.5f, rect.anchorMin.y);
-					rect.anchorMax = new Vector2(0.5f, rect.anchorMax.y);
-					rect.anchoredPosition = new Vector2(position.x + shift, position.y);
-				}
-			}
+			AddCreditsLine();
 		}
 
 		GameControllerScript game = Object.FindObjectOfType<GameControllerScript>();
@@ -140,5 +107,44 @@ public static class MobileControlsLoader
 				Debug.LogError("Esya dugmesi bulunamadi");
 			}
 		}
+	}
+
+	// Yapimcilar resmindeki listenin altina bir satir ekler.
+	private static void AddCreditsLine()
+	{
+		RawImage page = null;
+		foreach (RawImage image in Resources.FindObjectsOfTypeAll<RawImage>())
+		{
+			if (image.gameObject.scene.IsValid() && image.name == "Credits")
+			{
+				page = image;
+			}
+		}
+		TMPro.TMP_FontAsset font = null;
+		foreach (TMPro.TMP_Text text in Resources.FindObjectsOfTypeAll<TMPro.TMP_Text>())
+		{
+			if (text.gameObject.scene.IsValid() && text.font != null && text.font.name.StartsWith("COMIC"))
+			{
+				font = text.font;
+				break;
+			}
+		}
+		if (page == null || font == null)
+		{
+			Debug.LogError("Credits satiri eklenemedi");
+			return;
+		}
+		TMPro.TextMeshProUGUI line = new GameObject("MobilYapimci", typeof(RectTransform)).AddComponent<TMPro.TextMeshProUGUI>();
+		line.transform.SetParent(page.transform, false);
+		line.font = font;
+		line.text = "Mobil Yapimci: ceyo0134";
+		line.fontSize = 20f;
+		line.color = Color.white;
+		line.alignment = TMPro.TextAlignmentOptions.Center;
+		line.raycastTarget = false;
+		RectTransform rect = line.rectTransform;
+		rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+		rect.sizeDelta = new Vector2(500f, 32f);
+		rect.anchoredPosition = new Vector2(0f, 31f);
 	}
 }

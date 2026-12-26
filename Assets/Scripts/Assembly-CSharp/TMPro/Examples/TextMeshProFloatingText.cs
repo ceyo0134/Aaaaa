@@ -27,8 +27,8 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			m_transform = base.transform;
-			m_floatingText = new GameObject(base.name + " floating text");
+			m_transform = transform;
+			m_floatingText = new GameObject(name + " floating text");
 			m_cameraTransform = Camera.main.transform;
 		}
 

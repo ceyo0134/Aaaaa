@@ -34,7 +34,7 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			if (base.enabled)
+			if (enabled)
 			{
 				m_camera = Camera.main;
 				Application.targetFrameRate = -1;

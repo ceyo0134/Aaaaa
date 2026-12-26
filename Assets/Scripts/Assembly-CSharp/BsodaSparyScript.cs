@@ -11,17 +11,17 @@ public class BsodaSparyScript : MonoBehaviour
 	private void Start()
 	{
 		rb = GetComponent<Rigidbody>();
-		rb.velocity = base.transform.forward * speed;
+		rb.velocity = transform.forward * speed;
 		lifeSpan = 30f;
 	}
 
 	private void Update()
 	{
-		rb.velocity = base.transform.forward * speed;
+		rb.velocity = transform.forward * speed;
 		lifeSpan -= Time.deltaTime;
 		if (lifeSpan < 0f)
 		{
-			Object.Destroy(base.gameObject, 0f);
+			Object.Destroy(gameObject, 0f);
 		}
 	}
 }

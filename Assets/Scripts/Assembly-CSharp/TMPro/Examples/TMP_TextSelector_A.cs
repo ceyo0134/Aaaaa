@@ -19,7 +19,7 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			m_TextMeshPro = base.gameObject.GetComponent<TextMeshPro>();
+			m_TextMeshPro = gameObject.GetComponent<TextMeshPro>();
 			m_Camera = Camera.main;
 			m_TextMeshPro.ForceMeshUpdate();
 		}

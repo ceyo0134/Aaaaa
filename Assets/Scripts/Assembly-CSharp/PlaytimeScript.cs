@@ -77,8 +77,8 @@ public class PlaytimeScript : MonoBehaviour
 	{
 		if (!ps.jumpRope)
 		{
-			Vector3 direction = player.position - base.transform.position;
-			if (Physics.Raycast(base.transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((base.transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
+			Vector3 direction = player.position - transform.position;
+			if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
 			{
 				playerSeen = true;
 				TargetPlayer();
@@ -98,7 +98,7 @@ public class PlaytimeScript : MonoBehaviour
 		{
 			if (!jumpRopeStarted)
 			{
-				agent.Warp(base.transform.position - base.transform.forward * 10f);
+				agent.Warp(transform.position - transform.forward * 10f);
 			}
 			jumpRopeStarted = true;
 			agent.speed = 0f;

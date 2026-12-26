@@ -16,9 +16,9 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: IsoBeye
-  productName: KOLA CIKOLATA
-  defaultCursor: {fileID: 2800000, guid: 10caca23b4f3cf243ab7dc12a434416d, type: 3}
+  companyName: otto
+  productName: TAMAM ULAN OTTO
+  defaultCursor: {fileID: 2800000, guid: bf14ed872bf135c4b8d8bd516b23a4a3, type: 3}
   cursorHotspot: {x: 10, y: 2}
   m_SplashScreenBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_ShowUnitySplashScreen: 1
@@ -44,13 +44,15 @@ PlayerSettings:
     width: 1
     height: 1
   m_SplashScreenLogos:
-  - logo: {fileID: 21300000, guid: 8a9f63c9f27fa2947aeb0b4c7a154f0e, type: 2}
+  - logo: {fileID: 10404, guid: 0000000000000000e000000000000000, type: 0}
     duration: 3
-  - logo: {fileID: 21300000, guid: dc206f90387036d4db485427e8dad898, type: 2}
+  - logo: {fileID: 21300000, guid: f6a1baee546604146a18f9735327579e, type: 2}
     duration: 3
-  - logo: {fileID: 21300000, guid: bc413a9c99e25914e8697363f6bae204, type: 2}
+  - logo: {fileID: 21300000, guid: 5aebf1e193da42145a24cdd839a1bdb4, type: 2}
     duration: 3
-  - logo: {fileID: 21300000, guid: aa113372f83fc9a4a9bf4b8f8a580a6c, type: 2}
+  - logo: {fileID: 21300000, guid: 1881584730e98d84f9637ef5fe8344e5, type: 2}
+    duration: 3
+  - logo: {fileID: 21300000, guid: b9b90814b76512847a870e595b622ee5, type: 2}
     duration: 3
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
@@ -175,7 +177,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.ceyo.kolacikolata
+    Android: com.ceyo.tamamulanotto
   buildNumber: {}
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1

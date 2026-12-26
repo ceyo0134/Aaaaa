@@ -28,25 +28,29 @@ public class Singleton<T> : MonoBehaviour where T : Component
 
 	public static bool Exist => instance != null;
 
+	[RuntimeInitializeOnLoadMethod]
+	private static void Init()
+	{
+		Application.quitting += () =>
+		{
+			isApplicationQuitting = true;
+		};
+	}
+
 	protected virtual void Awake()
 	{
 		isApplicationQuitting = false;
 		if (instance != null && instance != this)
 		{
-			Object.Destroy(base.gameObject);
+			Object.Destroy(gameObject);
 			return;
 		}
 		instance = this as T;
 		OnAwake();
-		if (base.transform.parent == null)
+		if (transform.parent == null)
 		{
-			Object.DontDestroyOnLoad(base.gameObject);
+			Object.DontDestroyOnLoad(gameObject);
 		}
-	}
-
-	protected virtual void OnApplicationQuit()
-	{
-		isApplicationQuitting = true;
 	}
 
 	protected virtual void OnDestroy()
@@ -71,8 +75,8 @@ public class Singleton<T> : MonoBehaviour where T : Component
 
 	private static T CreateInstance()
 	{
-		GameObject obj = new GameObject(typeof(T).Name);
-		Object.DontDestroyOnLoad(obj);
-		return obj.AddComponent<T>();
+		GameObject gameObject = new GameObject(typeof(T).Name);
+		Object.DontDestroyOnLoad(gameObject);
+		return gameObject.AddComponent<T>();
 	}
 }

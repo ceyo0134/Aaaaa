@@ -1,22 +1,21 @@
 fileFormatVersion: 2
-guid: 61b25f9a1d5eba64b9f616406b60b5c5
-timeCreated: 1798286603
+guid: 8c0d1339ebac5304eb0d6c68edd28091
+timeCreated: 1798294475
 licenseType: Free
 AudioImporter:
-  serializedVersion: 7
+  serializedVersion: 6
   externalObjects: {}
   defaultSettings:
-    serializedVersion: 2
     loadType: 1
     sampleRateSetting: 0
     sampleRateOverride: 0
     compressionFormat: 1
     quality: 0
     conversionMode: 0
-    preloadAudioData: 0
   platformSettingOverrides: {}
   forceToMono: 0
   normalize: 0
+  preloadAudioData: 1
   loadInBackground: 0
   ambisonic: 0
   3D: 0
@@ -26,24 +25,20 @@ AudioImporter:
     compSize: 0
   output:
     outputSettings:
-      serializedVersion: 2
       loadType: 0
       sampleRateSetting: 0
       sampleRateOverride: 0
       compressionFormat: 0
       quality: 0
       conversionMode: 0
-      preloadAudioData: 0
     outputContainerFormat: 0
     editorOutputSettings:
-      serializedVersion: 2
       loadType: 0
       sampleRateSetting: 0
       sampleRateOverride: 0
       compressionFormat: 0
       quality: 0
       conversionMode: 0
-      preloadAudioData: 0
     editorOutputContainerFormat: 0
   userData:
   assetBundleName:

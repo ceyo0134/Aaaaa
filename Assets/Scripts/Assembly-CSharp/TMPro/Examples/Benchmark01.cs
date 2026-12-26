@@ -29,7 +29,7 @@ namespace TMPro.Examples
 		{
 			if (BenchmarkType == 0)
 			{
-				m_textMeshPro = base.gameObject.AddComponent<TextMeshPro>();
+				m_textMeshPro = gameObject.AddComponent<TextMeshPro>();
 				m_textMeshPro.autoSizeTextContainer = true;
 				if (TMProFont != null)
 				{
@@ -44,7 +44,7 @@ namespace TMPro.Examples
 			}
 			else if (BenchmarkType == 1)
 			{
-				m_textMesh = base.gameObject.AddComponent<TextMesh>();
+				m_textMesh = gameObject.AddComponent<TextMesh>();
 				if (TextMeshFont != null)
 				{
 					m_textMesh.font = TextMeshFont;

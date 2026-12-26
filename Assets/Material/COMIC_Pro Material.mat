@@ -2,25 +2,20 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 8
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: COMIC_Pro Material
-  m_Shader: {fileID: 4800000, guid: e29195e9d02c71241a5ba1de2f3c1c2a, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _ENVIRONMENTREFLECTIONS_OFF
+  m_Shader: {fileID: 4800000, guid: d9b66254ecb4afd44933c724161d94be, type: 3}
+  m_ShaderKeywords: _ENVIRONMENTREFLECTIONS_OFF
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -29,10 +24,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: eeb47f9924df1f04187ede118abddbf5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 396727c25ff0ba94c889315bf20f2c81, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Ints: {}
     m_Floats:
       _AlphaClip: 0
       _Blend: 0
@@ -74,4 +68,3 @@ Material:
       _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
       _FaceColor: {r: 1, g: 1, b: 1, a: 1}
       _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
-  m_BuildTextureStacks: []

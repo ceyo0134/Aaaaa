@@ -30,7 +30,7 @@ namespace TMPro.Examples
 		{
 			if (BenchmarkType == 0)
 			{
-				m_textMeshPro = base.gameObject.AddComponent<TextMeshProUGUI>();
+				m_textMeshPro = gameObject.AddComponent<TextMeshProUGUI>();
 				if (TMProFont != null)
 				{
 					m_textMeshPro.font = TMProFont;
@@ -43,7 +43,7 @@ namespace TMPro.Examples
 			}
 			else if (BenchmarkType == 1)
 			{
-				m_textMesh = base.gameObject.AddComponent<Text>();
+				m_textMesh = gameObject.AddComponent<Text>();
 				if (TextMeshFont != null)
 				{
 					m_textMesh.font = TextMeshFont;

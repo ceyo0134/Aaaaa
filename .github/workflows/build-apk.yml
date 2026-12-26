@@ -1,9 +1,9 @@
-name: Kola Cikolata APK Derle
+name: Tamam Ulan Otto APK Derle
 
 on:
   workflow_dispatch:
   push:
-    branches: [kolacikolata]
+    branches: [tamamulanotto]
     paths: ['Assets/**', 'Packages/**', 'ProjectSettings/**', '.github/workflows/build-apk.yml', '.github/fix_shaders.py']
 
 permissions:
@@ -65,8 +65,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-KolaCikolata-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: Library-KolaCikolata-
+          key: Library-TamamUlanOtto-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-TamamUlanOtto-
 
       - name: Gercek TMP shader'larini koy
         run: python3 .github/fix_shaders.py
@@ -81,13 +81,13 @@ jobs:
           unityVersion: 2022.3.62f3
           targetPlatform: Android
           androidExportType: androidPackage
-          buildName: KOLA_CIKOLATA
+          buildName: TAMAM_ULAN_OTTO
           versioning: None
 
       - name: APK'yı yükle
         uses: actions/upload-artifact@v4
         with:
-          name: KOLA_CIKOLATA-apk
+          name: TAMAM_ULAN_OTTO-apk
           path: build/Android/*.apk
           if-no-files-found: error
 
@@ -95,9 +95,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="kolacikolata-${{ github.run_number }}"
-          sudo cp build/Android/KOLA_CIKOLATA.apk KOLA_CIKOLATA.apk
-          gh release create "$TAG" KOLA_CIKOLATA.apk --repo "${{ github.repository }}" --title "KOLA_CIKOLATA APK #${{ github.run_number }}" --notes "KOLA_CIKOLATA + mobil kontroller. Doğrudan indir: KOLA_CIKOLATA.apk" --target kolacikolata --latest=false
+          TAG="tamamulanotto-${{ github.run_number }}"
+          sudo cp build/Android/TAMAM_ULAN_OTTO.apk TAMAM_ULAN_OTTO.apk
+          gh release create "$TAG" TAMAM_ULAN_OTTO.apk --repo "${{ github.repository }}" --title "TAMAM_ULAN_OTTO APK #${{ github.run_number }}" --notes "TAMAM_ULAN_OTTO + mobil kontroller. Doğrudan indir: TAMAM_ULAN_OTTO.apk" --target tamamulanotto --latest=false
 
   test:
     needs: android
@@ -109,8 +109,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: KOLA_CIKOLATA-apk
-      - run: mv KOLA_CIKOLATA.apk app.apk || mv */KOLA_CIKOLATA.apk app.apk
+          name: TAMAM_ULAN_OTTO-apk
+      - run: mv TAMAM_ULAN_OTTO.apk app.apk || mv */TAMAM_ULAN_OTTO.apk app.apk
       - name: KVM ac
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -129,12 +129,12 @@ jobs:
         with:
           name: test-goruntuleri
           path: shots
-      - name: Sonuclari test-kolacikolata dalina yaz
+      - name: Sonuclari test-tamamulanotto dalina yaz
         if: always()
         run: |
           cp -r shots /tmp/shots
           cd /tmp/shots
-          git init -q -b test-kolacikolata
+          git init -q -b test-tamamulanotto
           git add -A
           git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "Test sonucu"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-kolacikolata
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-tamamulanotto

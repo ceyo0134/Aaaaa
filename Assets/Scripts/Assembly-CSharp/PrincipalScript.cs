@@ -114,8 +114,8 @@ public class PrincipalScript : MonoBehaviour
 	{
 		if (!angry)
 		{
-			aim = player.position - base.transform.position;
-			if (Physics.Raycast(base.transform.position, aim, out hit, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hit.transform.tag == "Player") & (playerScript.guilt > 0f) & !inOffice & !angry)
+			aim = player.position - transform.position;
+			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hit.transform.tag == "Player") & (playerScript.guilt > 0f) & !inOffice & !angry)
 			{
 				seesRuleBreak = true;
 			}
@@ -127,8 +127,8 @@ public class PrincipalScript : MonoBehaviour
 					Wander();
 				}
 			}
-			aim = bully.position - base.transform.position;
-			if (Physics.Raycast(base.transform.position, aim, out hit, float.PositiveInfinity, 769) & (hit.transform.name == "Its a Bully") & (bullyScript.guilt > 0f) & !inOffice & !angry)
+			aim = bully.position - transform.position;
+			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769) & (hit.transform.name == "Its a Bully") & (bullyScript.guilt > 0f) & !inOffice & !angry)
 			{
 				TargetBully();
 			}
@@ -213,7 +213,7 @@ public class PrincipalScript : MonoBehaviour
 			officeDoor.LockDoor(lockTime[detentions]);
 			if (baldiScript.isActiveAndEnabled)
 			{
-				baldiScript.Hear(base.transform.position, 8f);
+				baldiScript.Hear(transform.position, 8f);
 			}
 			coolDown = 5f;
 			angry = false;

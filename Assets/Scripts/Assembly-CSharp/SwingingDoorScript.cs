@@ -95,7 +95,7 @@ public class SwingingDoorScript : MonoBehaviour
 			myAudio.PlayOneShot(doorOpen, 1f);
 			if (other.tag == "Player" && baldi.isActiveAndEnabled)
 			{
-				baldi.Hear(base.transform.position, 1f);
+				baldi.Hear(transform.position, 1f);
 			}
 		}
 	}

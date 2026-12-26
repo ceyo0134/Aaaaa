@@ -26,7 +26,7 @@ public class TapePlayerRecordingsScript : MonoBehaviour
 		audioDevice.PlayOneShot(recordings[audVal]);
 		if (baldi.isActiveAndEnabled)
 		{
-			baldi.Hear(base.transform.position, 4f);
+			baldi.Hear(transform.position, 4f);
 		}
 	}
 }

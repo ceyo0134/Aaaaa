@@ -14,7 +14,7 @@ public class NearExitTriggerScript : MonoBehaviour
 			es.Lower();
 			if (gc.baldiScrpt.isActiveAndEnabled)
 			{
-				gc.baldiScrpt.Hear(base.transform.position, 8f);
+				gc.baldiScrpt.Hear(transform.position, 8f);
 			}
 		}
 	}

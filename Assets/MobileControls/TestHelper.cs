@@ -4,26 +4,45 @@ using UnityEngine;
 // F5: en yakin deftere isinla, F6: eline BSODA ver.
 public class TestHelper : MonoBehaviour
 {
+	private static bool requested;
+
 	private GameControllerScript game;
 
-	public static void AttachIfRequested(GameObject host, GameControllerScript game)
+	public static void ReadRequest()
 	{
 #if UNITY_ANDROID && !UNITY_EDITOR
+		if (requested)
+		{
+			return;
+		}
 		using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
 		using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
 		using (AndroidJavaObject intent = activity.Call<AndroidJavaObject>("getIntent"))
 		{
-			if (intent.Call<bool>("getBooleanExtra", "ceyotest", false))
-			{
-				host.AddComponent<TestHelper>().game = game;
-				Debug.Log("Test yardimcisi acik");
-			}
+			requested = intent.Call<bool>("getBooleanExtra", "ceyotest", false);
 		}
 #endif
 	}
 
+	public static void AttachIfRequested(GameObject host, GameControllerScript game)
+	{
+		if (requested)
+		{
+			host.AddComponent<TestHelper>().game = game;
+			Debug.Log("Test yardimcisi acik");
+		}
+	}
+
 	private void Update()
 	{
+		if (Input.GetKeyDown(KeyCode.F7))
+		{
+			foreach (UnityEngine.AI.NavMeshAgent agent in Object.FindObjectsOfType<UnityEngine.AI.NavMeshAgent>())
+			{
+				Debug.Log("Test: " + agent.name + " konum " + agent.transform.position + " navmesh " + agent.isOnNavMesh + " yol " + agent.hasPath + " hiz " + agent.velocity.magnitude.ToString("F1") + " uzaklik " + Vector3.Distance(agent.transform.position, game.player.transform.position).ToString("F0"));
+			}
+			Debug.Log("Test: yuva " + game.itemSelected + " defter " + game.notebooks + " spoop " + game.spoopMode);
+		}
 		if (Input.GetKeyDown(KeyCode.F6))
 		{
 			game.CollectItem(4);
@@ -59,8 +78,7 @@ public class TestHelper : MonoBehaviour
 			CharacterController body = player.GetComponent<CharacterController>();
 			body.enabled = false;
 			player.transform.position = target + direction * 5f;
-			player.playerRotation = Quaternion.LookRotation(-direction);
-			player.transform.rotation = player.playerRotation;
+			player.transform.rotation = Quaternion.LookRotation(-direction);
 			body.enabled = true;
 			Debug.Log("Test: deftere isinlandi, defter " + game.notebooks);
 		}

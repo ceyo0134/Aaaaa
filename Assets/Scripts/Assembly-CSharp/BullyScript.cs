@@ -49,7 +49,7 @@ public class BullyScript : MonoBehaviour
 		if (active)
 		{
 			activeTime += Time.deltaTime;
-			if ((activeTime >= 180f) & ((base.transform.position - player.position).magnitude >= 120f))
+			if ((activeTime >= 180f) & ((transform.position - player.position).magnitude >= 120f))
 			{
 				Reset();
 			}
@@ -62,8 +62,8 @@ public class BullyScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		Vector3 direction = player.position - base.transform.position;
-		if (Physics.Raycast(base.transform.position + new Vector3(0f, 4f, 0f), direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((base.transform.position - player.position).magnitude <= 30f) & active)
+		Vector3 direction = player.position - transform.position;
+		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
 		{
 			if (!spoken)
 			{
@@ -78,11 +78,11 @@ public class BullyScript : MonoBehaviour
 	private void Activate()
 	{
 		wanderer.GetNewTargetHallway();
-		base.transform.position = wanderTarget.position + new Vector3(0f, 5f, 0f);
-		while ((base.transform.position - player.position).magnitude < 20f)
+		transform.position = wanderTarget.position + new Vector3(0f, 5f, 0f);
+		while ((transform.position - player.position).magnitude < 20f)
 		{
 			wanderer.GetNewTargetHallway();
-			base.transform.position = wanderTarget.position + new Vector3(0f, 5f, 0f);
+			transform.position = wanderTarget.position + new Vector3(0f, 5f, 0f);
 		}
 		active = true;
 	}
@@ -119,7 +119,7 @@ public class BullyScript : MonoBehaviour
 
 	private void Reset()
 	{
-		base.transform.position = base.transform.position - new Vector3(0f, 20f, 0f);
+		transform.position -= new Vector3(0f, 20f, 0f);
 		waitTime = Random.Range(60f, 120f);
 		active = false;
 		activeTime = 0f;

@@ -5,7 +5,7 @@ public class NoKeyboardScript : InputField
 {
 	protected override void Start()
 	{
-		base.keyboardType = (TouchScreenKeyboardType)(-1);
+		keyboardType = (TouchScreenKeyboardType)(-1);
 		base.Start();
 	}
 }

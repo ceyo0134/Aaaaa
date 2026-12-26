@@ -123,10 +123,10 @@ namespace TMPro
 
 		private void Awake()
 		{
-			m_TextComponent = base.gameObject.GetComponent<TMP_Text>();
+			m_TextComponent = gameObject.GetComponent<TMP_Text>();
 			if (m_TextComponent.GetType() == typeof(TextMeshProUGUI))
 			{
-				m_Canvas = base.gameObject.GetComponentInParent<Canvas>();
+				m_Canvas = gameObject.GetComponentInParent<Canvas>();
 				if (m_Canvas != null)
 				{
 					if (m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay)
