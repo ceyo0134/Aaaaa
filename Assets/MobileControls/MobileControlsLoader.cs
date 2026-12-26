@@ -123,6 +123,17 @@ public static class MobileControlsLoader
 		{
 			box = distance.distanceText.rectTransform;
 		}
+		RectTransform label = distance.distanceText.rectTransform;
+		if (box != label)
+		{
+			// Kutu defter sayacina binmesin: yazi kadar olsun.
+			box.sizeDelta = new Vector2(350f, 30f);
+			label.anchorMin = Vector2.zero;
+			label.anchorMax = Vector2.one;
+			label.offsetMin = Vector2.zero;
+			label.offsetMax = Vector2.zero;
+			distance.distanceText.alignment = TMPro.TextAlignmentOptions.Center;
+		}
 		Canvas.ForceUpdateCanvases();
 		Vector3[] corners = new Vector3[4];
 		box.GetWorldCorners(corners);
