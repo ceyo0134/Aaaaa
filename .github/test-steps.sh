@@ -30,6 +30,7 @@ for k in 1 2 3 4 5 6 7 8 9; do key $F6; sleep 0.5; done; shot 12-dolu
 for k in 0 4 8 2; do tap $(slot $k); sleep 1; key $F7; sleep 1; shot 13-yuva$k; done
 tap $(slot 0); sleep 1; tap $(G 58 158); sleep 1; shot 14-kola; key $F7
 tap $(slot 3); sleep 1; tap $(G 58 158); sleep 2; shot 15-kalkan; key $F7
+key 132; sleep 2; shot 15b-selam1; sleep 0.4; shot 15c-selam2; key 132; sleep 2; shot 15d-kapi
 key $F5; sleep 2; shot 16-defter; tap 500 500; sleep 2; key $F7; shot 17-dokunarak
 key $F5; sleep 2; tap $(G 58 70); sleep 2; shot 18-kovalamaca; key $F7; sleep 4; shot 19-kovalamaca2
 key $F10; sleep 2; shot 20-balderson; key $F7; tap 500 500; sleep 2; key $F7; shot 21-kurtuldu

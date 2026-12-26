@@ -92,6 +92,7 @@ public class StartingSwingDoor : MonoBehaviour
 		myAudio.PlayOneShot(doorOpen, 1f);
 		if (other.tag == "Player" && !played)
 		{
+			played = true;
 			StartCoroutine(TutorBaldiHi());
 		}
 	}
@@ -104,6 +105,6 @@ public class StartingSwingDoor : MonoBehaviour
 			baldiAnimator.enabled = true;
 		}
 		tutorBaldi.Play();
-		played = true;
+		Debug.Log("Foxy selam verdi");
 	}
 }

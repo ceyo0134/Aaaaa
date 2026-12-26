@@ -35,8 +35,21 @@ public class TestHelper : MonoBehaviour
 		}
 	}
 
+	private int doorStep;
+
 	private void Update()
 	{
+		if (Input.GetKeyDown(KeyCode.F2))
+		{
+			Collider door = doorStep++ == 0 ? (Collider)Object.FindObjectOfType<StartingSwingDoor>().trigger : Object.FindObjectOfType<SwingingDoorScript>().trigger;
+			CharacterController cc = game.player.cc;
+			cc.enabled = false;
+			Vector3 at = door.bounds.center;
+			at.y = game.player.transform.position.y;
+			game.player.transform.position = at;
+			cc.enabled = true;
+			Debug.Log("Test: kapiya isinlandi " + door.bounds);
+		}
 		if (Input.GetKeyDown(KeyCode.F7))
 		{
 			foreach (UnityEngine.AI.NavMeshAgent agent in Object.FindObjectsOfType<UnityEngine.AI.NavMeshAgent>())

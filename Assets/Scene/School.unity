@@ -185025,8 +185025,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2832}
   m_LocalRotation: {x: -0, y: 0.7529896, z: -0, w: -0.6580324}
-  m_LocalPosition: {x: 0.1, y: 2.11, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalPosition: {x: 0.1, y: 2.377, z: 0}
+  m_LocalScale: {x: 1.994, y: 1.994, z: 1.994}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9875}
@@ -656178,7 +656178,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 66e535a98f5764a4ca7dfdf43e613fa4, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 44273adc68b1bd14aac1762f059c08d7, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -677880,7 +677880,7 @@ MonoBehaviour:
   baldiDoor: {fileID: 8300000, guid: f1bb2536f815bec48a78a0a1ff776bd5, type: 3}
   tutorBaldi: {fileID: 30901}
   played: 0
-  hasAnimator: 0
+  hasAnimator: 1
   baldiAnimator: {fileID: 30965}
 --- !u!114 &32200
 MonoBehaviour:

@@ -44,10 +44,14 @@ public class SwingingDoorScript : MonoBehaviour
 
 	private AudioSource myAudio;
 
+	// Butun kapilar icin ortak: ses bitmeden bastan baslamasin.
+	private static float nextWarning;
+
 	private void Start()
 	{
 		myAudio = GetComponent<AudioSource>();
 		bDoorLocked = true;
+		nextWarning = 0f;
 	}
 
 	private void Update()
@@ -90,6 +94,13 @@ public class SwingingDoorScript : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
+		// 2 defter toplamadan gecmeye calisinca Foxy uyarsin.
+		if (gc.notebooks < 2 && gc.mode != "null" && other.tag == "Player" && Time.time >= nextWarning)
+		{
+			nextWarning = Time.time + baldiDoor.length;
+			myAudio.PlayOneShot(baldiDoor, 1f);
+			Debug.Log("Kapi uyarisi: once 2 defter");
+		}
 		if (!((gc.notebooks < 2) & (other.tag == "Player")) && !bDoorLocked)
 		{
 			myAudio.PlayOneShot(doorOpen, 1f);
