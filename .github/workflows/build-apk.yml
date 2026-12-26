@@ -1,4 +1,4 @@
-name: Gamer Foxy Mekani APK Derle
+name: GamerFGuy APK Derle
 
 on:
   workflow_dispatch:
@@ -81,13 +81,13 @@ jobs:
           unityVersion: 2022.3.62f3
           targetPlatform: Android
           androidExportType: androidPackage
-          buildName: GAMER_FOXY_MEKANI
+          buildName: GAMERFGUY
           versioning: None
 
       - name: APK'yı yükle
         uses: actions/upload-artifact@v4
         with:
-          name: GAMER_FOXY_MEKANI-apk
+          name: GAMERFGUY-apk
           path: build/Android/*.apk
           if-no-files-found: error
 
@@ -95,9 +95,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="gamerfoxy-${{ github.run_number }}"
-          sudo cp build/Android/GAMER_FOXY_MEKANI.apk GAMER_FOXY_MEKANI.apk
-          gh release create "$TAG" GAMER_FOXY_MEKANI.apk --repo "${{ github.repository }}" --title "GAMER_FOXY_MEKANI APK #${{ github.run_number }}" --notes "GAMER_FOXY_MEKANI + mobil kontroller. Doğrudan indir: GAMER_FOXY_MEKANI.apk" --target gamerfoxy --latest=false
+          TAG="gamerfguy-${{ github.run_number }}"
+          sudo cp build/Android/GAMERFGUY.apk GAMERFGUY.apk
+          gh release create "$TAG" GAMERFGUY.apk --repo "${{ github.repository }}" --title "GAMERFGUY APK #${{ github.run_number }}" --notes "GAMERFGUY + mobil kontroller. Doğrudan indir: GAMERFGUY.apk" --target gamerfoxy --latest=false
 
   test:
     needs: android
@@ -109,8 +109,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: GAMER_FOXY_MEKANI-apk
-      - run: mv GAMER_FOXY_MEKANI.apk app.apk || mv */GAMER_FOXY_MEKANI.apk app.apk
+          name: GAMERFGUY-apk
+      - run: mv GAMERFGUY.apk app.apk || mv */GAMERFGUY.apk app.apk
       - name: KVM ac
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

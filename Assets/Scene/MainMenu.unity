@@ -8494,7 +8494,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Hikaye Modu:\nVacant Guy'ın Mekanı'ndaki her 10 defteri bulup kaçmaya çalış!"
+  m_text: "Hikaye Modu:\nGamerFGuy'daki her 10 defteri bulup kaçmaya çalış!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57b5612fc354b234790c922e0b4d840e, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 598b91fb406da1d45a8aefc46f43247e, type: 2}

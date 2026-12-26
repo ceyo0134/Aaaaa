@@ -12,7 +12,7 @@ L() { echo "$(($1*1000/U)) $((1000-$2*1000/480))"; }
 G() { python3 -c "print(round(1000-$1*1000/640), round(1000-$2*1000/(640*$H/$W)))"; }
 slot() { python3 -c "
 U=$U; s=max(1,min(1.42,(U-260)/334)); print(round(500+(279+36.7*$1-426)*s*1000/U), round(1000-(10+20*s)*1000/480))"; }
-P=com.ceyo.vacantguyfoxy
+P=com.ceyo.gamerfguy
 tap $(R 128 24); sleep 4; shot 02-menumenu
 tap 500 567; sleep 4; shot 03-credits
 tap $(L 43 22); sleep 3; tap 500 367; sleep 4; shot 04-ayarlar
