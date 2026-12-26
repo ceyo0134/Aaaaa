@@ -45,6 +45,7 @@ public static class MobileControlsLoader
 			return;
 		}
 		EnlargeHotbar(game);
+		DarkenBehindTexts(game);
 		GameObject rig = Object.Instantiate(prefab);
 		rig.AddComponent<MobileControlsVisibility>();
 		ArrangeButtons(rig, game);
@@ -76,6 +77,52 @@ public static class MobileControlsLoader
 		holder.localScale = new Vector3(holder.localScale.x * scale, holder.localScale.y * scale, 1f);
 		slots.GetWorldCorners(corners);
 		holder.position += bottom - (corners[0] + corners[3]) * 0.5f;
+	}
+
+	// Desenli duvarlarin ustunde yazilar okunsun.
+	private static void DarkenBehindTexts(GameControllerScript game)
+	{
+		Transform pause = game.pauseMenu != null ? game.pauseMenu.transform : null;
+		if (pause == null)
+		{
+			return;
+		}
+		RectTransform full = AddShade(pause);
+		full.anchorMin = full.anchorMax = new Vector2(0.5f, 0.5f);
+		full.sizeDelta = new Vector2(3000f, 3000f);
+		Transform rope = pause.parent != null ? pause.parent.Find("JumpRope") : null;
+		if (rope == null)
+		{
+			Debug.LogError("JumpRope bulunamadi");
+			return;
+		}
+		foreach (string name in new string[] { "Instructions", "JumpCount" })
+		{
+			RectTransform text = rope.Find(name) as RectTransform;
+			if (text == null)
+			{
+				continue;
+			}
+			RectTransform shade = AddShade(rope);
+			shade.anchorMin = text.anchorMin;
+			shade.anchorMax = text.anchorMax;
+			shade.pivot = text.pivot;
+			shade.anchoredPosition = text.anchoredPosition;
+			shade.sizeDelta = text.sizeDelta;
+			shade.localScale = text.localScale;
+		}
+	}
+
+	private static RectTransform AddShade(Transform parent)
+	{
+		GameObject shade = new GameObject("Karartma", typeof(RectTransform), typeof(Image));
+		shade.layer = parent.gameObject.layer;
+		shade.transform.SetParent(parent, false);
+		shade.transform.SetAsFirstSibling();
+		Image image = shade.GetComponent<Image>();
+		image.color = new Color(0f, 0f, 0f, 0.65f);
+		image.raycastTarget = false;
+		return shade.transform as RectTransform;
 	}
 
 	private static void ArrangeButtons(GameObject rig, GameControllerScript game)
