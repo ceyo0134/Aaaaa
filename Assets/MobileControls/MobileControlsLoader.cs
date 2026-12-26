@@ -69,7 +69,7 @@ public static class MobileControlsLoader
 		Canvas.ForceUpdateCanvases();
 		RectTransform canvas = holder.GetComponentInParent<Canvas>(true).rootCanvas.transform as RectTransform;
 		// Solda dayaniklilik, sagda can cubuguna yer kalsin.
-		float scale = Mathf.Clamp((canvas.rect.width - 260f) / slots.rect.width, 1f, 1.6f);
+		float scale = Mathf.Clamp((canvas.rect.width - 260f) / slots.rect.width, 1f, 1.42f);
 		Vector3[] corners = new Vector3[4];
 		slots.GetWorldCorners(corners);
 		Vector3 bottom = (corners[0] + corners[3]) * 0.5f;
@@ -124,7 +124,7 @@ public static class MobileControlsLoader
 			{
 				rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
 				rect.pivot = new Vector2(0.5f, 0.5f);
-				rect.anchoredPosition = new Vector2(-58f, 186f);
+				rect.anchoredPosition = new Vector2(-58f, 158f);
 			}
 			else
 			{
