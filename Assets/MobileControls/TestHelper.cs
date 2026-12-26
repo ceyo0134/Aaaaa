@@ -1,0 +1,68 @@
+using UnityEngine;
+
+// Sadece emulator testi icin: oyun "ceyotest" parametresiyle baslatilirsa calisir, normal acilista hic eklenmez.
+// F5: en yakin deftere isinla, F6: eline BSODA ver.
+public class TestHelper : MonoBehaviour
+{
+	private GameControllerScript game;
+
+	public static void AttachIfRequested(GameObject host, GameControllerScript game)
+	{
+#if UNITY_ANDROID && !UNITY_EDITOR
+		using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+		using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+		using (AndroidJavaObject intent = activity.Call<AndroidJavaObject>("getIntent"))
+		{
+			if (intent.Call<bool>("getBooleanExtra", "ceyotest", false))
+			{
+				host.AddComponent<TestHelper>().game = game;
+				Debug.Log("Test yardimcisi acik");
+			}
+		}
+#endif
+	}
+
+	private void Update()
+	{
+		if (Input.GetKeyDown(KeyCode.F6))
+		{
+			game.CollectItem(4);
+			Debug.Log("Test: BSODA verildi");
+		}
+		if (Input.GetKeyDown(KeyCode.F5))
+		{
+			PlayerScript player = Object.FindObjectOfType<PlayerScript>();
+			NotebookScript best = null;
+			foreach (NotebookScript book in Object.FindObjectsOfType<NotebookScript>())
+			{
+				if (book.up && (best == null || (book.transform.position - player.transform.position).sqrMagnitude < (best.transform.position - player.transform.position).sqrMagnitude))
+				{
+					best = book;
+				}
+			}
+			if (best == null)
+			{
+				return;
+			}
+			Vector3 target = best.transform.position;
+			target.y = player.transform.position.y;
+			Vector3 direction = Vector3.forward;
+			for (int i = 0; i < 8; i++)
+			{
+				Vector3 candidate = Quaternion.Euler(0f, 45f * i, 0f) * Vector3.forward;
+				if (!Physics.Raycast(target + candidate * 1.5f, candidate, 5f, -1, QueryTriggerInteraction.Ignore))
+				{
+					direction = candidate;
+					break;
+				}
+			}
+			CharacterController body = player.GetComponent<CharacterController>();
+			body.enabled = false;
+			player.transform.position = target + direction * 5f;
+			player.playerRotation = Quaternion.LookRotation(-direction);
+			player.transform.rotation = player.playerRotation;
+			body.enabled = true;
+			Debug.Log("Test: deftere isinlandi, defter " + game.notebooks);
+		}
+	}
+}
