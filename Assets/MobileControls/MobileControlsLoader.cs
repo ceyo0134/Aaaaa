@@ -39,13 +39,19 @@ public static class MobileControlsLoader
 		box.pivot = new Vector2(1f + slots.anchoredPosition.x / size.x, 1f + slots.anchoredPosition.y / size.y);
 		box.offsetMin = Vector2.zero;
 		box.offsetMax = Vector2.zero;
-		foreach (string name in new string[] { "ItemBG", "ItemSlots", "ItemImages", "ItemSelect", "ItemText" })
+		// Oyundaki cizim sirasi korunmali: secim karesi esya resimlerinin arkasinda kalir.
+		string[] names = { "ItemBG", "ItemSlots", "ItemImages", "ItemSelect", "ItemText" };
+		System.Collections.Generic.List<Transform> parts = new System.Collections.Generic.List<Transform>();
+		foreach (Transform child in parent)
 		{
-			Transform part = parent.Find(name);
-			if (part != null)
+			if (System.Array.IndexOf(names, child.name) >= 0)
 			{
-				part.SetParent(box, false);
+				parts.Add(child);
 			}
+		}
+		foreach (Transform part in parts)
+		{
+			part.SetParent(box, false);
 		}
 		box.localScale = new Vector3(scale, scale, 1f);
 	}
