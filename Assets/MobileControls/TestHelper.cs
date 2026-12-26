@@ -52,6 +52,23 @@ public class TestHelper : MonoBehaviour
 			game.CollectItem(items[level++ % items.Length]);
 			Debug.Log("Test: esya verildi");
 		}
+		if (Input.GetKeyDown(KeyCode.F3))
+		{
+			PlayerPrefs.SetString("CurrentMode", "null");
+			UnityEngine.SceneManagement.SceneManager.LoadScene("School");
+		}
+		if (Input.GetKeyDown(KeyCode.F4))
+		{
+			ProjectileScript shot = Object.FindObjectOfType<ProjectileScript>();
+			Debug.Log("Test: mermi " + (shot != null) + " elde " + (game.bossController.currentProjectile != null));
+			if (shot != null)
+			{
+				CharacterController cc = game.player.cc;
+				cc.enabled = false;
+				game.player.transform.position = new Vector3(shot.transform.position.x, game.player.transform.position.y, shot.transform.position.z);
+				cc.enabled = true;
+			}
+		}
 		if (Input.GetKeyDown(KeyCode.F8))
 		{
 			Debug.Log("Test: atari menusu");

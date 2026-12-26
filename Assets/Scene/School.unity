@@ -669315,10 +669315,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Time to jump rope!\nPress Left Mouse button to jump!"
+  m_text: "İp atlama zamanı!\nZıplamak için ekrana dokun!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0928d649dd0871f4f8cc6b18f3ac6e13, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 7d0c09bbb08d9bf4a9d4860b7492f010, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 57b5612fc354b234790c922e0b4d840e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 598b91fb406da1d45a8aefc46f43247e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

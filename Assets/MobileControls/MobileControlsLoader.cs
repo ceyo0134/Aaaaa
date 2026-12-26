@@ -24,6 +24,12 @@ public static class MobileControlsLoader
 			if (scaler.gameObject.scene.IsValid() && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
 			{
 				scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+				if (scaler.isActiveAndEnabled)
+				{
+					// Yeni olcek hemen uygulansin.
+					scaler.enabled = false;
+					scaler.enabled = true;
+				}
 			}
 		}
 
@@ -62,25 +68,14 @@ public static class MobileControlsLoader
 		}
 		Canvas.ForceUpdateCanvases();
 		RectTransform canvas = holder.GetComponentInParent<Canvas>(true).rootCanvas.transform as RectTransform;
-		// Solda joystick, sagda dugmeler icin yer kalsin.
-		float scale = Mathf.Clamp((canvas.rect.width - 430f) / slots.rect.width, 1f, 1.6f);
+		// Solda dayaniklilik, sagda can cubuguna yer kalsin.
+		float scale = Mathf.Clamp((canvas.rect.width - 260f) / slots.rect.width, 1f, 1.6f);
 		Vector3[] corners = new Vector3[4];
 		slots.GetWorldCorners(corners);
 		Vector3 bottom = (corners[0] + corners[3]) * 0.5f;
 		holder.localScale = new Vector3(holder.localScale.x * scale, holder.localScale.y * scale, 1f);
 		slots.GetWorldCorners(corners);
 		holder.position += bottom - (corners[0] + corners[3]) * 0.5f;
-	}
-
-	private static void Place(Transform panel, string name, float x, float y)
-	{
-		RectTransform rect = panel.Find(name) as RectTransform;
-		if (rect == null)
-		{
-			Debug.LogError(name + " dugmesi bulunamadi");
-			return;
-		}
-		rect.anchoredPosition = new Vector2(x, y);
 	}
 
 	private static void ArrangeButtons(GameObject rig, GameControllerScript game)
@@ -112,13 +107,6 @@ public static class MobileControlsLoader
 			look.anchorMin = Vector2.zero;
 			look.SetAsFirstSibling();
 		}
-		// Altta can/dayaniklilik cubuklari var; dugmeler onlarin ustunde dursun.
-		Place(panel, "Joystick-Region", 105f, 150f);
-		Place(panel, "Interaction", -58f, 98f);
-		Place(panel, "Run", -146f, 98f);
-		Place(panel, "Mirror", -146f, 186f);
-		Place(panel, "Pause", -112f, -34f);
-
 		RawImage icon = null;
 		foreach (ItemImageScript image in rig.GetComponentsInChildren<ItemImageScript>(true))
 		{
