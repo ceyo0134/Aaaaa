@@ -25,3 +25,6 @@ key $F5; sleep 2; shot 12-defter-onu
 tap 900 800; sleep 1; shot 13-defter1
 key $F5; sleep 2; tap 900 800; sleep 1; shot 14-spoop; sleep 5; key $F7; for t in 1 2 3 4; do shot 15-salla$t; done
 swipe 590 800 591 800 2000 & sleep 1; shot 16-ayna; wait
+
+tap 696 270; sleep 3; shot 17-durdur; tap 670 700; sleep 4; key $F7
+swipe 155 684 155 480 2000; sleep 1; key $F7; sleep 1; shot 18-devam

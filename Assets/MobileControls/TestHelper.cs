@@ -97,7 +97,8 @@ public class TestHelper : MonoBehaviour
 			CharacterController body = player.GetComponent<CharacterController>();
 			body.enabled = false;
 			player.transform.position = target + direction * 5f;
-			player.transform.rotation = Quaternion.LookRotation(-direction);
+			player.playerRotation = Quaternion.LookRotation(-direction);
+			player.transform.rotation = player.playerRotation;
 			body.enabled = true;
 			Debug.Log("Test: deftere isinlandi, defter " + game.notebooks);
 		}
