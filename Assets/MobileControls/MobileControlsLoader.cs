@@ -68,11 +68,6 @@ public static class MobileControlsLoader
 			}
 		}
 
-		if (scene.name == "MainMenu")
-		{
-			AddCreditsLine();
-		}
-
 		GameControllerScript game = Object.FindObjectOfType<GameControllerScript>();
 		if (game == null)
 		{
@@ -138,44 +133,5 @@ public static class MobileControlsLoader
 		Vector3[] corners = new Vector3[4];
 		box.GetWorldCorners(corners);
 		box.position += new Vector3(Screen.width * 0.5f - (corners[0].x + corners[2].x) * 0.5f, Screen.height - corners[1].y, 0f);
-	}
-
-	// Yapimcilar resmindeki listenin altina bir satir ekler.
-	private static void AddCreditsLine()
-	{
-		RawImage page = null;
-		foreach (RawImage image in Resources.FindObjectsOfTypeAll<RawImage>())
-		{
-			if (image.gameObject.scene.IsValid() && image.name == "Credits")
-			{
-				page = image;
-			}
-		}
-		TMPro.TMP_FontAsset font = null;
-		foreach (TMPro.TMP_Text text in Resources.FindObjectsOfTypeAll<TMPro.TMP_Text>())
-		{
-			if (text.gameObject.scene.IsValid() && text.font != null && text.font.name.StartsWith("COMIC"))
-			{
-				font = text.font;
-				break;
-			}
-		}
-		if (page == null || font == null)
-		{
-			Debug.LogError("Credits satiri eklenemedi");
-			return;
-		}
-		TMPro.TextMeshProUGUI line = new GameObject("MobilYapimci", typeof(RectTransform)).AddComponent<TMPro.TextMeshProUGUI>();
-		line.transform.SetParent(page.transform, false);
-		line.font = font;
-		line.text = "Mobil Yapimci: ceyo0134";
-		line.fontSize = 20f;
-		line.color = Color.white;
-		line.alignment = TMPro.TextAlignmentOptions.Center;
-		line.raycastTarget = false;
-		RectTransform rect = line.rectTransform;
-		rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-		rect.sizeDelta = new Vector2(500f, 32f);
-		rect.anchoredPosition = new Vector2(0f, 31f);
 	}
 }
