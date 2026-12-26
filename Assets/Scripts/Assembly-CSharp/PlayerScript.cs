@@ -31,7 +31,7 @@ public class PlayerScript : MonoBehaviour
 
 	public float flipaturn;
 
-	private Quaternion playerRotation;
+	public Quaternion playerRotation;
 
 	public Vector3 frozenPosition;
 
