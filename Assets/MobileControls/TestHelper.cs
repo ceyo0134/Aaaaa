@@ -43,6 +43,7 @@ public class TestHelper : MonoBehaviour
 			{
 				Debug.Log("Test: " + agent.name + " konum " + agent.transform.position + " navmesh " + agent.isOnNavMesh + " yol " + agent.hasPath + " hiz " + agent.velocity.magnitude.ToString("F1") + " uzaklik " + Vector3.Distance(agent.transform.position, game.player.transform.position).ToString("F0"));
 			}
+			Debug.Log("Test: OYUNCU konum " + game.player.transform.position + " yon " + game.player.transform.eulerAngles.y.ToString("F0") + " imlec " + Cursor.lockState + " hassasiyet " + game.player.mouseSensitivity);
 			Debug.Log("Test: yuva " + game.itemSelected + " defter " + game.notebooks + " spoop " + game.spoopMode);
 		}
 		if (Input.GetKeyDown(KeyCode.F8))

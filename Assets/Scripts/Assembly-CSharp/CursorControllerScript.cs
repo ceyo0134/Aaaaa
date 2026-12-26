@@ -4,13 +4,13 @@ public class CursorControllerScript : MonoBehaviour
 {
 	public void LockCursor()
 	{
-		Cursor.lockState = CursorLockMode.Locked;
-		Cursor.visible = false;
+		ControlFreak2.CFCursor.lockState = CursorLockMode.Locked;
+		ControlFreak2.CFCursor.visible = false;
 	}
 
 	public void UnlockCursor()
 	{
-		Cursor.lockState = CursorLockMode.None;
-		Cursor.visible = true;
+		ControlFreak2.CFCursor.lockState = CursorLockMode.None;
+		ControlFreak2.CFCursor.visible = true;
 	}
 }

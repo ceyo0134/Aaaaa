@@ -11,7 +11,10 @@ tap 500 567; sleep 4; shot 04-credits
 tap 40 960; sleep 3; tap 500 960; sleep 3
 tap 500 950; sleep 5; shot 06-bolumler
 tap $(cx -246) 390; sleep 60; shot 07-oyun
-swipe 130 780 130 550 3000 & sleep 2; shot 08-yurume; wait
+key $F7; sleep 1
+swipe 155 684 155 480 3000; sleep 1; key $F7; sleep 1; shot 08a-ileri
+swipe 600 400 850 400 1500; sleep 1; key $F7; sleep 1; shot 08b-sag
+swipe 850 400 450 400 1500; sleep 1; key $F7; sleep 1; shot 08c-sol
 key $F6; sleep 1; shot 09-esya-var
 tap 900 495; sleep 1; shot 10-esya-kullanildi
 key $F6; key $F6; sleep 1; tap 975 44; sleep 1; key $F7; shot 11-yuva5

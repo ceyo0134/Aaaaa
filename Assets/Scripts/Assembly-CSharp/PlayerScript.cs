@@ -94,7 +94,11 @@ public class PlayerScript : MonoBehaviour
 		height = transform.position.y;
 		stamina = maxStamina;
 		playerRotation = transform.rotation;
-		mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
+		mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
+		if (mouseSensitivity < 0.1f)
+		{
+			mouseSensitivity = 2f;
+		}
 		principalBugFixer = 1;
 		flipaturn = 1f;
 	}
@@ -125,75 +129,32 @@ public class PlayerScript : MonoBehaviour
 
 	private void MouseMove()
 	{
-		float num = ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
-		transform.Rotate(Vector3.up * num);
-		playerRotation = transform.rotation;
+		playerRotation.eulerAngles = new Vector3(playerRotation.eulerAngles.x, playerRotation.eulerAngles.y, fliparoo);
+		playerRotation.eulerAngles = playerRotation.eulerAngles + Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
+		transform.rotation = playerRotation;
 	}
 
 	private void PlayerMove()
 	{
-		Vector3 vector = Vector3.zero;
-		Vector3 vector2 = Vector3.zero;
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveForward))
+		float turnInput = ControlFreak2.CF2Input.GetAxis("Strafe");
+		float forwardInput = ControlFreak2.CF2Input.GetAxis("Forward");
+		if (Mathf.Abs(turnInput) < 0.2f) turnInput = 0f;
+		if (Mathf.Abs(forwardInput) < 0.2f) forwardInput = 0f;
+		Vector3 movement = Vector3.ClampMagnitude(transform.right * turnInput + transform.forward * forwardInput, 1f);
+		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
-			vector = transform.forward;
-		}
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveBackward))
-		{
-			vector = -transform.forward;
-		}
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveLeft))
-		{
-			vector2 = -transform.right;
-		}
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.MoveRight))
-		{
-			vector2 = transform.right;
-		}
-		Vector2 stick = MobileInput.Stick;
-		if (stick.sqrMagnitude > 0.04f)
-		{
-			vector = transform.forward * stick.y;
-			vector2 = transform.right * stick.x;
-		}
-		if (stamina > 0f)
-		{
-			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
+			playerSpeed = runSpeed;
+			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
 			{
-				playerSpeed = runSpeed;
-				sensitivity = 1f;
-				if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
-				{
-					ResetGuilt("running", 0.1f);
-				}
-			}
-			else
-			{
-				playerSpeed = walkSpeed;
-				if (sensitivityActive)
-				{
-					sensitivity = Mathf.Clamp((vector + vector2).magnitude, 0f, 1f);
-				}
-				else
-				{
-					sensitivity = 1f;
-				}
+				ResetGuilt("running", 0.1f);
 			}
 		}
 		else
 		{
 			playerSpeed = walkSpeed;
-			if (sensitivityActive)
-			{
-				sensitivity = Mathf.Clamp((vector2 + vector).magnitude, 0f, 1f);
-			}
-			else
-			{
-				sensitivity = 1f;
-			}
 		}
 		playerSpeed *= Time.deltaTime;
-		moveDirection = (vector + vector2).normalized * playerSpeed * sensitivity;
+		moveDirection = movement * playerSpeed;
 		if (!(!jumpRope & !sweeping & !hugging))
 		{
 			if (sweeping && !bootsActive)

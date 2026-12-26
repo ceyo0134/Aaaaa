@@ -7,7 +7,7 @@ public class WarningScreenScript : MonoBehaviour
 
 	private void Update()
 	{
-		if (Input.anyKeyDown)
+		if (Input.anyKeyDown || ControlFreak2.CF2Input.anyKeyDown)
 		{
 			SceneManager.LoadScene(LoadScene);
 		}
