@@ -11,6 +11,45 @@ public static class MobileControlsLoader
 		SceneManager.sceneLoaded += OnSceneLoaded;
 	}
 
+	// Envanteri (cubuk, resimler, secim, isim) sag ust kosesi sabit kalacak sekilde buyutur.
+	private static void EnlargeInventory(GameControllerScript game, float scale)
+	{
+		GameObject hud = GameObject.Find("Hud");
+		if (hud == null || game.itemSelect == null)
+		{
+			return;
+		}
+		RectTransform parent = game.itemSelect.parent as RectTransform;
+		if (parent == null)
+		{
+			return;
+		}
+		RectTransform slots = parent.Find("ItemSlots") as RectTransform;
+		if (slots == null)
+		{
+			return;
+		}
+		Canvas.ForceUpdateCanvases();
+		Vector2 size = parent.rect.size;
+		RectTransform box = new GameObject("BuyukEnvanter", typeof(RectTransform)).GetComponent<RectTransform>();
+		box.SetParent(parent, false);
+		box.SetSiblingIndex(slots.GetSiblingIndex());
+		box.anchorMin = Vector2.zero;
+		box.anchorMax = Vector2.one;
+		box.pivot = new Vector2(1f + slots.anchoredPosition.x / size.x, 1f + slots.anchoredPosition.y / size.y);
+		box.offsetMin = Vector2.zero;
+		box.offsetMax = Vector2.zero;
+		foreach (string name in new string[] { "ItemBG", "ItemSlots", "ItemImages", "ItemSelect", "ItemText" })
+		{
+			Transform part = parent.Find(name);
+			if (part != null)
+			{
+				part.SetParent(box, false);
+			}
+		}
+		box.localScale = new Vector3(scale, scale, 1f);
+	}
+
 	private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 	{
 		// Genis telefon ekraninda menu ve yazilar tasmasin.
@@ -72,6 +111,7 @@ public static class MobileControlsLoader
 			Debug.LogError("CF2-Rig bulunamadi");
 			return;
 		}
+		EnlargeInventory(game, 1.25f);
 		GameObject rig = Object.Instantiate(prefab);
 		rig.AddComponent<MobileControlsVisibility>();
 		TestHelper.AttachIfRequested(rig, game);

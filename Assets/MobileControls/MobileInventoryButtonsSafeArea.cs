@@ -60,6 +60,10 @@ public class MobileInventoryButtonsSafeArea : MonoBehaviour
 		if (hud != null)
 		{
 			Transform slots = hud.transform.Find("ItemSlots");
+			if (slots == null && game != null && game.itemSelect != null)
+			{
+				slots = game.itemSelect.parent.Find("ItemSlots");
+			}
 			if (slots != null)
 			{
 				inventorySlotsRect = slots.GetComponent<RectTransform>();
