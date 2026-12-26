@@ -28,7 +28,6 @@ public class Singleton<T> : MonoBehaviour where T : Component
 
 	public static bool Exist => instance != null;
 
-	[RuntimeInitializeOnLoadMethod]
 	private static void Init()
 	{
 		Application.quitting += () =>

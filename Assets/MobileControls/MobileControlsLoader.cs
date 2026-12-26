@@ -85,6 +85,7 @@ public static class MobileControlsLoader
 			return;
 		}
 		EnlargeInventory(game, 1.25f);
+		MoveDistanceText();
 		GameObject rig = Object.Instantiate(prefab);
 		rig.AddComponent<MobileControlsVisibility>();
 		TestHelper.AttachIfRequested(rig, game);
@@ -107,6 +108,25 @@ public static class MobileControlsLoader
 				Debug.LogError("Esya dugmesi bulunamadi");
 			}
 		}
+	}
+
+	// "BAY OTTO SENDEN ... METRE UZAK" kutusu sag altta dugmelerin altinda kaliyordu; ust ortaya tasi.
+	private static void MoveDistanceText()
+	{
+		DistanceScript distance = Object.FindObjectOfType<DistanceScript>();
+		if (distance == null || distance.distanceText == null)
+		{
+			return;
+		}
+		RectTransform box = distance.distanceText.transform.parent as RectTransform;
+		if (box == null || box.GetComponent<Image>() == null)
+		{
+			box = distance.distanceText.rectTransform;
+		}
+		Canvas.ForceUpdateCanvases();
+		Vector3[] corners = new Vector3[4];
+		box.GetWorldCorners(corners);
+		box.position += new Vector3(Screen.width * 0.5f - (corners[0].x + corners[2].x) * 0.5f, Screen.height - corners[1].y, 0f);
 	}
 
 	// Yapimcilar resmindeki listenin altina bir satir ekler.

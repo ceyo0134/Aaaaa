@@ -20,6 +20,11 @@ key $F5; sleep 2; shot 12-defter-onu
 tap 900 800; sleep 1; shot 13-defter1
 key $F5; sleep 2; tap 900 800; sleep 1; shot 14-spoop; sleep 5; key $F7; shot 15-spoop2
 swipe 590 800 591 800 2000 & sleep 1; shot 16-ayna; wait
-for k in 1 2 3; do key $F5; sleep 2; tap 900 800; sleep 1; done; shot 17-defterler
-for k in 1 2 3 4 5 6 7 8; do key $F7; sleep 5; done; shot 18-sonra
-sleep 40; key $F7; shot 19-sonra2; sleep 25; shot 20-son
+sleep 25; shot 17-oldu
+tap 500 950; sleep 5; tap $(cx -246) 390; sleep 30
+for n in 1 2 3 4 5 6 7; do
+  key 138; sleep 30; shot 2$n-a
+  key $F5; sleep 2; tap 900 800; sleep 1; key $F5; sleep 2; tap 900 800; sleep 1; shot 2$n-b
+done
+key 139; sleep 2; shot 30-final; sleep 6; key $F7; shot 31-final2
+tap 696 270; sleep 3; shot 32-durdur; tap 395 700; sleep 8; shot 33-cikis

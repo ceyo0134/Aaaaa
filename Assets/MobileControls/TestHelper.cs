@@ -6,6 +6,8 @@ public class TestHelper : MonoBehaviour
 {
 	private static bool requested;
 
+	private static int level;
+
 	private GameControllerScript game;
 
 	public static void ReadRequest()
@@ -42,6 +44,22 @@ public class TestHelper : MonoBehaviour
 				Debug.Log("Test: " + agent.name + " konum " + agent.transform.position + " navmesh " + agent.isOnNavMesh + " yol " + agent.hasPath + " hiz " + agent.velocity.magnitude.ToString("F1") + " uzaklik " + Vector3.Distance(agent.transform.position, game.player.transform.position).ToString("F0"));
 			}
 			Debug.Log("Test: yuva " + game.itemSelected + " defter " + game.notebooks + " spoop " + game.spoopMode);
+		}
+		if (Input.GetKeyDown(KeyCode.F8))
+		{
+			string[] levels = { "Basliyorum", "Versene", "CemaliOtto", "Monitor", "Dalgah", "Sevgili", "Asker" };
+			string next = levels[level++ % levels.Length];
+			Debug.Log("Test: bolum " + next);
+			Time.timeScale = 1f;
+			UnityEngine.SceneManagement.SceneManager.LoadScene(next);
+		}
+		if (Input.GetKeyDown(KeyCode.F9))
+		{
+			while (game.notebooks < 17)
+			{
+				game.CollectNotebook();
+			}
+			Debug.Log("Test: 17 defter tamam");
 		}
 		if (Input.GetKeyDown(KeyCode.F6))
 		{
