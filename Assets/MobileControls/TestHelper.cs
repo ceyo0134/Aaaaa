@@ -48,7 +48,7 @@ public class TestHelper : MonoBehaviour
 		}
 		if (Input.GetKeyDown(KeyCode.F8))
 		{
-			string[] levels = { "Basliyorum", "Versene", "CemaliOtto", "Monitor", "Dalgah", "Sevgili", "Asker" };
+			string[] levels = { "Kolay", "AgaBunlarNe", "AdamaNeVerir", "Secret" };
 			string next = levels[level++ % levels.Length];
 			Debug.Log("Test: bolum " + next);
 			Time.timeScale = 1f;
@@ -56,11 +56,11 @@ public class TestHelper : MonoBehaviour
 		}
 		if (Input.GetKeyDown(KeyCode.F9))
 		{
-			while (game.notebooks < 17)
+			while (game.notebooks < 14)
 			{
 				game.CollectNotebook();
 			}
-			Debug.Log("Test: 17 defter tamam");
+			Debug.Log("Test: 14 defter tamam");
 		}
 		if (Input.GetKeyDown(KeyCode.F6))
 		{

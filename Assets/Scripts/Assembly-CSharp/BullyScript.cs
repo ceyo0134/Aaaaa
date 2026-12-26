@@ -63,7 +63,8 @@ public class BullyScript : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
+		RaycastHit hitInfo;
+		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
 		{
 			if (!spoken)
 			{

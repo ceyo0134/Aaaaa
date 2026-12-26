@@ -5,14 +5,6 @@ public class BaldiScript : MonoBehaviour
 {
 	public bool db;
 
-	public AnimasyonAta pp;
-
-	public AnimasyonAta pl;
-
-	public ScreenFlash flash;
-
-	public PlayerScript pyer;
-
 	public float baseTime;
 
 	public float speed;
@@ -67,10 +59,6 @@ public class BaldiScript : MonoBehaviour
 
 	private NavMeshAgent agent;
 
-	public GameControllerScript gc;
-
-	public bool chase;
-
 	private void Start()
 	{
 		baldiAudio = GetComponent<AudioSource>();
@@ -92,21 +80,6 @@ public class BaldiScript : MonoBehaviour
 		else
 		{
 			Move();
-			if (!chase)
-			{
-				chase = true;
-				gc.chase.Play();
-				gc.asker.Play();
-				if (!gc.fog)
-				{
-					RenderSettings.fog = false;
-				}
-				pp.ControlleriAtaVeOynat();
-				pl.ControlleriAtaVeOynat();
-				flash.TriggerFlash(1f);
-				pyer.walkSpeed = 70f;
-				pyer.runSpeed = 100f;
-			}
 		}
 		if (coolDown > 0f)
 		{
@@ -153,7 +126,8 @@ public class BaldiScript : MonoBehaviour
 			agent.speed = 0f;
 		}
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
+		RaycastHit hitInfo;
+		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
 		{
 			db = true;
 			TargetPlayer();
@@ -194,7 +168,7 @@ public class BaldiScript : MonoBehaviour
 			float num = Vector3.Distance(transform.position, player.position);
 			if (num < vibrationDistance)
 			{
-				_ = num / vibrationDistance;
+				float num2 = num / vibrationDistance;
 			}
 		}
 	}

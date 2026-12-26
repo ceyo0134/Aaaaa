@@ -103,7 +103,7 @@ public class SwingingDoorScript : MonoBehaviour
 	public void LockDoor(float time)
 	{
 		barrier.enabled = true;
-		obstacle.SetActive(value: true);
+		obstacle.SetActive(true);
 		bDoorLocked = true;
 		lockTime = time;
 		inside.material = locked;
@@ -113,7 +113,7 @@ public class SwingingDoorScript : MonoBehaviour
 	private void UnlockDoor()
 	{
 		barrier.enabled = false;
-		obstacle.SetActive(value: false);
+		obstacle.SetActive(false);
 		bDoorLocked = false;
 		inside.material = closed;
 		outside.material = closedOutside;

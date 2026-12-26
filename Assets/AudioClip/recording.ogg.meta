@@ -1,12 +1,12 @@
 fileFormatVersion: 2
-guid: c660517e546ad7c4094fe0edf74b6973
-timeCreated: 1798294471
+guid: 377fe1c6ab5e4884982582ba4e297a36
+timeCreated: 1798321749
 licenseType: Free
 AudioImporter:
   serializedVersion: 6
   externalObjects: {}
   defaultSettings:
-    loadType: 1
+    loadType: 0
     sampleRateSetting: 0
     sampleRateOverride: 0
     compressionFormat: 1

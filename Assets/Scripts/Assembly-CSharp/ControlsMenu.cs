@@ -71,7 +71,7 @@ public class ControlsMenu : MonoBehaviour
 			Debug.LogError("ControlsMenu: InputManager not found! Is it in the scene?");
 			return;
 		}
-		Debug.Log($"ControlsMenu: InputManager found. Mappings count: {inputMan.KeyboardMapping.Count}");
+		Debug.Log(string.Format("ControlsMenu: InputManager found. Mappings count: {0}", inputMan.KeyboardMapping.Count));
 		UpdateAllButtonTexts();
 	}
 
@@ -87,7 +87,8 @@ public class ControlsMenu : MonoBehaviour
 			if (i < Enum.GetValues(typeof(InputAction)).Length)
 			{
 				InputAction key = (InputAction)i;
-				if (inputMan.KeyboardMapping.TryGetValue(key, out var value))
+				InputBinding value;
+				if (inputMan.KeyboardMapping.TryGetValue(key, out value))
 				{
 					buttonTexts[i].text = (IsMouseKey(value.primaryKey) ? FormatMouseText(value.primaryKey) : FormatKeyText(value.primaryKey));
 					secondaryButtonTexts[i].text = (IsMouseKey(value.secondaryKey) ? FormatMouseText(value.secondaryKey) : FormatKeyText(value.secondaryKey));
@@ -150,8 +151,8 @@ public class ControlsMenu : MonoBehaviour
 		{
 			currentActionIndex = actionIndex;
 			isBindingMouseInput = false;
-			confirmationPanel.SetActive(value: true);
-			SetButtonsInteractable(state: false);
+			confirmationPanel.SetActive(true);
+			SetButtonsInteractable(false);
 			confirmText.text = labelTexts[currentActionIndex].text + "\n\n" + buttonTexts[currentActionIndex].text;
 		}
 	}
@@ -162,16 +163,16 @@ public class ControlsMenu : MonoBehaviour
 		{
 			currentActionIndex = actionIndex;
 			isBindingMouseInput = true;
-			confirmationPanel.SetActive(value: true);
-			SetButtonsInteractable(state: false);
+			confirmationPanel.SetActive(true);
+			SetButtonsInteractable(false);
 			confirmText.text = labelTexts[currentActionIndex].text + "\n\n" + secondaryButtonTexts[currentActionIndex].text;
 		}
 	}
 
 	public void ShowResetConfirmation()
 	{
-		resetConfirmationPanel.SetActive(value: true);
-		SetButtonsInteractable(state: false);
+		resetConfirmationPanel.SetActive(true);
+		SetButtonsInteractable(false);
 	}
 
 	public void ResetKey()
@@ -191,8 +192,8 @@ public class ControlsMenu : MonoBehaviour
 
 	public void ConfirmRebind()
 	{
-		confirmationPanel.SetActive(value: false);
-		panel.SetActive(value: true);
+		confirmationPanel.SetActive(false);
+		panel.SetActive(true);
 		if (rebindCoroutine != null)
 		{
 			StopCoroutine(rebindCoroutine);
@@ -202,32 +203,32 @@ public class ControlsMenu : MonoBehaviour
 
 	public void ConfirmReset()
 	{
-		resetConfirmationPanel.SetActive(value: false);
+		resetConfirmationPanel.SetActive(false);
 		ResetToDefaults();
-		SetButtonsInteractable(state: true);
+		SetButtonsInteractable(true);
 	}
 
 	public void CancelRebind()
 	{
-		confirmationPanel.SetActive(value: false);
+		confirmationPanel.SetActive(false);
 		if (rebindCoroutine != null)
 		{
 			StopCoroutine(rebindCoroutine);
 		}
-		SetButtonsInteractable(state: true);
+		SetButtonsInteractable(true);
 	}
 
 	public void CancelReset()
 	{
-		resetConfirmationPanel.SetActive(value: false);
-		SetButtonsInteractable(state: true);
+		resetConfirmationPanel.SetActive(false);
+		SetButtonsInteractable(true);
 	}
 
 	private IEnumerator RebindCoroutine(float duration)
 	{
 		string actionName = labelTexts[currentActionIndex].text;
 		float remainingTime = duration;
-		counterText.text = $"<size=16>{actionName}<size=21>\nPress a key to assign it to {actionName}\n\n\n\n\n\n{Mathf.CeilToInt(remainingTime)}";
+		counterText.text = string.Format("<size=16>{0}<size=21>\nPress a key to assign it to {1}\n\n\n\n\n\n{2}", actionName, actionName, Mathf.CeilToInt(remainingTime));
 		while (ControlFreak2.CF2Input.anyKey)
 		{
 			yield return null;
@@ -235,8 +236,9 @@ public class ControlsMenu : MonoBehaviour
 		yield return null;
 		while (remainingTime > 0f)
 		{
-			counterText.text = $"<size=16>{actionName}<size=21>\nPress a key to assign it to {actionName}\n\n\n\n\n\n{Mathf.CeilToInt(remainingTime)}";
-			if (GetPressedInput(out var pressedKey))
+			counterText.text = string.Format("<size=16>{0}<size=21>\nPress a key to assign it to {1}\n\n\n\n\n\n{2}", actionName, actionName, Mathf.CeilToInt(remainingTime));
+			KeyCode pressedKey;
+			if (GetPressedInput(out pressedKey))
 			{
 				if (isBindingMouseInput && IsMouseKey(pressedKey))
 				{
@@ -251,10 +253,10 @@ public class ControlsMenu : MonoBehaviour
 			remainingTime -= Time.unscaledDeltaTime;
 			yield return null;
 		}
-		panel.SetActive(value: false);
+		panel.SetActive(false);
 		rebindCoroutine = null;
 		isBindingMouseInput = false;
-		SetButtonsInteractable(state: true);
+		SetButtonsInteractable(true);
 		inputMan.Save();
 		UpdateAllButtonTexts();
 	}
@@ -308,7 +310,7 @@ public class ControlsMenu : MonoBehaviour
 
 	public void ResetToDefaults()
 	{
-		SetButtonsInteractable(state: true);
+		SetButtonsInteractable(true);
 		inputMan.SetDefaults();
 		UpdateAllButtonTexts();
 	}

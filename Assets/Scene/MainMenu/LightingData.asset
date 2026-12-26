@@ -8,9 +8,8 @@ LightingDataAsset:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LightingData
-  m_Scene: {fileID: 102900000, guid: 806f6dc659c7b934288b5f3ccf110228, type: 3}
+  m_Scene: {fileID: 102900000, guid: b6c5d6463b95848449f88229081d1fb6, type: 3}
   m_Lightmaps: []
-  m_AOTextures: []
   m_LightmapsCacheFiles: []
   m_LightProbes: {fileID: 0}
   m_LightmapsMode: 1
@@ -56,5 +55,5 @@ LightingDataAsset:
   m_BakedReflectionProbeCubemapCacheFiles: []
   m_BakedReflectionProbeCubemaps: []
   m_BakedReflectionProbes: []
-  m_EnlightenData: 556e69747946530000000006352e782e7800323031392e342e313566310000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenData: 556e69747946530000000006352e782e7800323031382e332e3966310000000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_EnlightenDataVersion: 112

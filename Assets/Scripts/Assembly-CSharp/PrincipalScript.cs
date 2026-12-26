@@ -115,7 +115,7 @@ public class PrincipalScript : MonoBehaviour
 		if (!angry)
 		{
 			aim = player.position - transform.position;
-			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hit.transform.tag == "Player") & (playerScript.guilt > 0f) & !inOffice & !angry)
+			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hit.transform.tag == "Player") & (playerScript.guilt > 0f) & !inOffice & !angry)
 			{
 				seesRuleBreak = true;
 			}
@@ -128,7 +128,7 @@ public class PrincipalScript : MonoBehaviour
 				}
 			}
 			aim = bully.position - transform.position;
-			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769) & (hit.transform.name == "Its a Bully") & (bullyScript.guilt > 0f) & !inOffice & !angry)
+			if (Physics.Raycast(transform.position, aim, out hit, float.PositiveInfinity, 769) && (hit.transform.name == "Its a Bully") & (bullyScript.guilt > 0f) & !inOffice & !angry)
 			{
 				TargetBully();
 			}

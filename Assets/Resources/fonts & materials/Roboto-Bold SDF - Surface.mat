@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Roboto-Bold SDF - Surface
-  m_Shader: {fileID: 4800000, guid: 3f907309f07d08f47948beef39999dc6, type: 3}
+  m_Shader: {fileID: 4800000, guid: 88351fd1da901b844aeba289a59d2bda, type: 3}
   m_ShaderKeywords: UNDERLAY_ON
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -24,7 +24,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: bb501abd8e5172748b60ad3c41bbf0fd, type: 3}
+        m_Texture: {fileID: 2800000, guid: 705dd7dbdafb7834e91cb7ffb4ef21ee, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:

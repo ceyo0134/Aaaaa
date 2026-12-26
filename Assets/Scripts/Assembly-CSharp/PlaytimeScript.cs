@@ -69,7 +69,7 @@ public class PlaytimeScript : MonoBehaviour
 		else if (animator.GetBool("disappointed"))
 		{
 			playCool = 0f;
-			animator.SetBool("disappointed", value: false);
+			animator.SetBool("disappointed", false);
 		}
 	}
 
@@ -78,7 +78,8 @@ public class PlaytimeScript : MonoBehaviour
 		if (!ps.jumpRope)
 		{
 			Vector3 direction = player.position - transform.position;
-			if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
+			RaycastHit hitInfo;
+			if (Physics.Raycast(transform.position, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
 			{
 				playerSeen = true;
 				TargetPlayer();
@@ -122,7 +123,7 @@ public class PlaytimeScript : MonoBehaviour
 
 	private void TargetPlayer()
 	{
-		animator.SetBool("disappointed", value: false);
+		animator.SetBool("disappointed", false);
 		agent.SetDestination(player.position);
 		agent.speed = 20f;
 		coolDown = 0.2f;
@@ -135,7 +136,7 @@ public class PlaytimeScript : MonoBehaviour
 
 	public void Disappoint()
 	{
-		animator.SetBool("disappointed", value: true);
+		animator.SetBool("disappointed", true);
 		audioDevice.Stop();
 		audioDevice.PlayOneShot(aud_Sad);
 	}

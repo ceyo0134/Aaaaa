@@ -10,7 +10,7 @@ tap $(( 1000 - 128*1000/W48 )) 950; sleep 4; shot 03-menumenu
 tap 500 567; sleep 4; shot 04-credits
 tap 40 960; sleep 3; tap 500 960; sleep 3
 tap 500 950; sleep 5; shot 06-bolumler
-tap $(cx -246) 390; sleep 60; shot 07-oyun
+tap $(cx -285) 419; sleep 60; shot 07-oyun
 key $F7; sleep 1
 swipe 155 684 155 480 3000; sleep 1; key $F7; sleep 1; shot 08a-ileri
 swipe 155 684 190 640 3000; sleep 1; key $F7; sleep 1; shot 08d-capraz
@@ -23,8 +23,10 @@ tap 900 495; sleep 1; shot 10-esya-kullanildi
 key $F6; key $F6; sleep 1; tap 975 44; sleep 1; key $F7; shot 11-yuva5
 key $F5; sleep 2; shot 12-defter-onu
 tap 900 800; sleep 1; shot 13-defter1
-key $F5; sleep 2; tap 900 800; sleep 1; shot 14-spoop; sleep 5; key $F7; for t in 1 2 3 4; do shot 15-salla$t; done
+key $F5; sleep 2; tap 900 800; sleep 1; key $F5; sleep 2; tap 900 800; sleep 1; shot 14-spoop; sleep 5; key $F7; for t in 1 2 3 4; do shot 15-salla$t; done
 swipe 590 800 591 800 2000 & sleep 1; shot 16-ayna; wait
 
 tap 696 270; sleep 3; shot 17-durdur; tap 670 700; sleep 4; key $F7
 swipe 155 684 155 480 2000; sleep 1; key $F7; sleep 1; shot 18-devam
+
+for b in kolay aga adama; do key 138; sleep 30; shot 20-$b; key $F7; swipe 155 684 155 480 2000; sleep 1; shot 21-$b-yuru; done

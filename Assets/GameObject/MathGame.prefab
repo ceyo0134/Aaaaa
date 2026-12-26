@@ -716,43 +716,43 @@ MonoBehaviour:
   - {fileID: 114919942235722503}
   - {fileID: 114632746491512912}
   - {fileID: 114436073260064126}
-  correct: {fileID: 2800000, guid: 793490db4ea617f4fafa4c9257fa7f3c, type: 3}
-  incorrect: {fileID: 2800000, guid: 477115f2a3009794f87c0d22e47469e7, type: 3}
+  correct: {fileID: 2800000, guid: 8ccbed841bf2cf24d96445bb2e59d8e4, type: 3}
+  incorrect: {fileID: 2800000, guid: 2b7fac1e67511b84a864fb3fc3f036f8, type: 3}
   playerAnswer: {fileID: 114026196548002408}
   questionText: {fileID: 114581786255902400}
   questionText2: {fileID: 114722951815217645}
   questionText3: {fileID: 114689364072382846}
   baldiFeed: {fileID: 95829625606037309}
   baldiFeedTransform: {fileID: 224009931292380359}
-  bal_plus: {fileID: 8300000, guid: 492c57f93f775f3499f1f72e67ef77a2, type: 3}
-  bal_minus: {fileID: 8300000, guid: 74810c586d0a0ff43aeda01795d477b0, type: 3}
-  bal_times: {fileID: 8300000, guid: 31e56fa52619a174b8685379bb86fbbd, type: 3}
-  bal_divided: {fileID: 8300000, guid: e725e300faa17174f8bb4d3b46815128, type: 3}
-  bal_equals: {fileID: 8300000, guid: 650f0f0b765337b4da0f102c86c83eb2, type: 3}
-  bal_howto: {fileID: 8300000, guid: 6f31bc2f2ccaf3e4ea7e83be0b5e547e, type: 3}
-  bal_intro: {fileID: 8300000, guid: 6c96b0a14b227924d89cb50a30d4594d, type: 3}
-  bal_screech: {fileID: 8300000, guid: 93231745c832ed44d8db7d78122a7d45, type: 3}
+  bal_plus: {fileID: 8300000, guid: 8a01b20b143c80e428338bd87f725a03, type: 3}
+  bal_minus: {fileID: 8300000, guid: 22bf4846d88959b4ca7ddabb4c80ffb4, type: 3}
+  bal_times: {fileID: 8300000, guid: ed3c18b1975b55a4e8dde99f9dd836d1, type: 3}
+  bal_divided: {fileID: 8300000, guid: 26345760788e25f458b73ef12accde1f, type: 3}
+  bal_equals: {fileID: 8300000, guid: 84ea9d7ed73975341aed07ec785aab71, type: 3}
+  bal_howto: {fileID: 8300000, guid: cf37596a0cfd668428193f4b07ba2baa, type: 3}
+  bal_intro: {fileID: 8300000, guid: e03c568d65eecde498f10b8a7230ccbd, type: 3}
+  bal_screech: {fileID: 8300000, guid: 320ed6ef83013db49b236d1f6c87803d, type: 3}
   bal_numbers:
-  - {fileID: 8300000, guid: f144488dd3e3b27448df019d52c4f4d0, type: 3}
-  - {fileID: 8300000, guid: 2df94eefe8329724888fc05f626df16b, type: 3}
-  - {fileID: 8300000, guid: 85783f3418ac5304bbc92da2f8cad3a1, type: 3}
-  - {fileID: 8300000, guid: c92a5bef159f1674ab9a586c37743e27, type: 3}
-  - {fileID: 8300000, guid: eea3cf0a087b39e45a493dad2d713836, type: 3}
-  - {fileID: 8300000, guid: f3fd18e346f7c34429469f4620f499e2, type: 3}
-  - {fileID: 8300000, guid: 5ee485557d5fd9b409afcd81de4cc320, type: 3}
-  - {fileID: 8300000, guid: 8c0d1339ebac5304eb0d6c68edd28091, type: 3}
-  - {fileID: 8300000, guid: e3101962ba4e8b648ad50ed574d2b233, type: 3}
-  - {fileID: 8300000, guid: cf3a980403ddc4148a01fccb8bde347d, type: 3}
+  - {fileID: 8300000, guid: 3b68b7b61f40b8349b8c90af8222f053, type: 3}
+  - {fileID: 8300000, guid: e03de25cb4a52894081c18563391c636, type: 3}
+  - {fileID: 8300000, guid: 65fde101e3e0b3c4e9c44bca854a8315, type: 3}
+  - {fileID: 8300000, guid: 0c641aecee788ac45aa1154cccc07988, type: 3}
+  - {fileID: 8300000, guid: d86f861b968bfdf47911c6cae205709e, type: 3}
+  - {fileID: 8300000, guid: 0df822b35655a8d4d8c050a6fac79398, type: 3}
+  - {fileID: 8300000, guid: b9ce79ca552bf1e49be4b3315ad8b12d, type: 3}
+  - {fileID: 8300000, guid: cb4bd9b32085c294c8597e2f8430d0f1, type: 3}
+  - {fileID: 8300000, guid: f014e4077a1d8054f87272c9d1059d61, type: 3}
+  - {fileID: 8300000, guid: 500b10c817717db4c94bb0c8b092250d, type: 3}
   bal_praises:
-  - {fileID: 8300000, guid: 00d28ad38943e00418602f18cd659a21, type: 3}
-  - {fileID: 8300000, guid: 77b83e0c4c2246141ad131cc0092f13a, type: 3}
-  - {fileID: 8300000, guid: 200c34b8cea1d5448a9fd0b6b75f8171, type: 3}
-  - {fileID: 8300000, guid: 640da2e0cb88cd84a9fb2d02bbc48187, type: 3}
-  - {fileID: 8300000, guid: 971ab2eafe7ffb54190ef80f1c1ad86e, type: 3}
+  - {fileID: 8300000, guid: d17ed3ca5ae307549a460c7ab80cd28f, type: 3}
+  - {fileID: 8300000, guid: 10a1155682c0aca468b17e272eb54c7a, type: 3}
+  - {fileID: 8300000, guid: fc0f245e7e472fd4ba450558b15821fe, type: 3}
+  - {fileID: 8300000, guid: 2fe05939f1422b04198121aa9fe73f4f, type: 3}
+  - {fileID: 8300000, guid: 196dd2608fb02074db061a75c23bec9b, type: 3}
   bal_problems:
-  - {fileID: 8300000, guid: 5273e5b5a74b36148b9b585659d5251f, type: 3}
-  - {fileID: 8300000, guid: fd3e8f37fe9a93e41bf74dd24a025406, type: 3}
-  - {fileID: 8300000, guid: 8c31e700441de7543b25c20134dc597c, type: 3}
+  - {fileID: 8300000, guid: 3cf03ee6ecdd2c849b3270d94a411f51, type: 3}
+  - {fileID: 8300000, guid: 9dde724d577a53649a0351d3d97da158, type: 3}
+  - {fileID: 8300000, guid: c1e51c1ea9c2ea7429140ae7ade0c3a7, type: 3}
   firstButton: {fileID: 114123703392571528}
   baldiAudio: {fileID: 82017697238300914}
 --- !u!82 &82017697238300914
@@ -941,10 +941,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
@@ -954,7 +954,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!224 &224900271049623953
 RectTransform:
   m_ObjectHideFlags: 0
@@ -997,10 +996,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
@@ -1010,7 +1009,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!224 &224220653531496868
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1056,10 +1054,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
@@ -1069,7 +1067,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!224 &224291844617409189
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1112,10 +1109,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
@@ -1165,10 +1162,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
@@ -1218,10 +1215,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
@@ -1274,10 +1271,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
@@ -1287,7 +1284,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!224 &224397768327470545
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1330,14 +1326,14 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_text: "LOAD\nLOAD\nSTILL LOAD"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c96fc0cf0adfdbc4b93a2277646ea262, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 86aed3f577bd1e24c86db808b9f3f8ae, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9bba7d9001a2f474784825ef57d4df1e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9782dc60a078b3242a866b3c6048cde2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1370,6 +1366,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_textAlignment: 257
+  m_isAlignmentEnumConverted: 1
   m_characterSpacing: -1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -1396,7 +1393,6 @@ MonoBehaviour:
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
-  m_VertexBufferAutoSizeReduction: 1
   m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
@@ -1411,9 +1407,12 @@ MonoBehaviour:
     lineCount: 3
     pageCount: 1
     materialCount: 1
+  m_havePropertiesChanged: 0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_spriteAnimator: {fileID: 0}
+  m_isInputParsingRequired: 0
+  m_inputSource: 0
   m_hasFontAssetChanged: 0
   m_subTextObjects:
   - {fileID: 0}
@@ -1468,14 +1467,14 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c96fc0cf0adfdbc4b93a2277646ea262, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 86aed3f577bd1e24c86db808b9f3f8ae, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9bba7d9001a2f474784825ef57d4df1e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9782dc60a078b3242a866b3c6048cde2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1508,6 +1507,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_textAlignment: 257
+  m_isAlignmentEnumConverted: 1
   m_characterSpacing: -1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -1534,7 +1534,6 @@ MonoBehaviour:
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
-  m_VertexBufferAutoSizeReduction: 1
   m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
@@ -1549,9 +1548,12 @@ MonoBehaviour:
     lineCount: 0
     pageCount: 0
     materialCount: 1
+  m_havePropertiesChanged: 0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_spriteAnimator: {fileID: 0}
+  m_isInputParsingRequired: 0
+  m_inputSource: 0
   m_hasFontAssetChanged: 0
   m_subTextObjects:
   - {fileID: 0}
@@ -1606,14 +1608,14 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c96fc0cf0adfdbc4b93a2277646ea262, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 86aed3f577bd1e24c86db808b9f3f8ae, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9bba7d9001a2f474784825ef57d4df1e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9782dc60a078b3242a866b3c6048cde2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1646,6 +1648,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_textAlignment: 257
+  m_isAlignmentEnumConverted: 1
   m_characterSpacing: -1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -1672,7 +1675,6 @@ MonoBehaviour:
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
-  m_VertexBufferAutoSizeReduction: 1
   m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
@@ -1687,9 +1689,12 @@ MonoBehaviour:
     lineCount: 0
     pageCount: 0
     materialCount: 1
+  m_havePropertiesChanged: 0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_spriteAnimator: {fileID: 0}
+  m_isInputParsingRequired: 0
+  m_inputSource: 0
   m_hasFontAssetChanged: 0
   m_subTextObjects:
   - {fileID: 0}
@@ -1745,10 +1750,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
@@ -1758,7 +1763,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114026196548002408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1782,20 +1786,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114094320201520353}
@@ -1811,7 +1812,6 @@ MonoBehaviour:
   m_KeyboardType: 2
   m_LineType: 0
   m_HideMobileInput: 1
-  m_HideSoftKeyboard: 0
   m_CharacterValidation: 3
   m_RegexValue:
   m_GlobalPointSize: 14
@@ -1819,27 +1819,31 @@ MonoBehaviour:
   m_OnEndEdit:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+SubmitEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_OnSubmit:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+SubmitEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_OnSelect:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+SelectionEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_OnDeselect:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+SelectionEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_OnTextSelection:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+TextSelectionEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_OnEndTextSelection:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+TextSelectionEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_OnTouchScreenKeyboardStatusChanged:
-    m_PersistentCalls:
-      m_Calls: []
+    m_TypeName: TMPro.TMP_InputField+OnChangeEvent, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   m_CaretColor: {r: 1, g: 1, b: 1, a: 0}
   m_CustomCaretColor: 1
   m_SelectionColor: {r: 1, g: 1, b: 1, a: 0}
@@ -1848,12 +1852,11 @@ MonoBehaviour:
   m_CaretWidth: 1
   m_ReadOnly: 0
   m_RichText: 1
-  m_GlobalFontAsset: {fileID: 11400000, guid: 11199d2b50f81864c93aefe2f5371a82, type: 2}
+  m_GlobalFontAsset: {fileID: 11400000, guid: a1a54edf60cabef4198e8993458e1eff, type: 2}
   m_OnFocusSelectAll: 1
   m_ResetOnDeActivation: 1
   m_RestoreOriginalTextOnEscape: 1
   m_isRichTextEditingAllowed: 0
-  m_LineLimit: 0
   m_InputValidator: {fileID: 0}
 --- !u!224 &224572839542275309
 RectTransform:
@@ -1888,8 +1891,6 @@ MonoBehaviour:
   m_Script: {fileID: -146154839, guid: d3e719b59ab71ba3f6b398058c866280, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
 --- !u!224 &224384403120170545
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1932,14 +1933,14 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_text: ENTER ANSWER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c96fc0cf0adfdbc4b93a2277646ea262, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 86aed3f577bd1e24c86db808b9f3f8ae, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9bba7d9001a2f474784825ef57d4df1e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9782dc60a078b3242a866b3c6048cde2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1972,6 +1973,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_textAlignment: 513
+  m_isAlignmentEnumConverted: 1
   m_characterSpacing: 0
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -1998,7 +2000,6 @@ MonoBehaviour:
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
-  m_VertexBufferAutoSizeReduction: 1
   m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
@@ -2013,9 +2014,12 @@ MonoBehaviour:
     lineCount: 1
     pageCount: 1
     materialCount: 1
+  m_havePropertiesChanged: 0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_spriteAnimator: {fileID: 0}
+  m_isInputParsingRequired: 0
+  m_inputSource: 0
   m_hasFontAssetChanged: 0
   m_subTextObjects:
   - {fileID: 0}
@@ -2090,14 +2094,14 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_text: ​
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c96fc0cf0adfdbc4b93a2277646ea262, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 86aed3f577bd1e24c86db808b9f3f8ae, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9bba7d9001a2f474784825ef57d4df1e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9782dc60a078b3242a866b3c6048cde2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2130,6 +2134,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_textAlignment: 257
+  m_isAlignmentEnumConverted: 1
   m_characterSpacing: 0
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -2156,7 +2161,6 @@ MonoBehaviour:
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
-  m_VertexBufferAutoSizeReduction: 1
   m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
@@ -2171,9 +2175,12 @@ MonoBehaviour:
     lineCount: 1
     pageCount: 1
     materialCount: 1
+  m_havePropertiesChanged: 0
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_spriteAnimator: {fileID: 0}
+  m_isInputParsingRequired: 0
+  m_inputSource: 0
   m_hasFontAssetChanged: 0
   m_subTextObjects:
   - {fileID: 0}
@@ -2228,11 +2235,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a9d103dd09df9c945b82266eb6e688ed, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 457756b80f67f4247bd8239c810c2e8a, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2241,7 +2248,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!95 &95829625606037309
 Animator:
   serializedVersion: 3
@@ -2252,7 +2258,7 @@ Animator:
   m_GameObject: {fileID: 1705390221481576}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d98dfb89d417e184e95bb0da74aea133, type: 2}
+  m_Controller: {fileID: 9100000, guid: a98f2f1d894c7d144b96681be658edf7, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 2
   m_ApplyRootMotion: 0
@@ -2304,11 +2310,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 91d9c83deb71f0f4ea1f12b386824888, type: 3}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Texture: {fileID: 2800000, guid: 0e0b831e1dcee4849ad7e300affd3179, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -2390,11 +2396,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9138bc983934ee147912368329553bc6, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: b0f16b14b37837f44906688836fd55a9, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2403,7 +2409,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114431740505123533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2427,20 +2432,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 9bdd4050bcabf5e4aae271df202c2810, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 9bdd4050bcabf5e4aae271df202c2810, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 9bdd4050bcabf5e4aae271df202c2810, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: fe458dbbb9996d647b92a617c4586ef7, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: fe458dbbb9996d647b92a617c4586ef7, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114208575754630950}
@@ -2458,6 +2460,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224356319167443197
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2500,11 +2503,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ece483819d99ca448a13c8386f848265, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 6398a93e97229c74d818d4de5c9e920e, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2513,7 +2516,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114264357844037074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2537,20 +2539,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 2c2dcf3c9868db14683ffb73ea4e2e43, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 2c2dcf3c9868db14683ffb73ea4e2e43, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 2c2dcf3c9868db14683ffb73ea4e2e43, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: bb183b0832cb72b45a3e2b65000eaa4d, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: bb183b0832cb72b45a3e2b65000eaa4d, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114699617135816954}
@@ -2568,6 +2567,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224499726237547504
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2610,11 +2610,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 73bc231fdbc659c429368651780982e2, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: ed053e4e473207240ba906fede9f192b, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2623,7 +2623,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114121005239445321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2647,20 +2646,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 9d57ec420fd8e424d97d0bfe99b41829, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 9d57ec420fd8e424d97d0bfe99b41829, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 9d57ec420fd8e424d97d0bfe99b41829, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 89e58b99cb391fa4a8641bdcedbc0a2f, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 89e58b99cb391fa4a8641bdcedbc0a2f, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114703931505913403}
@@ -2678,6 +2674,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224806657225351454
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2720,11 +2717,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 92283519d4a17d24eb34a8e93a79e248, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: fe86d67158e61bc4aa77e8cead6c1614, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2733,7 +2730,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114231814100211528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2757,20 +2753,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b0edd391788c4b24597c2057a5a5f4d5, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: b0edd391788c4b24597c2057a5a5f4d5, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: b0edd391788c4b24597c2057a5a5f4d5, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: b2c739ce342fedf488cd12ca8de527e2, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: b2c739ce342fedf488cd12ca8de527e2, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114085275382694935}
@@ -2788,6 +2781,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224194081240383615
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2830,11 +2824,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2ff083a97b3e99244af61ad671f8fff7, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 5514a356faab12c46a9a30ad1a2742c7, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2843,7 +2837,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114123703392571528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2867,20 +2860,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 651bed64d9f0b0b4d9bb0fd024804c79, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 651bed64d9f0b0b4d9bb0fd024804c79, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 651bed64d9f0b0b4d9bb0fd024804c79, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: fc73807bf0a38e44cbf591b70159baf1, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: fc73807bf0a38e44cbf591b70159baf1, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114770005084341472}
@@ -2898,6 +2888,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224855482821919830
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2940,11 +2931,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 66888706f6852e04bb8a06c1b37ae30e, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 88e8e2ae215e8ba4ca934786acb3e87a, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2953,7 +2944,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114880619614767448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2977,20 +2967,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: d811c012061dd4e44891c0234180f26b, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: d811c012061dd4e44891c0234180f26b, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: d811c012061dd4e44891c0234180f26b, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 481bfde9d6b762a41946ee9920aee5a4, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 481bfde9d6b762a41946ee9920aee5a4, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114150646884989824}
@@ -3008,6 +2995,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224167524263268962
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3050,11 +3038,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 40dfda699d7ed04428e4851e5dac5814, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 37dafc4a9f0b06544961d011bc10a077, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3063,7 +3051,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114601984538237284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3087,20 +3074,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: ad91c46931761eb4494b6fea149454c0, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: ad91c46931761eb4494b6fea149454c0, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: ad91c46931761eb4494b6fea149454c0, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: cce1c84c45bcd844bab0e97d4247a726, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: cce1c84c45bcd844bab0e97d4247a726, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114533803739292891}
@@ -3118,6 +3102,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224785330607447594
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3160,11 +3145,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b53659233c97ec24aab4063b28d836c6, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 0e3870d3daec32b4e86e79ec38032b8a, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3173,7 +3158,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114969505138979683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3197,20 +3181,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 61a1a6a5933dce64cba107c94d4669a5, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 61a1a6a5933dce64cba107c94d4669a5, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 61a1a6a5933dce64cba107c94d4669a5, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: a319b49500d8fd047812287445952e73, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: a319b49500d8fd047812287445952e73, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114690175861776792}
@@ -3228,6 +3209,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224190181876552715
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3270,11 +3252,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3216df7714e72a245bb8b062e68f7fb3, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 4531cd5bf3112164bba4ce2d7991ddbe, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3283,7 +3265,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114998874197659892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3307,20 +3288,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a2f7767b258c6b64e842f10aac94b1ce, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: a2f7767b258c6b64e842f10aac94b1ce, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: a2f7767b258c6b64e842f10aac94b1ce, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4309043a7f9660e43ad929fb4eafa095, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 4309043a7f9660e43ad929fb4eafa095, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114617365563186364}
@@ -3338,6 +3316,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224408345039935966
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3380,11 +3359,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9af05c67f03402240acfb762455cd1e4, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 567c7792d00b93d4ebaa2090aee0007e, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3393,7 +3372,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114633296557590524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3417,20 +3395,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 7956c1c6e1e94d04dbb3de775b9c5ab2, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 7956c1c6e1e94d04dbb3de775b9c5ab2, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 7956c1c6e1e94d04dbb3de775b9c5ab2, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 2e41ab94e4ee6324d8070063791859de, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 2e41ab94e4ee6324d8070063791859de, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114328299215684997}
@@ -3448,6 +3423,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224132862189046193
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3490,11 +3466,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1fa2d53431e9bc04296d7734e36d58be, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: c16efe946c173224ea9aa7bb6decc0ea, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3503,7 +3479,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114386943702330414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3527,20 +3502,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 24e2dba2ec5881c41beb22c05b9ffe3d, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 24e2dba2ec5881c41beb22c05b9ffe3d, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 24e2dba2ec5881c41beb22c05b9ffe3d, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 0c3d71e9e6498524bb4fcb53d12405e4, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 0c3d71e9e6498524bb4fcb53d12405e4, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114450391854282655}
@@ -3558,6 +3530,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224066778049879928
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3600,11 +3573,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 242bc41eda7a28841a52beff7918a30f, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: ed19c579eb5cebd4c94f0ba65672a4d1, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3613,7 +3586,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114275549183895104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3637,20 +3609,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 2e34f4e591af525429269f769474c839, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 2e34f4e591af525429269f769474c839, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 2e34f4e591af525429269f769474c839, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 27e59291391f64a41a8cc2f8179e1b57, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 27e59291391f64a41a8cc2f8179e1b57, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114561126880652180}
@@ -3668,6 +3637,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224528911807818478
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3710,11 +3680,11 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0a3bca41526ab52478efa7832dbbd3a9, type: 2}
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_Sprite: {fileID: 21300000, guid: 8012c2571ffa02d4fb3b6a4afe707cbf, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3723,7 +3693,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114232094423628703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3747,20 +3716,17 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 038eba7946e1133469c4878c6922f396, type: 2}
-    m_PressedSprite: {fileID: 21300000, guid: 038eba7946e1133469c4878c6922f396, type: 2}
-    m_SelectedSprite: {fileID: 21300000, guid: 038eba7946e1133469c4878c6922f396, type: 2}
+    m_HighlightedSprite: {fileID: 21300000, guid: 8d6dba35b86281c47be696c32d34da9e, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 8d6dba35b86281c47be696c32d34da9e, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114091882994760266}
@@ -3778,6 +3744,7 @@ MonoBehaviour:
           m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 --- !u!224 &224592460329389196
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3820,10 +3787,10 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
-  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.MaskableGraphic+CullStateChangedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
@@ -3833,7 +3800,6 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &114011164340880974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3857,23 +3823,21 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
-    m_SelectedTrigger: Highlighted
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 114570723408815475}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+    m_TypeName: UnityEngine.UI.Button+ButtonClickedEvent, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null

@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TMPro/Sprite
-  m_Shader: {fileID: 4800000, guid: 07f3a27269aa27e4aaaf0d0c04a25546, type: 3}
+  m_Shader: {fileID: 4800000, guid: 231188c7b812e5a4e91f66b46b95625e, type: 3}
   m_ShaderKeywords:
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -20,7 +20,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: ce60d6dafefa56e48a04a6676fc6ceb0, type: 3}
+        m_Texture: {fileID: 2800000, guid: ced93ccb93f800a41a266d063675de47, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:

@@ -45,7 +45,8 @@ public class InputManager : Singleton<InputManager>
 		UpdateSimulatedKeys();
 		for (int i = 0; i < 15; i++)
 		{
-			if (KeyboardMapping.TryGetValue((InputAction)i, out var value))
+			InputBinding value;
+			if (KeyboardMapping.TryGetValue((InputAction)i, out value))
 			{
 				bool flag = (value.primaryKey != KeyCode.None && GetKeyState(value.primaryKey)) || (value.secondaryKey != KeyCode.None && GetKeyState(value.secondaryKey)) || MobileInput.GetAction((InputAction)i);
 				currentKeyStates[i] = flag;
@@ -74,9 +75,10 @@ public class InputManager : Singleton<InputManager>
 
 	public void SimulateKey(KeyCode key)
 	{
-		if (!simulatedKeys.TryGetValue(key, out var value))
+		SimulatedKeyState value;
+		if (!simulatedKeys.TryGetValue(key, out value))
 		{
-			value = default;
+			value = default(SimulatedKeyState);
 		}
 		value.currentFrame = true;
 		simulatedKeys[key] = value;
@@ -84,7 +86,8 @@ public class InputManager : Singleton<InputManager>
 
 	private bool GetKeyState(KeyCode key)
 	{
-		if (simulatedKeys.TryGetValue(key, out var value) && value.currentFrame)
+		SimulatedKeyState value;
+		if (simulatedKeys.TryGetValue(key, out value) && value.currentFrame)
 		{
 			return true;
 		}
@@ -116,7 +119,8 @@ public class InputManager : Singleton<InputManager>
 
 	public void ClearPrimaryKey(InputAction action)
 	{
-		if (KeyboardMapping.TryGetValue(action, out var value))
+		InputBinding value;
+		if (KeyboardMapping.TryGetValue(action, out value))
 		{
 			value.primaryKey = KeyCode.None;
 			KeyboardMapping[action] = value;
@@ -125,7 +129,8 @@ public class InputManager : Singleton<InputManager>
 
 	public void ClearSecondaryKey(InputAction action)
 	{
-		if (KeyboardMapping.TryGetValue(action, out var value))
+		InputBinding value;
+		if (KeyboardMapping.TryGetValue(action, out value))
 		{
 			value.secondaryKey = KeyCode.None;
 			KeyboardMapping[action] = value;
@@ -134,7 +139,8 @@ public class InputManager : Singleton<InputManager>
 
 	public string ConvertInputActionToString(InputAction action)
 	{
-		if (!KeyboardMapping.TryGetValue(action, out var value))
+		InputBinding value;
+		if (!KeyboardMapping.TryGetValue(action, out value))
 		{
 			return action.ToString();
 		}
@@ -151,9 +157,10 @@ public class InputManager : Singleton<InputManager>
 
 	public void Modify(InputAction action, KeyCode newKey, KeyCode secondaryKey = KeyCode.None)
 	{
-		if (!KeyboardMapping.TryGetValue(action, out var value))
+		InputBinding value;
+		if (!KeyboardMapping.TryGetValue(action, out value))
 		{
-			value = default;
+			value = default(InputBinding);
 		}
 		if (newKey != KeyCode.None)
 		{
@@ -171,7 +178,7 @@ public class InputManager : Singleton<InputManager>
 		foreach (KeyValuePair<InputAction, InputBinding> item in KeyboardMapping)
 		{
 			string key = "InputBinding_" + item.Key;
-			string value = $"{(int)item.Value.primaryKey},{(int)item.Value.secondaryKey}";
+			string value = string.Format("{0},{1}", (int)item.Value.primaryKey, (int)item.Value.secondaryKey);
 			PlayerPrefs.SetString(key, value);
 		}
 		PlayerPrefs.Save();
@@ -187,7 +194,9 @@ public class InputManager : Singleton<InputManager>
 			if (PlayerPrefs.HasKey(key))
 			{
 				string[] array = PlayerPrefs.GetString(key).Split(',');
-				if (array.Length == 2 && int.TryParse(array[0], out var result) && int.TryParse(array[1], out var result2))
+				int result;
+				int result2;
+				if (array.Length == 2 && int.TryParse(array[0], out result) && int.TryParse(array[1], out result2))
 				{
 					KeyboardMapping[inputAction] = new InputBinding((KeyCode)result, (KeyCode)result2);
 					continue;
@@ -251,10 +260,6 @@ public class InputManager : Singleton<InputManager>
 	{
 		switch (action)
 		{
-		case InputAction.Slot4:
-			return new InputBinding(KeyCode.Alpha5);
-		case InputAction.Slot3:
-			return new InputBinding(KeyCode.Alpha4);
 		case InputAction.MoveLeft:
 			return new InputBinding(KeyCode.A);
 		case InputAction.MoveRight:
@@ -271,6 +276,10 @@ public class InputManager : Singleton<InputManager>
 			return new InputBinding(KeyCode.Alpha1);
 		case InputAction.Slot1:
 			return new InputBinding(KeyCode.Alpha2);
+		case InputAction.Slot3:
+			return new InputBinding(KeyCode.Alpha4);
+		case InputAction.Slot4:
+			return new InputBinding(KeyCode.Alpha5);
 		case InputAction.Slot2:
 			return new InputBinding(KeyCode.Alpha3);
 		case InputAction.Run:

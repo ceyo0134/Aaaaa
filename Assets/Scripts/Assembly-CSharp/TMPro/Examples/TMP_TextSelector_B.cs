@@ -46,9 +46,9 @@ namespace TMPro.Examples
 				m_Camera = m_Canvas.worldCamera;
 			}
 			m_TextPopup_RectTransform = Object.Instantiate(TextPopup_Prefab_01);
-			m_TextPopup_RectTransform.SetParent(m_Canvas.transform, worldPositionStays: false);
+			m_TextPopup_RectTransform.SetParent(m_Canvas.transform, false);
 			m_TextPopup_TMPComponent = m_TextPopup_RectTransform.GetComponentInChildren<TextMeshProUGUI>();
-			m_TextPopup_RectTransform.gameObject.SetActive(value: false);
+			m_TextPopup_RectTransform.gameObject.SetActive(false);
 		}
 
 		private void OnEnable()
@@ -73,7 +73,7 @@ namespace TMPro.Examples
 		{
 			if (isHoveringObject)
 			{
-				int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, m_Camera, visibleOnly: true);
+				int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, m_Camera, true);
 				if (num == -1 || num != m_lastIndex)
 				{
 					RestoreCachedVertexAttributes(m_lastIndex);
@@ -143,7 +143,7 @@ namespace TMPro.Examples
 				int num6 = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, Input.mousePosition, m_Camera);
 				if ((num6 == -1 && m_selectedLink != -1) || num6 != m_selectedLink)
 				{
-					m_TextPopup_RectTransform.gameObject.SetActive(value: false);
+					m_TextPopup_RectTransform.gameObject.SetActive(false);
 					m_selectedLink = -1;
 				}
 				if (num6 == -1 || num6 == m_selectedLink)
@@ -160,14 +160,14 @@ namespace TMPro.Examples
 					if (linkID == "id_02")
 					{
 						m_TextPopup_RectTransform.position = worldPoint;
-						m_TextPopup_RectTransform.gameObject.SetActive(value: true);
+						m_TextPopup_RectTransform.gameObject.SetActive(true);
 						m_TextPopup_TMPComponent.text = "You have selected link <#ffff00> ID 02";
 					}
 				}
 				else
 				{
 					m_TextPopup_RectTransform.position = worldPoint;
-					m_TextPopup_RectTransform.gameObject.SetActive(value: true);
+					m_TextPopup_RectTransform.gameObject.SetActive(true);
 					m_TextPopup_TMPComponent.text = "You have selected link <#ffff00> ID 01";
 				}
 			}

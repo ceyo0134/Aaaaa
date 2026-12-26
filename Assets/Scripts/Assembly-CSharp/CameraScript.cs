@@ -57,13 +57,11 @@ public class CameraScript : MonoBehaviour
 
 	private void LateUpdate()
 	{
+		transform.position = player.transform.position + offset;
 		if (!ps.gameOver & !ps.jumpRope)
 		{
 			transform.position = player.transform.position + offset;
-			float z = transform.localEulerAngles.z;
-			Vector3 eulerAngles = (player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f)).eulerAngles;
-			eulerAngles.z = z;
-			transform.rotation = Quaternion.Euler(eulerAngles);
+			transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
 		}
 		else if (ps.gameOver)
 		{
@@ -73,10 +71,7 @@ public class CameraScript : MonoBehaviour
 		else if (ps.jumpRope)
 		{
 			transform.position = player.transform.position + offset + jumpHeightV3;
-			float z2 = transform.localEulerAngles.z;
-			Vector3 eulerAngles2 = player.transform.rotation.eulerAngles;
-			eulerAngles2.z = z2;
-			transform.rotation = Quaternion.Euler(eulerAngles2);
+			transform.rotation = player.transform.rotation;
 		}
 	}
 }

@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Electronic Highway Sign SDF Material
-  m_Shader: {fileID: 4800000, guid: ae575d2ff2d4bcf49b2ac1fb42518c28, type: 3}
+  m_Shader: {fileID: 4800000, guid: c7521f887de590a449efc6075ed7694f, type: 3}
   m_ShaderKeywords:
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -20,7 +20,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 82360460b6c3a58459d29ab3f197f92f, type: 3}
+        m_Texture: {fileID: 2800000, guid: d17991025388f264f8d97187116b6823, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:

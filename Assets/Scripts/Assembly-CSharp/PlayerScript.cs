@@ -37,10 +37,6 @@ public class PlayerScript : MonoBehaviour
 
 	public Vector3 frozenPosition;
 
-	private bool sensitivityActive;
-
-	private float sensitivity;
-
 	public float mouseSensitivity;
 
 	public float walkSpeed;
@@ -89,10 +85,6 @@ public class PlayerScript : MonoBehaviour
 
 	private void Start()
 	{
-		if (PlayerPrefs.GetInt("AnalogMove") == 1)
-		{
-			sensitivityActive = true;
-		}
 		height = transform.position.y;
 		stamina = maxStamina;
 		playerRotation = transform.rotation;
@@ -132,7 +124,7 @@ public class PlayerScript : MonoBehaviour
 	private void MouseMove()
 	{
 		playerRotation.eulerAngles = new Vector3(playerRotation.eulerAngles.x, playerRotation.eulerAngles.y, fliparoo);
-		playerRotation.eulerAngles = playerRotation.eulerAngles + Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
+		playerRotation.eulerAngles += Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
 		transform.rotation = playerRotation;
 	}
 
@@ -219,7 +211,7 @@ public class PlayerScript : MonoBehaviour
 		while (gameOver)
 		{
 			hud.enabled = false;
-			jumpRopeScreen.SetActive(value: false);
+			jumpRopeScreen.SetActive(false);
 			yield return new WaitForEndOfFrame();
 		}
 	}
@@ -273,14 +265,14 @@ public class PlayerScript : MonoBehaviour
 
 	public void ActivateJumpRope()
 	{
-		jumpRopeScreen.SetActive(value: true);
+		jumpRopeScreen.SetActive(true);
 		jumpRope = true;
 		frozenPosition = transform.position;
 	}
 
 	public void DeactivateJumpRope()
 	{
-		jumpRopeScreen.SetActive(value: false);
+		jumpRopeScreen.SetActive(false);
 		jumpRope = false;
 	}
 

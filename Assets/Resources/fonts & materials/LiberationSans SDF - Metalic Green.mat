@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LiberationSans SDF - Metalic Green
-  m_Shader: {fileID: 4800000, guid: e4cc474f822b1134ba956d52cdb5b681, type: 3}
+  m_Shader: {fileID: 4800000, guid: d70b86bf85f87fb48a628fff5925ea67, type: 3}
   m_ShaderKeywords: BEVEL_ON GLOW_ON OUTLINE_ON UNDERLAY_ON
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -28,15 +28,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: d1e3174ab98d20c46a8e07ef4b4bf777, type: 3}
+        m_Texture: {fileID: 2800000, guid: 96dd88aa370f2de42bbabf6237067f0e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 6ad24058e9213ce46af7a6733b973b4c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7d947f2641b474148b9908d21116c929, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 40f9778c508ca4f498856cd4fac69300, type: 3}
+        m_Texture: {fileID: 2800000, guid: f9597695bcc86c345ae336ba8eac2e70, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
