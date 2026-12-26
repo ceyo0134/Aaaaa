@@ -13,6 +13,7 @@ tap 500 950; sleep 5; shot 06-bolumler
 tap $(cx -246) 390; sleep 60; shot 07-oyun
 key $F7; sleep 1
 swipe 155 684 155 480 3000; sleep 1; key $F7; sleep 1; shot 08a-ileri
+swipe 155 684 190 640 3000; sleep 1; key $F7; sleep 1; shot 08d-capraz
 swipe 600 400 850 400 1500; sleep 1; key $F7; sleep 1; shot 08b-sag
 swipe 850 400 450 400 1500; sleep 1; key $F7; sleep 1; shot 08c-sol
 key $F6; sleep 1; shot 09-esya-var

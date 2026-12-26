@@ -33,6 +33,8 @@ public class PlayerScript : MonoBehaviour
 
 	public Quaternion playerRotation;
 
+	private Vector2 smoothStick;
+
 	public Vector3 frozenPosition;
 
 	private bool sensitivityActive;
@@ -136,11 +138,14 @@ public class PlayerScript : MonoBehaviour
 
 	private void PlayerMove()
 	{
-		float turnInput = ControlFreak2.CF2Input.GetAxis("Strafe");
-		float forwardInput = ControlFreak2.CF2Input.GetAxis("Forward");
-		if (Mathf.Abs(turnInput) < 0.2f) turnInput = 0f;
-		if (Mathf.Abs(forwardInput) < 0.2f) forwardInput = 0f;
-		Vector3 movement = Vector3.ClampMagnitude(transform.right * turnInput + transform.forward * forwardInput, 1f);
+		// Joystick: kendi olu bolgesi var; burada sadece kisa bir yumusatma, itme miktari hizi belirler.
+		Vector2 stick = Vector2.ClampMagnitude(new Vector2(ControlFreak2.CF2Input.GetAxis("Strafe"), ControlFreak2.CF2Input.GetAxis("Forward")), 1f);
+		smoothStick = Vector2.Lerp(smoothStick, stick, 1f - Mathf.Exp(-25f * Time.deltaTime));
+		if (stick == Vector2.zero && smoothStick.sqrMagnitude < 0.001f)
+		{
+			smoothStick = Vector2.zero;
+		}
+		Vector3 movement = transform.right * smoothStick.x + transform.forward * smoothStick.y;
 		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
 			playerSpeed = runSpeed;

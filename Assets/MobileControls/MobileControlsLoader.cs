@@ -8,6 +8,9 @@ public static class MobileControlsLoader
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	private static void Init()
 	{
+		// Android varsayilan olarak 30 FPS'te calisir; PC'deki gibi 60 olsun.
+		QualitySettings.vSyncCount = 0;
+		Application.targetFrameRate = 60;
 		TestHelper.ReadRequest();
 		SceneManager.sceneLoaded += OnSceneLoaded;
 	}
