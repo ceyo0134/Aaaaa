@@ -9,14 +9,14 @@ Sprite:
   m_Name: Kelbacak_Run_Spritesheet_0
   m_Rect:
     serializedVersion: 2
-    x: 164.04291
-    y: 546.52673
-    width: 76.88097
-    height: 138.94649
-  m_Offset: {x: 2.3166137, y: -1.7499769}
+    x: 0
+    y: 409.5
+    width: 409.600006
+    height: 409.5
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 79.98047
-  m_Pivot: {x: 0.5301325, y: 0.4874054}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 164.04291
-      y: 546.52673
-      width: 76.88097
-      height: 138.94649
-    textureRectOffset: {x: 0, y: 0}
+      x: 164.042908
+      y: 546.526733
+      width: 76.880966
+      height: 138.946487
+    textureRectOffset: {x: 164.042908, y: 137.026733}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 79.98047, y: 205, z: 79.98047, w: 614}

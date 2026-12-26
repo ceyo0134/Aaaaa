@@ -9,14 +9,14 @@ Sprite:
   m_Name: Menu
   m_Rect:
     serializedVersion: 2
-    x: 82.04291
-    y: 50.076122
-    width: 91.88097
-    height: 27.88097
-  m_Offset: {x: 0.016610323, y: -0.01660755}
+    x: 0
+    y: 0
+    width: 256
+    height: 128
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5001808, y: 0.49940434}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 82.04291
+      x: 82.042908
       y: 50.076122
-      width: 91.88097
+      width: 91.880966
       height: 27.88097
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 82.042908, y: 50.076122}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 128, z: 100, w: 64}

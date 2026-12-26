@@ -9,14 +9,14 @@ Sprite:
   m_Name: OnaBaksanaChase0002
   m_Rect:
     serializedVersion: 2
-    x: 406.0761
-    y: 266.0761
-    width: 243.84778
-    height: 555.8478
-  m_Offset: {x: -15.999999, y: -31.999996}
+    x: 0
+    y: 0
+    width: 1024
+    height: 1024
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.4343853, y: 0.4424303}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 406.0761
-      y: 266.0761
-      width: 243.84778
-      height: 555.8478
-    textureRectOffset: {x: 0, y: 0}
+      x: 406.076111
+      y: 266.076111
+      width: 243.847778
+      height: 555.847778
+    textureRectOffset: {x: 406.076111, y: 266.076111}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 512, z: 100, w: 512}

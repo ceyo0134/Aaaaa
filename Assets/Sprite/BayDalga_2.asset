@@ -9,14 +9,14 @@ Sprite:
   m_Name: BayDalga_2
   m_Rect:
     serializedVersion: 2
-    x: 113.02675
-    y: 322.02118
-    width: 119.94197
-    height: 150.95207
-  m_Offset: {x: 27.002266, y: 52.50279}
+    x: 0
+    y: 300
+    width: 400
+    height: 300
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.72512776, y: 0.847811}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 113.02675
-      y: 322.02118
-      width: 119.94197
-      height: 150.95207
-    textureRectOffset: {x: 0, y: 0}
+      x: 113.026749
+      y: 322.021179
+      width: 119.941971
+      height: 150.952072
+    textureRectOffset: {x: 113.026749, y: 22.021179}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 200, z: 100, w: 450}

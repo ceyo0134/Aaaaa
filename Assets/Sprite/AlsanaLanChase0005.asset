@@ -9,14 +9,14 @@ Sprite:
   m_Name: AlsanaLanChase0005
   m_Rect:
     serializedVersion: 2
-    x: 188.07613
-    y: 190.07613
-    width: 159.84776
-    height: 243.84776
-  m_Offset: {x: -12.000009, y: -56.000008}
+    x: 0
+    y: 0
+    width: 512
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.42492852, y: 0.2703485}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 188.07613
-      y: 190.07613
-      width: 159.84776
-      height: 243.84776
-    textureRectOffset: {x: 0, y: 0}
+      x: 188.076126
+      y: 190.076126
+      width: 159.847763
+      height: 243.847763
+    textureRectOffset: {x: 188.076126, y: 190.076126}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 256, z: 100, w: 256}

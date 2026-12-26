@@ -20,5 +20,4 @@ if dondu; then
   if dondu; then echo "IKINCI ACILIS DA DONDU"; adb shell "debuggerd -b \$(pidof $P)" > shots/yigin2.txt 2>&1; adb logcat -d > shots/logcat.txt; exit 0; fi
 fi
 source .github/test-steps.sh
-adb logcat -d > shots/logcat.txt; exit 0
 adb logcat -d > shots/logcat.txt

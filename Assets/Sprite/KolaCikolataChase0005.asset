@@ -9,14 +9,14 @@ Sprite:
   m_Name: KolaCikolataChase0005
   m_Rect:
     serializedVersion: 2
-    x: 421.0761
-    y: 380.0761
-    width: 177.84778
-    height: 402.80554
-  m_Offset: {x: 1.9999958, y: -69.47888}
+    x: 0
+    y: 0
+    width: 1024
+    height: 1024
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.51124555, y: 0.3275126}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 421.0761
-      y: 380.0761
-      width: 177.84778
-      height: 402.80554
-    textureRectOffset: {x: 0, y: 0}
+      x: 421.076111
+      y: 380.076111
+      width: 177.847778
+      height: 402.805542
+    textureRectOffset: {x: 421.076111, y: 380.076111}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 512, z: 100, w: 512}
