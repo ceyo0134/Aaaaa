@@ -10,21 +10,33 @@ public class MouseoverScript : MonoBehaviour, ISelectHandler, IEventSystemHandle
 
 	public void OnSelect(BaseEventData eventData)
 	{
-		mouseOver.Invoke();
+		if (!AntigravityMod.OnMouseEnter(this))
+		{
+			mouseOver.Invoke();
+		}
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		mouseOver.Invoke();
+		if (!AntigravityMod.OnMouseEnter(this))
+		{
+			mouseOver.Invoke();
+		}
 	}
 
 	public void OnDeselect(BaseEventData eventData)
 	{
-		mouseLeave.Invoke();
+		if (!AntigravityMod.OnMouseLeave(this))
+		{
+			mouseLeave.Invoke();
+		}
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
-		mouseLeave.Invoke();
+		if (!AntigravityMod.OnMouseLeave(this))
+		{
+			mouseLeave.Invoke();
+		}
 	}
 }

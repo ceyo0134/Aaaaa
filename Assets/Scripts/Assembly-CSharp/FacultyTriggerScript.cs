@@ -11,6 +11,10 @@ public class FacultyTriggerScript : MonoBehaviour
 		hitBox = GetComponent<BoxCollider>();
 	}
 
+	private void Update()
+	{
+	}
+
 	private void OnTriggerStay(Collider other)
 	{
 		if (other.gameObject.CompareTag("Player"))

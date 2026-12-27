@@ -9,20 +9,16 @@ public class StartButton : MonoBehaviour
 		Endless = 1
 	}
 
-	public Mode currentMode;
+	public string TargetScene;
 
-	public string LoadScene;
+	public Mode currentMode;
 
 	public void StartGame()
 	{
-		if (currentMode == Mode.Story)
+		if (!AntigravityMod.OnStartGame(this))
 		{
 			PlayerPrefs.SetString("CurrentMode", "story");
+			SceneManager.LoadSceneAsync(TargetScene);
 		}
-		else
-		{
-			PlayerPrefs.SetString("CurrentMode", "endless");
-		}
-		SceneManager.LoadSceneAsync(LoadScene);
 	}
 }

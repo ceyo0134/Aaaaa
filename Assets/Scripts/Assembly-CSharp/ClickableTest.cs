@@ -2,26 +2,14 @@ using UnityEngine;
 
 public class ClickableTest : MonoBehaviour
 {
-	private Transform player;
-
-	public AudioSource test;
-
-	public AudioClip testHit;
-
 	private void Start()
 	{
-		GameObject gameObject = GameObject.FindGameObjectWithTag("Player");
-		if (gameObject != null)
-		{
-			player = gameObject.transform;
-		}
 	}
 
 	private void Update()
 	{
-		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(ControlFreak2.CF2Input.mousePosition), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < 10f)))
+		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(ControlFreak2.CF2Input.mousePosition), out var hitInfo) && hitInfo.transform.name == "MathNotebook")
 		{
-			test.PlayOneShot(testHit);
 			gameObject.SetActive(value: false);
 		}
 	}

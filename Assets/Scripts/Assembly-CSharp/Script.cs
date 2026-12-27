@@ -6,12 +6,15 @@ public class Script : MonoBehaviour
 
 	private bool played;
 
+	private void Start()
+	{
+	}
+
 	private void Update()
 	{
 		if (!audioDevice.isPlaying & played)
 		{
 			Application.Quit();
-			Debug.Log("The game is closed.");
 		}
 	}
 

@@ -53,6 +53,10 @@ public class PlayerScript : MonoBehaviour
 
 	public float initGuilt;
 
+	private float moveX;
+
+	private float moveZ;
+
 	private Vector3 moveDirection;
 
 	private float playerSpeed;
@@ -81,6 +85,10 @@ public class PlayerScript : MonoBehaviour
 
 	public Canvas hud;
 
+	public Canvas mobile1;
+
+	public Canvas mobile2;
+
 	private void Start()
 	{
 		height = transform.position.y;
@@ -97,6 +105,7 @@ public class PlayerScript : MonoBehaviour
 
 	private void Update()
 	{
+		AntigravityMod.OnPlayerUpdate(this);
 		transform.position = new Vector3(transform.position.x, height, transform.position.z);
 		MouseMove();
 		PlayerMove();
@@ -136,9 +145,9 @@ public class PlayerScript : MonoBehaviour
 			smoothStick = Vector2.zero;
 		}
 		Vector3 movement = transform.right * smoothStick.x + transform.forward * smoothStick.y;
-		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
+		if (stamina > 0f && ControlFreak2.CF2Input.GetButton("Run"))
 		{
-			playerSpeed = gc.PlayerRunSpeed;
+			playerSpeed = runSpeed;
 			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
 			{
 				ResetGuilt("running", 0.1f);
@@ -146,7 +155,7 @@ public class PlayerScript : MonoBehaviour
 		}
 		else
 		{
-			playerSpeed = gc.PlayerSpeed;
+			playerSpeed = walkSpeed;
 		}
 		playerSpeed *= Time.deltaTime;
 		moveDirection = movement * playerSpeed;
@@ -172,9 +181,9 @@ public class PlayerScript : MonoBehaviour
 	{
 		if (cc.velocity.magnitude > 0.1f)
 		{
-			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) & (stamina > 0f))
+			if (ControlFreak2.CF2Input.GetButton("Run") & (stamina > 0f))
 			{
-				stamina -= gc.PlayerStaminaRate * Time.deltaTime;
+				stamina -= staminaRate * Time.deltaTime;
 			}
 			if ((stamina < 0f) & (stamina > -5f))
 			{
@@ -183,7 +192,7 @@ public class PlayerScript : MonoBehaviour
 		}
 		else if (stamina < maxStamina)
 		{
-			stamina += gc.PlayerStaminaRate * Time.deltaTime;
+			stamina += staminaRate * Time.deltaTime;
 		}
 		staminaBar.value = stamina / maxStamina * 100f;
 	}
@@ -196,7 +205,7 @@ public class PlayerScript : MonoBehaviour
 			RenderSettings.skybox = blackSky;
 			StartCoroutine(KeepTheHudOff());
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 1f))
+		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
 		{
 			ActivateJumpRope();
 		}
@@ -207,6 +216,8 @@ public class PlayerScript : MonoBehaviour
 		while (gameOver)
 		{
 			hud.enabled = false;
+			mobile1.enabled = false;
+			mobile2.enabled = false;
 			jumpRopeScreen.SetActive(value: false);
 			yield return new WaitForEndOfFrame();
 		}

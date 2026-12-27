@@ -40,6 +40,7 @@ public class UIController : MonoBehaviour
 
 	private void Update()
 	{
+		AntigravityMod.OnGlobalUpdate();
 		UpdateControllerType();
 	}
 

@@ -15,4 +15,8 @@ public class ScoreScript : MonoBehaviour
 			text.text = "Score:\n" + PlayerPrefs.GetInt("CurrentBooks") + " Notebooks";
 		}
 	}
+
+	private void Update()
+	{
+	}
 }

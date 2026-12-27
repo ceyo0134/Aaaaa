@@ -8,6 +8,10 @@ public class AmbienceScript : MonoBehaviour
 
 	public AudioSource audioDevice;
 
+	private void Start()
+	{
+	}
+
 	public void PlayAudio()
 	{
 		int num = Mathf.RoundToInt(Random.Range(0f, 49f));

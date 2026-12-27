@@ -19,9 +19,7 @@ public class CraftersScript : MonoBehaviour
 
 	public Transform playerCamera;
 
-	public Transform baldiTeleportPoint;
-
-	public Transform playerTeleportPoint;
+	public Transform baldi;
 
 	public NavMeshAgent baldiAgent;
 
@@ -47,7 +45,6 @@ public class CraftersScript : MonoBehaviour
 	private void Start()
 	{
 		agent = GetComponent<NavMeshAgent>();
-		agent.speed = gc.CraftersSpeed;
 		audioDevice = GetComponent<AudioSource>();
 		sprite.SetActive(value: false);
 	}
@@ -84,7 +81,7 @@ public class CraftersScript : MonoBehaviour
 			}
 			return;
 		}
-		agent.speed += gc.CraftersAngrySpeedIncrease * Time.deltaTime;
+		agent.speed += 60f * Time.deltaTime;
 		TargetPlayer();
 		if (!audioDevice.isPlaying)
 		{
@@ -94,7 +91,7 @@ public class CraftersScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (gc.notebooks >= gc.CraftersNotebooks)
+		if (gc.notebooks >= 20)
 		{
 			Vector3 direction = player.position - transform.position;
 			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
@@ -130,15 +127,11 @@ public class CraftersScript : MonoBehaviour
 		if ((other.tag == "Player") & angry)
 		{
 			cc.enabled = false;
-			player.position = new Vector3(playerTeleportPoint.position.x, 4f, playerTeleportPoint.position.z);
-			baldiAgent.Warp(baldiTeleportPoint.position);
+			player.position = new Vector3(5f, player.position.y, 80f);
+			baldiAgent.Warp(new Vector3(5f, baldi.position.y, 125f));
+			player.LookAt(new Vector3(baldi.position.x, player.position.y, baldi.position.z));
 			cc.enabled = true;
-			angry = false;
-			agent.speed = gc.CraftersSpeed;
-			if (!gc.CraftersRespawn)
-			{
-				gameObject.SetActive(value: false);
-			}
+			gc.DespawnCrafters();
 		}
 	}
 }

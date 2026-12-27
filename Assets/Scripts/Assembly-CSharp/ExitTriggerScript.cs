@@ -5,33 +5,18 @@ public class ExitTriggerScript : MonoBehaviour
 {
 	public GameControllerScript gc;
 
-	public string ResultsScene;
-
-	public string SecretScene;
-
 	private void OnTriggerEnter(Collider other)
 	{
-		if (gc.notebooks >= gc.NotebooksAmount && other.tag == "Player")
+		if ((gc.notebooks >= 20) & (other.tag == "Player"))
 		{
-			if (gc.exitsReached >= gc.ExitsAmount - 1)
+			if (gc.failedNotebooks >= 20)
 			{
-				if (gc.VideoResults)
-				{
-					SceneManager.LoadScene(gc.VideoResultsSceneName);
-				}
-				else
-				{
-					SceneManager.LoadScene(gc.ResultsSceneName);
-				}
+				SceneManager.LoadScene("Results");
 			}
 			else
 			{
-				Debug.Log("Need to reach " + (gc.ExitsAmount - 1) + " exits. Currently at: " + gc.exitsReached);
+				SceneManager.LoadScene("Results");
 			}
-		}
-		else if (other.tag == "Player")
-		{
-			Debug.Log("Need " + gc.NotebooksAmount + " notebooks. Currently have: " + gc.notebooks);
 		}
 	}
 }

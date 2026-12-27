@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class CursorControllerScript : MonoBehaviour
 {
+	private void Update()
+	{
+	}
+
 	public void LockCursor()
 	{
 		ControlFreak2.CFCursor.lockState = CursorLockMode.Locked;

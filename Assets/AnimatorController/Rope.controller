@@ -30,7 +30,7 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
 --- !u!1107 &1107709254077376921
 AnimatorStateMachine:
-  serializedVersion: 6
+  serializedVersion: 5
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -79,7 +79,7 @@ AnimatorStateTransition:
   m_CanTransitionToSelf: 1
 --- !u!1102 &1102724804207875695
 AnimatorState:
-  serializedVersion: 6
+  serializedVersion: 5
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -97,7 +97,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 5772320ee3491204da2279bd6474d1d5, type: 2}
+  m_Motion: {fileID: 7400000, guid: 4b8bf0b8a294a58409f6d00485fea6eb, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:
@@ -105,7 +105,7 @@ AnimatorState:
   m_TimeParameter:
 --- !u!1102 &1102618682377417806
 AnimatorState:
-  serializedVersion: 6
+  serializedVersion: 5
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -123,7 +123,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: a4b80aa98717b2948ab6aa7b197533be, type: 2}
+  m_Motion: {fileID: 7400000, guid: 73d54b9438184904ca794dc0471955dd, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:

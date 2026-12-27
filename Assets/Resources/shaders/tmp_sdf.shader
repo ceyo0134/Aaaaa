@@ -10,7 +10,7 @@ Shader "TextMeshPro/Distance Field" {
 		_OutlineUVSpeedX ("Outline UV Speed X", Range(-5, 5)) = 0
 		_OutlineUVSpeedY ("Outline UV Speed Y", Range(-5, 5)) = 0
 		_OutlineWidth ("Outline Thickness", Range(0, 1)) = 0
-		_OutlineSoftness ("Outline Softness", Range(-1, 1)) = 0
+		_OutlineSoftness ("Outline Softness", Range(0, 1)) = 0
 		_Bevel ("Bevel", Range(0, 1)) = 0.5
 		_BevelOffset ("Bevel Offset", Range(-0.5, 0.5)) = 0
 		_BevelWidth ("Bevel Width", Range(-0.5, 0.5)) = 0
@@ -52,6 +52,7 @@ Shader "TextMeshPro/Distance Field" {
 		_ScaleX ("Scale X", Float) = 1
 		_ScaleY ("Scale Y", Float) = 1
 		_PerspectiveFilter ("Perspective Correction", Range(0, 1)) = 0.875
+		_Sharpness ("Sharpness", Range(-1, 1)) = 0
 		_VertexOffsetX ("Vertex OffsetX", Float) = 0
 		_VertexOffsetY ("Vertex OffsetY", Float) = 0
 		_MaskCoord ("Mask Coordinates", Vector) = (0,0,32767,32767)

@@ -6,6 +6,10 @@ public class DebugFirstPrizeScript : MonoBehaviour
 
 	public Transform first;
 
+	private void Start()
+	{
+	}
+
 	private void Update()
 	{
 		transform.position = first.position + new Vector3(Mathf.RoundToInt(first.forward.x), 0f, Mathf.RoundToInt(first.forward.z)) * 3f;

@@ -23,6 +23,7 @@ Shader "TextMeshPro/Mobile/Distance Field" {
 		_ScaleX ("Scale X", Float) = 1
 		_ScaleY ("Scale Y", Float) = 1
 		_PerspectiveFilter ("Perspective Correction", Range(0, 1)) = 0.875
+		_Sharpness ("Sharpness", Range(-1, 1)) = 0
 		_VertexOffsetX ("Vertex OffsetX", Float) = 0
 		_VertexOffsetY ("Vertex OffsetY", Float) = 0
 		_ClipRect ("Clip Rect", Vector) = (-32767,-32767,32767,32767)

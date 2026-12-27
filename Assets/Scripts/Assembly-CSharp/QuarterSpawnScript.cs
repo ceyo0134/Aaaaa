@@ -11,4 +11,8 @@ public class QuarterSpawnScript : MonoBehaviour
 		wanderer.QuarterExclusive();
 		transform.position = location.position + Vector3.up * 4f;
 	}
+
+	private void Update()
+	{
+	}
 }

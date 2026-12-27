@@ -8,8 +8,6 @@ public class DoorScript : MonoBehaviour
 
 	public BaldiScript baldi;
 
-	public BaldiScript baldiScr2;
-
 	public MeshCollider barrier;
 
 	public MeshCollider trigger;
@@ -27,10 +25,6 @@ public class DoorScript : MonoBehaviour
 	public Material closed;
 
 	public Material open;
-
-	public Material closedOutside;
-
-	public Material openOutside;
 
 	private bool bDoorOpen;
 
@@ -71,13 +65,13 @@ public class DoorScript : MonoBehaviour
 			invisibleBarrier.enabled = true;
 			bDoorOpen = false;
 			inside.material = closed;
-			outside.material = closedOutside;
+			outside.material = closed;
 			if (silentOpens <= 0)
 			{
 				myAudio.PlayOneShot(doorClose, 1f);
 			}
 		}
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & !bDoorLocked) && !bDoorOpen)
+		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & !bDoorLocked))
 		{
 			if (baldi.isActiveAndEnabled & (silentOpens <= 0))
 			{
@@ -101,7 +95,7 @@ public class DoorScript : MonoBehaviour
 		invisibleBarrier.enabled = false;
 		bDoorOpen = true;
 		inside.material = open;
-		outside.material = openOutside;
+		outside.material = open;
 		openTime = 3f;
 	}
 

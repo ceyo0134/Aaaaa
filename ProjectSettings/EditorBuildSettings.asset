@@ -6,45 +6,24 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   m_Scenes:
   - enabled: 1
-    path: Assets/Scene/Warning.unity
-    guid: 8f5a88792c678c1499a3683a35f2307d
+    path: Assets/Scene/Scenes/Warning.unity
+    guid: 5c7a46eef62da8543928eaff6c589283
   - enabled: 1
-    path: Assets/Scene/MainMenu.unity
-    guid: a3d2380d8e6e51d449e3ae34ca836628
+    path: Assets/Scene/Scenes/MainMenu.unity
+    guid: 6d59ccebf6672154db62298435d037aa
   - enabled: 1
-    path: Assets/Scene/School.unity
+    path: Assets/Scene/Scenes/School.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
-    path: Assets/Scene/GameOver.unity
-    guid: c53823aedc88594458657e7c47d446a5
+    path: Assets/Scene/Scenes/GameOver.unity
+    guid: 420bf9c8c86b92445b2926361bc407e0
   - enabled: 1
-    path: Assets/Scene/Results.unity
-    guid: 3396b3ff503ff1b4ea526cee1ec2b99e
+    path: Assets/Scene/Scenes/Results.unity
+    guid: 2701f0b559b338e46be1f286025ef241
   - enabled: 1
-    path: Assets/Scene/Secret.unity
-    guid: 419f2cd3cf4de57408a540f37133be0a
+    path: Assets/Scene/Scenes/Secret.unity
+    guid: 6e1129b25b95af747962434bfb885dd4
   - enabled: 1
-    path: Assets/Scene/TestRoom.unity
-    guid: 2a1fa60a199c7664fb39009b73eafdb6
-  - enabled: 1
-    path: Assets/Scene/GameOverVideo.unity
-    guid: d94474f365c921a46ae1a590506495dc
-  - enabled: 1
-    path: Assets/Scene/ResultsVideo.unity
-    guid: a1ef9e1fb5c641f439a5e62a7a7c7f9b
-  - enabled: 1
-    path: Assets/Scene/School Easy.unity
-    guid: 63f17074ff7f5f7fb441cafeffe59be7
-  - enabled: 1
-    path: Assets/Scene/Jan School.unity
-    guid: dcf76c2d1c5c5fc59d966eb5b3d0c984
-  - enabled: 1
-    path: Assets/Scene/Oğlum Salın Lan.unity
-    guid: cfff0ce4ee955d5b8df4fcafd472ace3
-  - enabled: 1
-    path: Assets/Scene/Kolay Jan School.unity
-    guid: c8a93326c3ea5fb29f2f344076979c22
-  - enabled: 1
-    path: Assets/Scene/BEN TEORİ187.unity
-    guid: 50b3f3d0798e5e22ad51dbc205b1593a
+    path: Assets/Scene/Scenes/TestRoom.unity
+    guid: d74f6e52186251149b5381a38cf6b588
   m_configObjects: {}

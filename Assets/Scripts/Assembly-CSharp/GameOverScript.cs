@@ -16,8 +16,6 @@ public class GameOverScript : MonoBehaviour
 
 	private AudioSource audioDevice;
 
-	public string LoadScene;
-
 	private void Start()
 	{
 		image = GetComponent<Image>();
@@ -44,7 +42,7 @@ public class GameOverScript : MonoBehaviour
 		}
 		if (chance < 98f)
 		{
-			SceneManager.LoadScene(LoadScene);
+			SceneManager.LoadScene("MainMenu");
 			return;
 		}
 		image.transform.localScale = new Vector3(5f, 5f, 1f);
