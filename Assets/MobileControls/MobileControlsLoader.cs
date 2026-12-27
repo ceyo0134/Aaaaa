@@ -71,6 +71,8 @@ public static class MobileControlsLoader
 			}
 		}
 
+		WideScreenFix.Apply(scene);
+
 		GameControllerScript game = Object.FindObjectOfType<GameControllerScript>();
 		if (game == null)
 		{
