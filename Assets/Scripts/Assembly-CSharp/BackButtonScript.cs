@@ -15,6 +15,6 @@ public class BackButtonScript : MonoBehaviour
 
 	private void CloseScreen()
 	{
-		screen.SetActive(false);
+		screen.SetActive(value: false);
 	}
 }

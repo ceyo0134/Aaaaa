@@ -81,15 +81,13 @@ public class PlayerScript : MonoBehaviour
 
 	public Canvas hud;
 
-	public RectTransform staminaIndicator;
-
 	private void Start()
 	{
 		height = transform.position.y;
 		stamina = maxStamina;
 		playerRotation = transform.rotation;
 		mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
-		if (mouseSensitivity < 0.1f)
+		if (mouseSensitivity < 0.1f || mouseSensitivity > 20f)
 		{
 			mouseSensitivity = 2f;
 		}
@@ -140,7 +138,7 @@ public class PlayerScript : MonoBehaviour
 		Vector3 movement = transform.right * smoothStick.x + transform.forward * smoothStick.y;
 		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
-			playerSpeed = runSpeed;
+			playerSpeed = gc.PlayerRunSpeed;
 			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
 			{
 				ResetGuilt("running", 0.1f);
@@ -148,7 +146,7 @@ public class PlayerScript : MonoBehaviour
 		}
 		else
 		{
-			playerSpeed = walkSpeed;
+			playerSpeed = gc.PlayerSpeed;
 		}
 		playerSpeed *= Time.deltaTime;
 		moveDirection = movement * playerSpeed;
@@ -176,7 +174,7 @@ public class PlayerScript : MonoBehaviour
 		{
 			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) & (stamina > 0f))
 			{
-				stamina -= staminaRate * Time.deltaTime;
+				stamina -= gc.PlayerStaminaRate * Time.deltaTime;
 			}
 			if ((stamina < 0f) & (stamina > -5f))
 			{
@@ -185,11 +183,9 @@ public class PlayerScript : MonoBehaviour
 		}
 		else if (stamina < maxStamina)
 		{
-			stamina += staminaRate * Time.deltaTime;
+			stamina += gc.PlayerStaminaRate * Time.deltaTime;
 		}
-		float t = Mathf.Clamp01(stamina / maxStamina);
-		float x = Mathf.Lerp(-64f, 65f, t);
-		staminaIndicator.anchoredPosition = new Vector2(x, staminaIndicator.anchoredPosition.y);
+		staminaBar.value = stamina / maxStamina * 100f;
 	}
 
 	private void OnTriggerEnter(Collider other)
@@ -200,7 +196,7 @@ public class PlayerScript : MonoBehaviour
 			RenderSettings.skybox = blackSky;
 			StartCoroutine(KeepTheHudOff());
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
+		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 1f))
 		{
 			ActivateJumpRope();
 		}
@@ -211,7 +207,7 @@ public class PlayerScript : MonoBehaviour
 		while (gameOver)
 		{
 			hud.enabled = false;
-			jumpRopeScreen.SetActive(false);
+			jumpRopeScreen.SetActive(value: false);
 			yield return new WaitForEndOfFrame();
 		}
 	}
@@ -265,14 +261,14 @@ public class PlayerScript : MonoBehaviour
 
 	public void ActivateJumpRope()
 	{
-		jumpRopeScreen.SetActive(true);
+		jumpRopeScreen.SetActive(value: true);
 		jumpRope = true;
 		frozenPosition = transform.position;
 	}
 
 	public void DeactivateJumpRope()
 	{
-		jumpRopeScreen.SetActive(false);
+		jumpRopeScreen.SetActive(value: false);
 		jumpRope = false;
 	}
 

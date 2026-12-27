@@ -17,9 +17,11 @@ MonoBehaviour:
   m_enableExtraPadding: 0
   m_enableTintAllSprites: 0
   m_enableParseEscapeCharacters: 1
+  m_EnableRaycastTarget: 1
+  m_GetFontFeaturesAtRuntime: 1
   m_missingGlyphCharacter: 0
   m_warningsDisabled: 0
-  m_defaultFontAsset: {fileID: 11400000, guid: a1a54edf60cabef4198e8993458e1eff, type: 2}
+  m_defaultFontAsset: {fileID: 11400000, guid: 61d0588e7e4b13e428e90dd384ff16a9, type: 2}
   m_defaultFontAssetPath: Fonts & Materials/
   m_defaultFontSize: 36
   m_defaultAutoSizeMinRatio: 0.5
@@ -27,12 +29,16 @@ MonoBehaviour:
   m_defaultTextMeshProTextContainerSize: {x: 20, y: 5}
   m_defaultTextMeshProUITextContainerSize: {x: 200, y: 50}
   m_autoSizeTextContainer: 0
+  m_IsTextObjectScaleStatic: 0
   m_fallbackFontAssets: []
   m_matchMaterialPreset: 1
-  m_defaultSpriteAsset: {fileID: 11400000, guid: 64ec7f99924b3c24588eb13ec20815cc, type: 2}
+  m_defaultSpriteAsset: {fileID: 11400000, guid: bc936143bfba30348838db1dc9a2567f, type: 2}
   m_defaultSpriteAssetPath: Sprite Assets/
-  m_defaultColorGradientPresetsPath: Color Gradient Presets/
   m_enableEmojiSupport: 1
-  m_defaultStyleSheet: {fileID: 11400000, guid: 5ba7cb541069f2c46971864828cfa4c7, type: 2}
-  m_leadingCharacters: {fileID: 4900000, guid: fc59072c3b830b64d93cc27794161597, type: 3}
-  m_followingCharacters: {fileID: 4900000, guid: 4ac9d3edef4fee74f8e3d98a25243d72, type: 3}
+  m_MissingCharacterSpriteUnicode: 0
+  m_defaultColorGradientPresetsPath: Color Gradient Presets/
+  m_defaultStyleSheet: {fileID: 11400000, guid: 60aa1b319b2ce074c97510d8ae209c99, type: 2}
+  m_StyleSheetsResourcePath:
+  m_leadingCharacters: {fileID: 4900000, guid: 1aa6fd62c02895b41b615de0da75b63c, type: 3}
+  m_followingCharacters: {fileID: 4900000, guid: 4f84e37a6199519488c3c09359747ff6, type: 3}
+  m_UseModernHangulLineBreakingRules: 0

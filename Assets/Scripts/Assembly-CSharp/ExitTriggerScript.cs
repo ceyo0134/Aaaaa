@@ -11,16 +11,27 @@ public class ExitTriggerScript : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if ((gc.notebooks >= 14) & (other.tag == "Player"))
+		if (gc.notebooks >= gc.NotebooksAmount && other.tag == "Player")
 		{
-			if (gc.failedNotebooks >= 14)
+			if (gc.exitsReached >= gc.ExitsAmount - 1)
 			{
-				SceneManager.LoadScene(SecretScene);
+				if (gc.VideoResults)
+				{
+					SceneManager.LoadScene(gc.VideoResultsSceneName);
+				}
+				else
+				{
+					SceneManager.LoadScene(gc.ResultsSceneName);
+				}
 			}
 			else
 			{
-				SceneManager.LoadScene(ResultsScene);
+				Debug.Log("Need to reach " + (gc.ExitsAmount - 1) + " exits. Currently at: " + gc.exitsReached);
 			}
+		}
+		else if (other.tag == "Player")
+		{
+			Debug.Log("Need " + gc.NotebooksAmount + " notebooks. Currently have: " + gc.notebooks);
 		}
 	}
 }

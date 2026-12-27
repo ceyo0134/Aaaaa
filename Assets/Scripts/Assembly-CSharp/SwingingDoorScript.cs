@@ -6,6 +6,8 @@ public class SwingingDoorScript : MonoBehaviour
 
 	public BaldiScript baldi;
 
+	public BaldiScript baldiScr2;
+
 	public MeshCollider barrier;
 
 	public GameObject obstacle;
@@ -52,7 +54,7 @@ public class SwingingDoorScript : MonoBehaviour
 
 	private void Update()
 	{
-		if (!requirementMet & (gc.notebooks >= 2))
+		if (!requirementMet & (gc.notebooks >= gc.SwingDoorsNotebooks))
 		{
 			requirementMet = true;
 			UnlockDoor();
@@ -90,7 +92,7 @@ public class SwingingDoorScript : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (!((gc.notebooks < 2) & (other.tag == "Player")) && !bDoorLocked)
+		if (!((gc.notebooks < gc.SwingDoorsNotebooks) & (other.tag == "Player")) && !bDoorLocked)
 		{
 			myAudio.PlayOneShot(doorOpen, 1f);
 			if (other.tag == "Player" && baldi.isActiveAndEnabled)
@@ -103,7 +105,7 @@ public class SwingingDoorScript : MonoBehaviour
 	public void LockDoor(float time)
 	{
 		barrier.enabled = true;
-		obstacle.SetActive(true);
+		obstacle.SetActive(value: true);
 		bDoorLocked = true;
 		lockTime = time;
 		inside.material = locked;
@@ -113,7 +115,7 @@ public class SwingingDoorScript : MonoBehaviour
 	private void UnlockDoor()
 	{
 		barrier.enabled = false;
-		obstacle.SetActive(false);
+		obstacle.SetActive(value: false);
 		bDoorLocked = false;
 		inside.material = closed;
 		outside.material = closedOutside;

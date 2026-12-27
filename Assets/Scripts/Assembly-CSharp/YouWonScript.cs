@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class YouWonScript : MonoBehaviour
 {
@@ -14,7 +15,7 @@ public class YouWonScript : MonoBehaviour
 		delay -= Time.deltaTime;
 		if (delay <= 0f)
 		{
-			Application.Quit();
+			SceneManager.LoadScene("MainMenu");
 		}
 	}
 }

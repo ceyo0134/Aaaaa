@@ -12,6 +12,8 @@ public class TapePlayerRecordingsScript : MonoBehaviour
 
 	public BaldiScript baldi;
 
+	public BaldiScript baldiScr2;
+
 	private AudioSource audioDevice;
 
 	private void Start()

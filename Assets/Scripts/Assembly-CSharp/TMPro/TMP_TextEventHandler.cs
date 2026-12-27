@@ -151,7 +151,7 @@ namespace TMPro
 			{
 				return;
 			}
-			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextComponent, Input.mousePosition, m_Camera, true);
+			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextComponent, Input.mousePosition, m_Camera, visibleOnly: true);
 			if (num != -1 && num != m_lastCharIndex)
 			{
 				m_lastCharIndex = num;

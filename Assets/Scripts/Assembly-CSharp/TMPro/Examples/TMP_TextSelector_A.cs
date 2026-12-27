@@ -35,7 +35,7 @@ namespace TMPro.Examples
 			{
 				return;
 			}
-			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, Camera.main, true);
+			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, Camera.main, visibleOnly: true);
 			if (num != -1 && num != m_lastCharIndex && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
 			{
 				m_lastCharIndex = num;
@@ -64,7 +64,7 @@ namespace TMPro.Examples
 				string linkID = tMP_LinkInfo.GetLinkID();
 				if (!(linkID == "id_01"))
 				{
-					bool flag = linkID == "id_02";
+					_ = linkID == "id_02";
 				}
 			}
 			int num3 = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, Input.mousePosition, Camera.main);

@@ -183,8 +183,7 @@ namespace TMPro.Examples
 						}
 					}
 				}
-				RaycastHit hitInfo;
-				if (Input.GetMouseButton(0) && Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hitInfo, 300f, 23552))
+				if (Input.GetMouseButton(0) && Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out var hitInfo, 300f, 23552))
 				{
 					if (hitInfo.transform == CameraTarget)
 					{

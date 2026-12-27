@@ -3,6 +3,8 @@ using UnityEngine.AI;
 
 public class FirstPrizeScript : MonoBehaviour
 {
+	public GameControllerScript gc;
+
 	public float debug;
 
 	public float turnSpeed;
@@ -62,6 +64,9 @@ public class FirstPrizeScript : MonoBehaviour
 		agent = GetComponent<NavMeshAgent>();
 		coolDown = 1f;
 		Wander();
+		turnSpeed = gc.PrizeTurnSpeed;
+		normSpeed = gc.PrizeNormalSpeed;
+		runSpeed = gc.PrizeRunSpeed;
 	}
 
 	private void Update()
@@ -104,8 +109,7 @@ public class FirstPrizeScript : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		RaycastHit hitInfo;
-		if (Physics.Raycast(transform.position, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
+		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
 		{
 			if (!playerSeen && !audioDevice.isPlaying)
 			{
@@ -172,7 +176,7 @@ public class FirstPrizeScript : MonoBehaviour
 	{
 		if (other.tag == "Player")
 		{
-			autoBrakeCool = 1f;
+			autoBrakeCool = gc.PrizeBrakeTime;
 		}
 	}
 

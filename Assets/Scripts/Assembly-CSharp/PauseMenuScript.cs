@@ -5,13 +5,7 @@ public class PauseMenuScript : MonoBehaviour
 {
 	public GameControllerScript gc;
 
-	private bool usingJoystick
-	{
-		get
-		{
-			return false;
-		}
-	}
+	private bool usingJoystick => false;
 
 	private void Update()
 	{

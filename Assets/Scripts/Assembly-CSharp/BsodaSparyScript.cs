@@ -4,7 +4,7 @@ public class BsodaSparyScript : MonoBehaviour
 {
 	public float speed;
 
-	private float lifeSpan;
+	public float lifeSpan;
 
 	private Rigidbody rb;
 
@@ -12,7 +12,6 @@ public class BsodaSparyScript : MonoBehaviour
 	{
 		rb = GetComponent<Rigidbody>();
 		rb.velocity = transform.forward * speed;
-		lifeSpan = 30f;
 	}
 
 	private void Update()

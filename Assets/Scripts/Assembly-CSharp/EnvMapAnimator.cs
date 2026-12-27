@@ -18,7 +18,7 @@ public class EnvMapAnimator : MonoBehaviour
 
 	private IEnumerator Start()
 	{
-		Matrix4x4 matrix = default(Matrix4x4);
+		Matrix4x4 matrix = default;
 		while (true)
 		{
 			matrix.SetTRS(Vector3.zero, Quaternion.Euler(Time.time * RotationSpeeds.x, Time.time * RotationSpeeds.y, Time.time * RotationSpeeds.z), Vector3.one);

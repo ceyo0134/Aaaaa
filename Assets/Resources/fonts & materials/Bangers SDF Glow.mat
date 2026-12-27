@@ -2,20 +2,26 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bangers SDF Glow
-  m_Shader: {fileID: 4800000, guid: d70b86bf85f87fb48a628fff5925ea67, type: 3}
-  m_ShaderKeywords: GLOW_ON UNDERLAY_ON
+  m_Shader: {fileID: 4800000, guid: 10eca7a1941806a4b89679305488c64e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -28,17 +34,18 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: fa52d8a86a99d8f4fbb462e501e40139, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2e8b99ca63053f149aa975cd854c42cf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 7830a92f5968387449c4080a57a89ba4, type: 3}
+        m_Texture: {fileID: 2800000, guid: 71920961e0a0295499c2af4a4cd0c50e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: {}
     m_Floats:
       _Ambient: 0.5
       _Bevel: 0.5
@@ -105,3 +112,4 @@ Material:
       _SpecColor: {r: 0, g: 0, b: 0, a: 1}
       _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
       _UnderlayColor: {r: 1, g: 0, b: 0, a: 0.5}
+  m_BuildTextureStacks: []

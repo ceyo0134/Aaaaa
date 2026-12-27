@@ -47,8 +47,9 @@ public class CraftersScript : MonoBehaviour
 	private void Start()
 	{
 		agent = GetComponent<NavMeshAgent>();
+		agent.speed = gc.CraftersSpeed;
 		audioDevice = GetComponent<AudioSource>();
-		sprite.SetActive(false);
+		sprite.SetActive(value: false);
 	}
 
 	private void Update()
@@ -75,15 +76,15 @@ public class CraftersScript : MonoBehaviour
 		{
 			if ((((transform.position - agent.destination).magnitude <= 20f) & ((transform.position - player.position).magnitude >= 60f)) || forceShowTime > 0f)
 			{
-				sprite.SetActive(true);
+				sprite.SetActive(value: true);
 			}
 			else
 			{
-				sprite.SetActive(false);
+				sprite.SetActive(value: false);
 			}
 			return;
 		}
-		agent.speed += 60f * Time.deltaTime;
+		agent.speed += gc.CraftersAngrySpeedIncrease * Time.deltaTime;
 		TargetPlayer();
 		if (!audioDevice.isPlaying)
 		{
@@ -93,11 +94,10 @@ public class CraftersScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (gc.notebooks >= 14)
+		if (gc.notebooks >= gc.CraftersNotebooks)
 		{
 			Vector3 direction = player.position - transform.position;
-			RaycastHit hitInfo;
-			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
+			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
 			{
 				gettingAngry = true;
 			}
@@ -133,7 +133,12 @@ public class CraftersScript : MonoBehaviour
 			player.position = new Vector3(playerTeleportPoint.position.x, 4f, playerTeleportPoint.position.z);
 			baldiAgent.Warp(baldiTeleportPoint.position);
 			cc.enabled = true;
-			gameObject.SetActive(false);
+			angry = false;
+			agent.speed = gc.CraftersSpeed;
+			if (!gc.CraftersRespawn)
+			{
+				gameObject.SetActive(value: false);
+			}
 		}
 	}
 }

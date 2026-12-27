@@ -37,7 +37,7 @@ namespace TMPro.Examples
 				Application.targetFrameRate = -1;
 				GameObject gameObject = new GameObject("Frame Counter");
 				m_frameCounter_transform = gameObject.AddComponent<RectTransform>();
-				m_frameCounter_transform.SetParent(transform, false);
+				m_frameCounter_transform.SetParent(transform, worldPositionStays: false);
 				m_TextMeshPro = gameObject.AddComponent<TextMeshProUGUI>();
 				m_TextMeshPro.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
 				m_TextMeshPro.fontSharedMaterial = Resources.Load<Material>("Fonts & Materials/LiberationSans SDF - Overlay");

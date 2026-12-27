@@ -18,12 +18,11 @@ public class EndlessNotebookScript : MonoBehaviour
 
 	private void Update()
 	{
-		RaycastHit hitInfo;
-		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < openingDistance)))
+		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < openingDistance)))
 		{
-			gameObject.SetActive(false);
+			gameObject.SetActive(value: false);
 			gc.CollectNotebook();
-			learningGame.SetActive(true);
+			learningGame.SetActive(value: true);
 		}
 	}
 }

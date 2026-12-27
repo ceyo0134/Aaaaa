@@ -33,7 +33,7 @@ public class BullyScript : MonoBehaviour
 	private void Start()
 	{
 		audioDevice = GetComponent<AudioSource>();
-		waitTime = Random.Range(60f, 120f);
+		waitTime = gc.BullyWaitTime;
 	}
 
 	private void Update()
@@ -63,8 +63,7 @@ public class BullyScript : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		RaycastHit hitInfo;
-		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
+		if (Physics.Raycast(transform.position + new Vector3(0f, 4f, 0f), direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 30f) & active)
 		{
 			if (!spoken)
 			{
@@ -121,7 +120,7 @@ public class BullyScript : MonoBehaviour
 	private void Reset()
 	{
 		transform.position -= new Vector3(0f, 20f, 0f);
-		waitTime = Random.Range(60f, 120f);
+		waitTime = gc.BullyWaitTime;
 		active = false;
 		activeTime = 0f;
 		spoken = false;

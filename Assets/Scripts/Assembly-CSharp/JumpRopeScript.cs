@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class JumpRopeScript : MonoBehaviour
 {
+	public GameControllerScript gc;
+
 	public TMP_Text jumpCount;
 
 	public Animator rope;
@@ -25,11 +27,11 @@ public class JumpRopeScript : MonoBehaviour
 
 	private void OnEnable()
 	{
-		jumpDelay = 1f;
+		jumpDelay = 0f;
 		ropeHit = true;
 		jumpStarted = false;
 		jumps = 0;
-		jumpCount.text = 0 + "/5";
+		jumpCount.text = 0 + "/" + gc.JumpsAmount;
 		cs.jumpHeight = 0f;
 		playtime.audioDevice.PlayOneShot(playtime.aud_ReadyGo);
 	}
@@ -76,9 +78,9 @@ public class JumpRopeScript : MonoBehaviour
 		playtime.audioDevice.Stop();
 		playtime.audioDevice.PlayOneShot(playtime.aud_Numbers[jumps]);
 		jumps++;
-		jumpCount.text = jumps + "/5";
-		jumpDelay = 0.5f;
-		if (jumps >= 5)
+		jumpCount.text = jumps + "/" + gc.JumpsAmount;
+		jumpDelay = 0f;
+		if (jumps >= gc.JumpsAmount)
 		{
 			playtime.audioDevice.Stop();
 			playtime.audioDevice.PlayOneShot(playtime.aud_Congrats);
@@ -89,8 +91,8 @@ public class JumpRopeScript : MonoBehaviour
 	private void Fail()
 	{
 		jumps = 0;
-		jumpCount.text = jumps + "/5";
-		jumpDelay = 2f;
+		jumpCount.text = jumps + "/" + gc.JumpsAmount;
+		jumpDelay = 0f;
 		playtime.audioDevice.PlayOneShot(playtime.aud_Oops);
 	}
 }

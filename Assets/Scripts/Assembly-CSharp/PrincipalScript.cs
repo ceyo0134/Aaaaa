@@ -3,6 +3,8 @@ using UnityEngine.AI;
 
 public class PrincipalScript : MonoBehaviour
 {
+	public GameControllerScript gc;
+
 	public bool seesRuleBreak;
 
 	public Transform player;
@@ -37,7 +39,7 @@ public class PrincipalScript : MonoBehaviour
 
 	private int detentions;
 
-	private int[] lockTime = new int[5] { 15, 30, 45, 60, 99 };
+	public int[] lockTime;
 
 	public AudioClip[] audTimes = new AudioClip[5];
 
@@ -84,6 +86,8 @@ public class PrincipalScript : MonoBehaviour
 		agent = GetComponent<NavMeshAgent>();
 		audioQueue = GetComponent<AudioQueueScript>();
 		audioDevice = GetComponent<AudioSource>();
+		lockTime = gc.DetentionTimes;
+		agent.speed = gc.PrincipalSpeed;
 	}
 
 	private void Update()
@@ -198,30 +202,46 @@ public class PrincipalScript : MonoBehaviour
 		{
 			inOffice = true;
 		}
-		if ((other.tag == "Player") & angry)
+		if (!((other.tag == "Player") & angry))
 		{
-			inOffice = true;
-			playerScript.principalBugFixer = 0;
-			agent.Warp(principalDetentionPoint.position);
-			agent.isStopped = true;
-			other.transform.position = new Vector3(playerDetentionPoint.position.x, 4f, playerDetentionPoint.position.z);
-			audioQueue.QueueAudio(aud_Delay);
+			return;
+		}
+		inOffice = true;
+		playerScript.principalBugFixer = 0;
+		agent.Warp(principalDetentionPoint.position);
+		agent.isStopped = true;
+		other.transform.position = new Vector3(playerDetentionPoint.position.x, 4f, playerDetentionPoint.position.z);
+		audioQueue.QueueAudio(aud_Delay);
+		if (detentions < audTimes.Length && detentions < lockTime.Length)
+		{
 			audioQueue.QueueAudio(audTimes[detentions]);
-			audioQueue.QueueAudio(audDetention);
 			int num = Mathf.RoundToInt(Random.Range(0f, 2f));
 			audioQueue.QueueAudio(audScolds[num]);
 			officeDoor.LockDoor(lockTime[detentions]);
-			if (baldiScript.isActiveAndEnabled)
+		}
+		else
+		{
+			int num2 = Mathf.Min(audTimes.Length - 1, lockTime.Length - 1);
+			if (num2 >= 0)
 			{
-				baldiScript.Hear(transform.position, 8f);
+				audioQueue.QueueAudio(audTimes[num2]);
+				int num3 = Mathf.RoundToInt(Random.Range(0f, 2f));
+				audioQueue.QueueAudio(audScolds[num3]);
+				officeDoor.LockDoor(lockTime[num2]);
 			}
-			coolDown = 5f;
-			angry = false;
-			detentions++;
-			if (detentions > 4)
-			{
-				detentions = 4;
-			}
+		}
+		audioQueue.QueueAudio(audDetention);
+		if (baldiScript.isActiveAndEnabled)
+		{
+			baldiScript.Hear(transform.position, 8f);
+		}
+		coolDown = 5f;
+		angry = false;
+		detentions++;
+		int num4 = Mathf.Min(audTimes.Length, lockTime.Length) - 1;
+		if (detentions > num4)
+		{
+			detentions = num4;
 		}
 	}
 

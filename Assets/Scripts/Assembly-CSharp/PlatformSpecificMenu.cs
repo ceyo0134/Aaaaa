@@ -8,6 +8,6 @@ public class PlatformSpecificMenu : MonoBehaviour
 
 	private void Start()
 	{
-		pC.SetActive(true);
+		pC.SetActive(value: true);
 	}
 }

@@ -71,7 +71,7 @@ public class ControlsMenu : MonoBehaviour
 			Debug.LogError("ControlsMenu: InputManager not found! Is it in the scene?");
 			return;
 		}
-		Debug.Log(string.Format("ControlsMenu: InputManager found. Mappings count: {0}", inputMan.KeyboardMapping.Count));
+		Debug.Log($"ControlsMenu: InputManager found. Mappings count: {inputMan.KeyboardMapping.Count}");
 		UpdateAllButtonTexts();
 	}
 
@@ -87,8 +87,7 @@ public class ControlsMenu : MonoBehaviour
 			if (i < Enum.GetValues(typeof(InputAction)).Length)
 			{
 				InputAction key = (InputAction)i;
-				InputBinding value;
-				if (inputMan.KeyboardMapping.TryGetValue(key, out value))
+				if (inputMan.KeyboardMapping.TryGetValue(key, out var value))
 				{
 					buttonTexts[i].text = (IsMouseKey(value.primaryKey) ? FormatMouseText(value.primaryKey) : FormatKeyText(value.primaryKey));
 					secondaryButtonTexts[i].text = (IsMouseKey(value.secondaryKey) ? FormatMouseText(value.secondaryKey) : FormatKeyText(value.secondaryKey));
@@ -99,50 +98,33 @@ public class ControlsMenu : MonoBehaviour
 
 	private string FormatKeyText(KeyCode key)
 	{
-		switch (key)
+		return key switch
 		{
-		case KeyCode.Escape:
-			return "ESC";
-		case KeyCode.Alpha0:
-			return "0";
-		case KeyCode.Alpha1:
-			return "1";
-		case KeyCode.Alpha2:
-			return "2";
-		case KeyCode.Alpha3:
-			return "3";
-		case KeyCode.Alpha4:
-			return "4";
-		case KeyCode.Alpha5:
-			return "5";
-		case KeyCode.Alpha6:
-			return "6";
-		case KeyCode.Alpha7:
-			return "7";
-		case KeyCode.Alpha8:
-			return "8";
-		case KeyCode.Alpha9:
-			return "9";
-		case KeyCode.None:
-			return "";
-		default:
-			return key.ToString();
-		}
+			KeyCode.Escape => "ESC", 
+			KeyCode.Alpha0 => "0", 
+			KeyCode.Alpha1 => "1", 
+			KeyCode.Alpha2 => "2", 
+			KeyCode.Alpha3 => "3", 
+			KeyCode.Alpha4 => "4", 
+			KeyCode.Alpha5 => "5", 
+			KeyCode.Alpha6 => "6", 
+			KeyCode.Alpha7 => "7", 
+			KeyCode.Alpha8 => "8", 
+			KeyCode.Alpha9 => "9", 
+			KeyCode.None => "", 
+			_ => key.ToString(), 
+		};
 	}
 
 	private string FormatMouseText(KeyCode mouseKey)
 	{
-		switch (mouseKey)
+		return mouseKey switch
 		{
-		case KeyCode.Mouse0:
-			return "Left Mouse Button";
-		case KeyCode.Mouse1:
-			return "Right Mouse Button";
-		case KeyCode.Mouse2:
-			return "Middle Mouse Button";
-		default:
-			return mouseKey.ToString();
-		}
+			KeyCode.Mouse0 => "Left Mouse Button", 
+			KeyCode.Mouse1 => "Right Mouse Button", 
+			KeyCode.Mouse2 => "Middle Mouse Button", 
+			_ => mouseKey.ToString(), 
+		};
 	}
 
 	public void StartRebindKeyboard(int actionIndex)
@@ -151,8 +133,8 @@ public class ControlsMenu : MonoBehaviour
 		{
 			currentActionIndex = actionIndex;
 			isBindingMouseInput = false;
-			confirmationPanel.SetActive(true);
-			SetButtonsInteractable(false);
+			confirmationPanel.SetActive(value: true);
+			SetButtonsInteractable(state: false);
 			confirmText.text = labelTexts[currentActionIndex].text + "\n\n" + buttonTexts[currentActionIndex].text;
 		}
 	}
@@ -163,16 +145,16 @@ public class ControlsMenu : MonoBehaviour
 		{
 			currentActionIndex = actionIndex;
 			isBindingMouseInput = true;
-			confirmationPanel.SetActive(true);
-			SetButtonsInteractable(false);
+			confirmationPanel.SetActive(value: true);
+			SetButtonsInteractable(state: false);
 			confirmText.text = labelTexts[currentActionIndex].text + "\n\n" + secondaryButtonTexts[currentActionIndex].text;
 		}
 	}
 
 	public void ShowResetConfirmation()
 	{
-		resetConfirmationPanel.SetActive(true);
-		SetButtonsInteractable(false);
+		resetConfirmationPanel.SetActive(value: true);
+		SetButtonsInteractable(state: false);
 	}
 
 	public void ResetKey()
@@ -192,8 +174,8 @@ public class ControlsMenu : MonoBehaviour
 
 	public void ConfirmRebind()
 	{
-		confirmationPanel.SetActive(false);
-		panel.SetActive(true);
+		confirmationPanel.SetActive(value: false);
+		panel.SetActive(value: true);
 		if (rebindCoroutine != null)
 		{
 			StopCoroutine(rebindCoroutine);
@@ -203,32 +185,32 @@ public class ControlsMenu : MonoBehaviour
 
 	public void ConfirmReset()
 	{
-		resetConfirmationPanel.SetActive(false);
+		resetConfirmationPanel.SetActive(value: false);
 		ResetToDefaults();
-		SetButtonsInteractable(true);
+		SetButtonsInteractable(state: true);
 	}
 
 	public void CancelRebind()
 	{
-		confirmationPanel.SetActive(false);
+		confirmationPanel.SetActive(value: false);
 		if (rebindCoroutine != null)
 		{
 			StopCoroutine(rebindCoroutine);
 		}
-		SetButtonsInteractable(true);
+		SetButtonsInteractable(state: true);
 	}
 
 	public void CancelReset()
 	{
-		resetConfirmationPanel.SetActive(false);
-		SetButtonsInteractable(true);
+		resetConfirmationPanel.SetActive(value: false);
+		SetButtonsInteractable(state: true);
 	}
 
 	private IEnumerator RebindCoroutine(float duration)
 	{
 		string actionName = labelTexts[currentActionIndex].text;
 		float remainingTime = duration;
-		counterText.text = string.Format("<size=16>{0}<size=21>\nPress a key to assign it to {1}\n\n\n\n\n\n{2}", actionName, actionName, Mathf.CeilToInt(remainingTime));
+		counterText.text = $"<size=16>{actionName}<size=21>\nPress a key to assign it to {actionName}\n\n\n\n\n\n{Mathf.CeilToInt(remainingTime)}";
 		while (ControlFreak2.CF2Input.anyKey)
 		{
 			yield return null;
@@ -236,9 +218,8 @@ public class ControlsMenu : MonoBehaviour
 		yield return null;
 		while (remainingTime > 0f)
 		{
-			counterText.text = string.Format("<size=16>{0}<size=21>\nPress a key to assign it to {1}\n\n\n\n\n\n{2}", actionName, actionName, Mathf.CeilToInt(remainingTime));
-			KeyCode pressedKey;
-			if (GetPressedInput(out pressedKey))
+			counterText.text = $"<size=16>{actionName}<size=21>\nPress a key to assign it to {actionName}\n\n\n\n\n\n{Mathf.CeilToInt(remainingTime)}";
+			if (GetPressedInput(out var pressedKey))
 			{
 				if (isBindingMouseInput && IsMouseKey(pressedKey))
 				{
@@ -253,10 +234,10 @@ public class ControlsMenu : MonoBehaviour
 			remainingTime -= Time.unscaledDeltaTime;
 			yield return null;
 		}
-		panel.SetActive(false);
+		panel.SetActive(value: false);
 		rebindCoroutine = null;
 		isBindingMouseInput = false;
-		SetButtonsInteractable(true);
+		SetButtonsInteractable(state: true);
 		inputMan.Save();
 		UpdateAllButtonTexts();
 	}
@@ -310,7 +291,7 @@ public class ControlsMenu : MonoBehaviour
 
 	public void ResetToDefaults()
 	{
-		SetButtonsInteractable(true);
+		SetButtonsInteractable(state: true);
 		inputMan.SetDefaults();
 		UpdateAllButtonTexts();
 	}

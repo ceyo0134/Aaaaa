@@ -50,7 +50,7 @@ namespace TMPro.Examples
 					gameObject3.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
 					gameObject3.transform.position = new Vector3(Random.Range(-95f, 95f), 5f, Random.Range(-95f, 95f));
 					TextMeshProUGUI textMeshProUGUI = new GameObject().AddComponent<TextMeshProUGUI>();
-					textMeshProUGUI.rectTransform.SetParent(gameObject3.transform, false);
+					textMeshProUGUI.rectTransform.SetParent(gameObject3.transform, worldPositionStays: false);
 					textMeshProUGUI.color = new Color32(byte.MaxValue, byte.MaxValue, 0, byte.MaxValue);
 					textMeshProUGUI.alignment = TextAlignmentOptions.Bottom;
 					textMeshProUGUI.fontSize = 96f;

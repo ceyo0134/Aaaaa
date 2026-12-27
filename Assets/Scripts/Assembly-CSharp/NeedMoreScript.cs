@@ -10,7 +10,7 @@ public class NeedMoreScript : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if ((gc.notebooks < 2) & (other.tag == "Player"))
+		if ((gc.notebooks < gc.SwingDoorsNotebooks) & (other.tag == "Player"))
 		{
 			audioDevice.PlayOneShot(baldiDoor, 1f);
 		}

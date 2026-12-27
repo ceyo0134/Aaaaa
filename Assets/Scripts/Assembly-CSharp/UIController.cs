@@ -22,13 +22,7 @@ public class UIController : MonoBehaviour
 
 	public string buttonTag;
 
-	public bool usingJoystick
-	{
-		get
-		{
-			return false;
-		}
-	}
+	public bool usingJoystick => false;
 
 	private void Start()
 	{

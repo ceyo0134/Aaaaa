@@ -27,8 +27,9 @@ Sprite:
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: 9d9af1bd5f333b54fa93d58c4af1a7e1, type: 3}
+    texture: {fileID: 2800000, guid: 15dc813b0a3f92940aebc0d0000ccd64, type: 3}
     alphaTexture: {fileID: 0}
+    secondaryTextures: []
     m_SubMeshes:
     - serializedVersion: 2
       firstByte: 0
@@ -42,7 +43,7 @@ Sprite:
         m_Extent: {x: 0, y: 0, z: 0}
     m_IndexBuffer: 23002600300030003d0031003a0031003d00390031003a003c0039003a003b003c003a0038003b003a00370038003a00360037003a002500310039003800370033003600330037003500330036003200330035003400330032002300300025003100250030002f001c002c001a002c001c001b002c001a002e002c001b002b002c002e0027002b002e002d002c002b002a002b00270029002a0027002800290027002400280027002600240027002300240026002500240023002200140021001100210014001200210011002000210012001f00210020001e001f0020001c001f001e0019001c001e001d0019001e001b0019001d001c0019001a001b001a0019000a00080017001800170008001500170018001300170015001600170013001400160013001000130015001200100015001400130011001000110013001200110010000f000e0009000d0009000e000c0009000d000b0009000c00080009000b000a0009000800070006000500040005000600030005000400000003000400010003000000020001000000
     m_VertexData:
-      serializedVersion: 2
+      serializedVersion: 3
       m_VertexCount: 62
       m_Channels:
       - stream: 0
@@ -119,10 +120,11 @@ Sprite:
     serializedVersion: 3
     texture: {fileID: 0}
     alphaTexture: {fileID: 0}
+    secondaryTextures: []
     m_SubMeshes: []
     m_IndexBuffer:
     m_VertexData:
-      serializedVersion: 2
+      serializedVersion: 3
       m_VertexCount: 0
       m_Channels: []
       m_DataSize: 0
@@ -211,8 +213,11 @@ Sprite:
     - {x: 1.0699999, y: -0.08}
     - {x: 0.94, y: -0.08}
   - - {x: -0.39, y: 0}
+    - {x: -0.35999998, y: 0.04}
     - {x: -0.31, y: 0.049999997}
+    - {x: -0.29999998, y: 0.04}
     - {x: -0.29999998, y: -0.01}
     - {x: -0.32999998, y: -0.06}
+    - {x: -0.38, y: -0.049999997}
   m_Bones: []
   m_SpriteID:

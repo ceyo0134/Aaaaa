@@ -19,11 +19,10 @@ public class ClickableTest : MonoBehaviour
 
 	private void Update()
 	{
-		RaycastHit hitInfo;
-		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(ControlFreak2.CF2Input.mousePosition), out hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < 10f)))
+		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(ControlFreak2.CF2Input.mousePosition), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < 10f)))
 		{
 			test.PlayOneShot(testHit);
-			gameObject.SetActive(false);
+			gameObject.SetActive(value: false);
 		}
 	}
 }

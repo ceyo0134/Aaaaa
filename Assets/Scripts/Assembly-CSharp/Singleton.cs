@@ -26,13 +26,7 @@ public class Singleton<T> : MonoBehaviour where T : Component
 		}
 	}
 
-	public static bool Exist
-	{
-		get
-		{
-			return instance != null;
-		}
-	}
+	public static bool Exist => instance != null;
 
 	private static void Init()
 	{
