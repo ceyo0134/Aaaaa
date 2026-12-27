@@ -81,7 +81,7 @@ jobs:
           unityVersion: 2022.3.62f3
           targetPlatform: Android
           androidExportType: androidPackage
-          buildName: NESCAFE
+          buildName: TAMAM_ASKER
           versioning: None
 
       - name: APK'yı yükle
@@ -96,8 +96,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="nescafe-${{ github.run_number }}"
-          sudo cp build/Android/NESCAFE.apk NESCAFE.apk
-          gh release create "$TAG" NESCAFE.apk --repo "${{ github.repository }}" --title "NESCAFE APK #${{ github.run_number }}" --notes "NESCAFE + mobil kontroller. Doğrudan indir: NESCAFE.apk" --target nescafe --latest=false
+          sudo cp build/Android/TAMAM_ASKER.apk TAMAM_ASKER_2.1.apk
+          gh release create "$TAG" TAMAM_ASKER_2.1.apk --repo "${{ github.repository }}" --title "TAMAM ASKER 2.1 APK #${{ github.run_number }}" --notes "TAMAM ASKER 2.1 + mobil kontroller. Doğrudan indir: TAMAM_ASKER_2.1.apk" --target nescafe --latest=false
 
   test:
     if: false # kullanici telefonda kendisi deniyor
@@ -111,7 +111,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: NESCAFE-apk
-      - run: mv NESCAFE.apk app.apk || mv */NESCAFE.apk app.apk
+      - run: mv TAMAM_ASKER.apk app.apk || mv */TAMAM_ASKER.apk app.apk
       - name: KVM ac
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

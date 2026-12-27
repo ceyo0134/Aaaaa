@@ -12411,7 +12411,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TAMAM ULAN ASKER
+  m_text: TAMAM ASKER 2.1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d5afa86a2a784f04e9771d295c6b981a, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 90038fc90bc4563448531c9152a79ead, type: 2}

@@ -152,7 +152,7 @@ public static class AntigravityMod
 				TMP_Text component = transform.GetComponent<TMP_Text>();
 				if (component != null)
 				{
-					component.text = "V1";
+					component.text = "V2.1";
 				}
 			}
 			Transform transform2 = mc.transform.Find("Text (TMP) (2)");
@@ -179,7 +179,7 @@ public static class AntigravityMod
 					}
 					if (tMP_Text.text.IndexOf("v2.5", StringComparison.OrdinalIgnoreCase) >= 0 || tMP_Text.text == "2.5")
 					{
-						tMP_Text.text = "V1";
+						tMP_Text.text = "V2.1";
 					}
 				}
 			}
