@@ -2105,7 +2105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.49803922}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.95}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2139,7 +2139,7 @@ MonoBehaviour:
   spriteNeutral:
     enabled: 1
     sprite: {fileID: 21300000, guid: 1e561ccb4f6e5fb43a8dbae9ce17e5b9, type: 3}
-    color: {r: 1, g: 1, b: 1, a: 0.49803922}
+    color: {r: 1, g: 1, b: 1, a: 0.95}
     scale: 1
     rotation: 0
     offset: {x: 0, y: 0}
@@ -2516,7 +2516,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.49803922}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.95}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2550,7 +2550,7 @@ MonoBehaviour:
   spriteNeutral:
     enabled: 1
     sprite: {fileID: 21300000, guid: f75445ae58285e6488d50ecd51477897, type: 3}
-    color: {r: 1, g: 1, b: 1, a: 0.49803922}
+    color: {r: 1, g: 1, b: 1, a: 0.95}
     scale: 1
     rotation: 0
     offset: {x: 0, y: 0}
@@ -3019,7 +3019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.49803922}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.95}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3053,7 +3053,7 @@ MonoBehaviour:
   spriteNeutral:
     enabled: 1
     sprite: {fileID: 21300000, guid: 134b096be187cf7439699b97a57998a5, type: 3}
-    color: {r: 1, g: 1, b: 1, a: 0.49803922}
+    color: {r: 1, g: 1, b: 1, a: 0.95}
     scale: 1
     rotation: 0
     offset: {x: 0, y: 0}
