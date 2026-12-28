@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: 59e31faed3e368c40b838e0951a6b963
-timeCreated: 1798368533
+guid: b661b7cc2729f5e4c9da80a4a916c124
+timeCreated: 1798501501
 licenseType: Free
 TextureImporter:
   serializedVersion: 13
@@ -32,7 +32,7 @@ TextureImporter:
   generateCubemap: 6
   cubemapConvolution: 0
   seamlessCubemap: 0
-  textureFormat: 4
+  textureFormat: 25
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
@@ -45,11 +45,11 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 9
-  spritePivot: {x: 0.49704048, y: 0.5185552}
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1

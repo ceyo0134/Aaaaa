@@ -7,44 +7,86 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scene/Warning.unity
-    guid: 8f5a88792c678c1499a3683a35f2307d
+    guid: 782506edea9bcf946ae83fed1766e7cd
   - enabled: 1
     path: Assets/Scene/MainMenu.unity
-    guid: a3d2380d8e6e51d449e3ae34ca836628
+    guid: 7494b59982c51cb4a8e24c2c455f903d
   - enabled: 1
-    path: Assets/Scene/School.unity
+    path: Assets/Scene/Klasik.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
+    path: Assets/Scene/Kolay.unity
+    guid: 233f9bd5b2005a9e8b6ace21180a1d44
+  - enabled: 1
     path: Assets/Scene/GameOver.unity
-    guid: c53823aedc88594458657e7c47d446a5
+    guid: c541b618194e30a4590cc9a0ccfa6b3c
   - enabled: 1
     path: Assets/Scene/Results.unity
-    guid: 3396b3ff503ff1b4ea526cee1ec2b99e
+    guid: bf5819ac5bf6656459e5685cd4d86bd7
   - enabled: 1
     path: Assets/Scene/Secret.unity
-    guid: 419f2cd3cf4de57408a540f37133be0a
+    guid: 66f6fc062765f26489886950eadb6fe4
   - enabled: 1
     path: Assets/Scene/TestRoom.unity
-    guid: 2a1fa60a199c7664fb39009b73eafdb6
+    guid: 921e54d92c2d04a4da64893877237e05
   - enabled: 1
-    path: Assets/Scene/GameOverVideo.unity
-    guid: d94474f365c921a46ae1a590506495dc
+    path: Assets/Scene/Tiky.unity
+    guid: 7e56c40dab9a569b8f3959d716745354
   - enabled: 1
-    path: Assets/Scene/ResultsVideo.unity
-    guid: a1ef9e1fb5c641f439a5e62a7a7c7f9b
+    path: Assets/Scene/IkiliMod.unity
+    guid: 0f7646af13e359aa87acb078f946b19d
   - enabled: 1
-    path: Assets/Scene/School Easy.unity
-    guid: 63f17074ff7f5f7fb441cafeffe59be7
+    path: Assets/Scene/Bodik.unity
+    guid: c2a0e9e63c7a558899cde465514a88d4
   - enabled: 1
-    path: Assets/Scene/Jan School.unity
-    guid: dcf76c2d1c5c5fc59d966eb5b3d0c984
+    path: Assets/Scene/UcluBela.unity
+    guid: 98986f85b58a581cb0759a0267ab97a4
   - enabled: 1
-    path: Assets/Scene/Oğlum Salın Lan.unity
-    guid: cfff0ce4ee955d5b8df4fcafd472ace3
+    path: Assets/Scene/ManitaModu.unity
+    guid: 64da0e474f985c5187ef6ccf0e234513
   - enabled: 1
-    path: Assets/Scene/Kolay Jan School.unity
-    guid: c8a93326c3ea5fb29f2f344076979c22
+    path: Assets/Scene/TikyVeManitasi.unity
+    guid: f65e5757b0e554f9bd932fa8a96a1d35
   - enabled: 1
-    path: Assets/Scene/BEN TEORİ187.unity
-    guid: 50b3f3d0798e5e22ad51dbc205b1593a
+    path: Assets/Scene/DSKLLModu.unity
+    guid: 4a148dab5c9e5ba2b6a6ed9f589bbc5a
+  - enabled: 1
+    path: Assets/Scene/TikLLModu.unity
+    guid: 70ccaaef1a5291c4f9a6090ce44aebb7
+  - enabled: 1
+    path: Assets/Scene/DSBotModu.unity
+    guid: 69c2a34f412656698522fddcc41a865d
+  - enabled: 1
+    path: Assets/Scene/10luRobot.unity
+    guid: 42ce40131de5505faa01f6daf72885d4
+  - enabled: 1
+    path: Assets/Scene/IkiKotuModu.unity
+    guid: f195f9c516475a7e9622a7fe02e07acf
+  - enabled: 1
+    path: Assets/Scene/TopalakOrhanModu.unity
+    guid: 1e01971d1c0d5543806f96c3622adab1
+  - enabled: 1
+    path: Assets/Scene/IkiTopModu.unity
+    guid: 438b8c3536c355d8b75a4b4a98322d5f
+  - enabled: 1
+    path: Assets/Scene/BazlamanurModu.unity
+    guid: 678a9db638295f87a0c5cb90177faeb8
+  - enabled: 1
+    path: Assets/Scene/SansModu.unity
+    guid: ec82560e98c05323ba1562f010528ad4
+  - enabled: 1
+    path: Assets/Scene/10Modu.unity
+    guid: 63100c1d08ad51c785a8c28ad9158b93
+  - enabled: 1
+    path: Assets/Scene/BODS.aiware.unity
+    guid: 345fbe24aab753b8accf06c8025fb7e0
+  - enabled: 1
+    path: Assets/Scene/Anti-DS.unity
+    guid: 29a171a35b7d5c47a73c3cc5c58e1df1
+  - enabled: 1
+    path: Assets/Scene/TAMAM ULAN ASKER.unity
+    guid: f76aa6abe52657349829ce45d634004f
+  - enabled: 1
+    path: Assets/Scene/PikselVokke.unity
+    guid: c1f97b38c13c5b4b8e71cf007d1e636c
   m_configObjects: {}

@@ -33,7 +33,7 @@ public class BullyScript : MonoBehaviour
 	private void Start()
 	{
 		audioDevice = GetComponent<AudioSource>();
-		waitTime = gc.BullyWaitTime;
+		waitTime = Random.Range(60f, 120f);
 	}
 
 	private void Update()
@@ -120,7 +120,7 @@ public class BullyScript : MonoBehaviour
 	private void Reset()
 	{
 		transform.position -= new Vector3(0f, 20f, 0f);
-		waitTime = gc.BullyWaitTime;
+		waitTime = Random.Range(60f, 120f);
 		active = false;
 		activeTime = 0f;
 		spoken = false;

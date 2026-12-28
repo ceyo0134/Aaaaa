@@ -13,6 +13,19 @@ public class CameraScript_Simple : MonoBehaviour
 		offset = transform.position - player.transform.position;
 	}
 
+	private void Update()
+	{
+		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.LookBehind))
+		{
+			Debug.Log("[DEBUG] CameraScript_Simple: LookBehind aktif, 180 uygulanıyor");
+			lookBehind = 180;
+		}
+		else
+		{
+			lookBehind = 0;
+		}
+	}
+
 	private void LateUpdate()
 	{
 		transform.position = player.transform.position + offset;

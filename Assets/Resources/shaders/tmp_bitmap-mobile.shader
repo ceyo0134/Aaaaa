@@ -52,7 +52,6 @@ Shader "TextMeshPro/Mobile/Bitmap" {
 
 			Texture2D<float4> _MainTex;
 			SamplerState sampler_MainTex;
-			float4 _Color;
 
 			struct Fragment_Stage_Input
 			{
@@ -61,11 +60,10 @@ Shader "TextMeshPro/Mobile/Bitmap" {
 
 			float4 frag(Fragment_Stage_Input input) : SV_TARGET
 			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy) * _Color;
+				return _MainTex.Sample(sampler_MainTex, input.uv.xy);
 			}
 
 			ENDHLSL
 		}
 	}
-	//CustomEditor "TMPro.EditorUtilities.TMP_BitmapShaderGUI"
 }

@@ -3,8 +3,6 @@ using UnityEngine.AI;
 
 public class FirstPrizeScript : MonoBehaviour
 {
-	public GameControllerScript gc;
-
 	public float debug;
 
 	public float turnSpeed;
@@ -64,9 +62,6 @@ public class FirstPrizeScript : MonoBehaviour
 		agent = GetComponent<NavMeshAgent>();
 		coolDown = 1f;
 		Wander();
-		turnSpeed = gc.PrizeTurnSpeed;
-		normSpeed = gc.PrizeNormalSpeed;
-		runSpeed = gc.PrizeRunSpeed;
 	}
 
 	private void Update()
@@ -176,7 +171,7 @@ public class FirstPrizeScript : MonoBehaviour
 	{
 		if (other.tag == "Player")
 		{
-			autoBrakeCool = gc.PrizeBrakeTime;
+			autoBrakeCool = 1f;
 		}
 	}
 

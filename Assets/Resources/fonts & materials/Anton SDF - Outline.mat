@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Anton SDF - Outline
-  m_Shader: {fileID: 4800000, guid: 5f27db8ec3e030948b4e7b225d4b1792, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0f680421f7920234f9f615ef9348b591, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - OUTLINE_ON
-  m_InvalidKeywords: []
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: e916a063c736d874da3a024451789ec7, type: 3}
+        m_Texture: {fileID: 2800000, guid: bee974f830f6bac4999a715de6ddc048, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

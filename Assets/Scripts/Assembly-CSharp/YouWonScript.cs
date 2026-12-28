@@ -7,7 +7,7 @@ public class YouWonScript : MonoBehaviour
 
 	private void Start()
 	{
-		delay = 10f;
+		delay = 5f;
 	}
 
 	private void Update()

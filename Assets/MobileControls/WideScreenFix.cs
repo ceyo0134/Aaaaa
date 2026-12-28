@@ -27,20 +27,12 @@ public static class WideScreenFix
 			// Kapali ekranlarin olculeri henuz hesaplanmadigi icin yukseklik ayardan bulunur (Expand).
 			Vector2 reference = scaler.referenceResolution;
 			float height = Mathf.Max(reference.y, reference.x / aspect);
-			float extra = height * (aspect - Design);
 			if (scene.name != "MainMenu")
 			{
-				if (root.name == "Hud")
-				{
-					Shift(root.transform, "RawImage", -extra * 0.5f);
-					Shift(root.transform, "LIVE SLIME REACTION", -extra * 0.5f);
-				}
+				continue;
 			}
-			else if (root.name == "MainMenu")
-			{
-				FixTitle(root.transform, extra, height * aspect);
-			}
-			else
+			// Ana menude parcalar ortaya ve kenara bagli, zaten duzgun duruyor.
+			if (root.name != "MainMenu")
 			{
 				Frame(root.transform, height * Design);
 			}
@@ -55,7 +47,12 @@ public static class WideScreenFix
 			foreach (Graphic graphic in root.GetComponentsInChildren<Graphic>(true))
 			{
 				bool isText = graphic is Text || graphic is TMPro.TMP_Text;
-				if (isText && graphic.GetComponentInParent<Selectable>(true) == null)
+				// Oyun ici resimler kontrollerin onunu kapatmasin.
+				bool picture = root.name == "Hud" && graphic.GetComponentInParent<Button>(true) == null;
+				// Menudeki karakter resimleri bos birer dugme; yandaki mod dugmesinin ustune tasip basisi yutuyordu.
+				Button button = scene.name == "MainMenu" ? graphic.GetComponent<Button>() : null;
+				bool empty = button != null && button.onClick.GetPersistentEventCount() == 0;
+				if (isText || picture || empty)
 				{
 					graphic.raycastTarget = false;
 				}
@@ -63,23 +60,33 @@ public static class WideScreenFix
 		}
 	}
 
-	// Resimler sola yaslanir, yesil bolum kalan yeri doldurur, yazilar yesilin ortasinda kalir.
-	private static void FixTitle(Transform menu, float extra, float width)
+	// Oyun ekrani: kosu cubugu joystigin altinda kalmasin.
+	public static void FixHud(GameControllerScript game)
 	{
-		foreach (Transform child in menu)
+		Canvas.ForceUpdateCanvases();
+		float unit = Screen.height / 480f;
+		Vector3[] corners = new Vector3[4];
+		// Kosu cubugunun tamami (cerceve ve yazisiyla) joystigin sagina.
+		Transform stamina = game.player != null && game.player.staminaBar != null ? game.player.staminaBar.transform : null;
+		while (stamina != null && stamina.name != "StaminaSlider")
 		{
-			if (child.name.StartsWith("TitleImage"))
-			{
-				Move(child, -extra * 0.5f);
-			}
-			else if (child.name.StartsWith("Giri"))
-			{
-				RectTransform curtain = (RectTransform)child;
-				curtain.sizeDelta = new Vector2(Mathf.Max(curtain.sizeDelta.x, width + 60f), curtain.sizeDelta.y);
-			}
+			stamina = stamina.parent;
 		}
-		Shift(menu, "Menu Text (1)", -extra * 0.5f);
-		Shift(menu, "Menu Button", -extra * 0.5f);
+		if (stamina is RectTransform bar)
+		{
+			bar.GetWorldCorners(corners);
+			bar.position += new Vector3(220f * unit - corners[0].x, 0f, 0f);
+		}
+		// Beyaz parlama ekranin kenarlarini da kaplasin, dokunusu kesmesin.
+		if (game.flash != null && game.flash.flashPanel != null)
+		{
+			RectTransform flash = game.flash.flashPanel.rectTransform;
+			flash.anchorMin = Vector2.zero;
+			flash.anchorMax = Vector2.one;
+			flash.offsetMin = Vector2.zero;
+			flash.offsetMax = Vector2.zero;
+			game.flash.flashPanel.raycastTarget = false;
+		}
 	}
 
 	// Arka plan tum ekranda kalir, geri kalan her sey ortada 16:9 bir cerceveye alinir.
@@ -104,24 +111,6 @@ public static class WideScreenFix
 		foreach (Transform part in parts)
 		{
 			part.SetParent(frame, false);
-		}
-	}
-
-	private static void Shift(Transform parent, string name, float x)
-	{
-		Transform child = parent.Find(name);
-		if (child != null)
-		{
-			Move(child, x);
-		}
-	}
-
-	private static void Move(Transform child, float x)
-	{
-		RectTransform rect = child as RectTransform;
-		if (rect != null)
-		{
-			rect.anchoredPosition += new Vector2(x, 0f);
 		}
 	}
 }

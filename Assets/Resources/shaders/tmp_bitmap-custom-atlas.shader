@@ -67,5 +67,4 @@ Shader "TextMeshPro/Bitmap Custom Atlas" {
 			ENDHLSL
 		}
 	}
-	//CustomEditor "TMPro.EditorUtilities.TMP_BitmapShaderGUI"
 }

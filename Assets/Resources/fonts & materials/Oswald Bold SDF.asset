@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Oswald Bold SDF
   m_EditorClassIdentifier:
   hashCode: 1490843414
-  material: {fileID: 2100000, guid: e600d34724ee2e74a89461acb644c70d, type: 2}
+  material: {fileID: 2100000, guid: 4fd5c5badd2a1e54f94f648126a15b5f, type: 2}
   materialHashCode: 1112331510
   m_Version: 1.1.0
   m_SourceFontFileGUID: c9f6d0e7bc8541498c9a4799ba184ede
@@ -1887,7 +1887,7 @@ MonoBehaviour:
     m_GlyphIndex: 97
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 2800000, guid: ee365f09a4164174c9912efd7fc1e8da, type: 3}
+  - {fileID: 2800000, guid: 37a8467917336464097b99a2bbfee23b, type: 3}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 0
   m_ClearDynamicDataOnBuild: 0
@@ -1915,7 +1915,7 @@ MonoBehaviour:
     Padding: 5
     AtlasWidth: 512
     AtlasHeight: 512
-  atlas: {fileID: 2800000, guid: ee365f09a4164174c9912efd7fc1e8da, type: 3}
+  atlas: {fileID: 2800000, guid: 37a8467917336464097b99a2bbfee23b, type: 3}
   m_AtlasWidth: 512
   m_AtlasHeight: 512
   m_AtlasPadding: 5

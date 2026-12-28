@@ -8,13 +8,13 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bangers SDF - Drop Shadow
-  m_Shader: {fileID: 4800000, guid: 5f27db8ec3e030948b4e7b225d4b1792, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0f680421f7920234f9f615ef9348b591, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - OUTLINE_ON
   - UNDERLAY_ON
-  m_InvalidKeywords: []
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -26,7 +26,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 71920961e0a0295499c2af4a4cd0c50e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 45c1588fa1756b74f86efc14b940d135, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

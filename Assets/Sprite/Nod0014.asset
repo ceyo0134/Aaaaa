@@ -22,12 +22,12 @@ Sprite:
   m_AtlasName:
   m_PackingTag:
   m_RenderDataKey:
-    02f8059805598a54c92732f54a526e69: 21300000
+    733dbee35498d5c438e57440d942d305: 21300000
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: d9807187eb9095849bb7ddf085cdc3e6, type: 3}
+    texture: {fileID: 2800000, guid: 6338a32633723784ca2b25b837bfe099, type: 3}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:

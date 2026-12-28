@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: COMIC
   m_EditorClassIdentifier:
   hashCode: 81996619
-  material: {fileID: 2100000, guid: b6e534c940d9cbb4dbdc414d33203c3f, type: 2}
+  material: {fileID: 2100000, guid: b3e58db6e51092f4480276cb1bf541b4, type: 2}
   materialHashCode: 1385855883
   m_Version: 1.1.0
   m_SourceFontFileGUID: 24aa5474f2b889444b3a2350469cd6c1
@@ -1868,7 +1868,7 @@ MonoBehaviour:
     m_GlyphIndex: 96
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 2800000, guid: 032a744fb31e380439baab0a534e9ea8, type: 3}
+  - {fileID: 2800000, guid: f3414a5cbcedc64408c25e5f762a0c71, type: 3}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 0
   m_ClearDynamicDataOnBuild: 0
@@ -1896,7 +1896,7 @@ MonoBehaviour:
     Padding: 2
     AtlasWidth: 256
     AtlasHeight: 512
-  atlas: {fileID: 2800000, guid: 032a744fb31e380439baab0a534e9ea8, type: 3}
+  atlas: {fileID: 2800000, guid: f3414a5cbcedc64408c25e5f762a0c71, type: 3}
   m_AtlasWidth: 256
   m_AtlasHeight: 512
   m_AtlasPadding: 2

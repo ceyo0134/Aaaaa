@@ -13,5 +13,7 @@ public enum InputAction
 	LookBehind = 10,
 	Jump = 11,
 	PauseOrCancel = 12,
-	Count = 13
+	Slot3 = 13,
+	Slot4 = 14,
+	Count = 15
 }

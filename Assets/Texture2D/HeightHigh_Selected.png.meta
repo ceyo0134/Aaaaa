@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: b3aca5b98a8029a43892588e1e8f3466
-timeCreated: 1798368533
+guid: e066fa7f289c9104ca31742033ffdc93
+timeCreated: 1798501501
 licenseType: Free
 TextureImporter:
   serializedVersion: 13
@@ -32,7 +32,7 @@ TextureImporter:
   generateCubemap: 6
   cubemapConvolution: 0
   seamlessCubemap: 0
-  textureFormat: 4
+  textureFormat: 25
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2

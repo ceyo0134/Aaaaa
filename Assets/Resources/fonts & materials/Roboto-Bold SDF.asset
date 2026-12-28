@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Roboto-Bold SDF
   m_EditorClassIdentifier:
   hashCode: -635320526
-  material: {fileID: 2100000, guid: 724c30aaa4d7362438359f21a4f4c3e9, type: 2}
+  material: {fileID: 2100000, guid: ec262e020845953459d5feda5d96c3a5, type: 2}
   materialHashCode: -1838732846
   m_Version: 1.1.0
   m_SourceFontFileGUID: 4beb055f07aaff244873dec698d0363e
@@ -1906,7 +1906,7 @@ MonoBehaviour:
     m_GlyphIndex: 98
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 2800000, guid: 5c3d3145b697cb546a83e43e2d506584, type: 3}
+  - {fileID: 2800000, guid: dc5a846739c133342b15e4a4f616c13a, type: 3}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 0
   m_ClearDynamicDataOnBuild: 0
@@ -1934,7 +1934,7 @@ MonoBehaviour:
     Padding: 9
     AtlasWidth: 1024
     AtlasHeight: 1024
-  atlas: {fileID: 2800000, guid: 5c3d3145b697cb546a83e43e2d506584, type: 3}
+  atlas: {fileID: 2800000, guid: dc5a846739c133342b15e4a4f616c13a, type: 3}
   m_AtlasWidth: 1024
   m_AtlasHeight: 1024
   m_AtlasPadding: 9

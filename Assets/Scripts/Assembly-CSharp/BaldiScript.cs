@@ -3,6 +3,8 @@ using UnityEngine.AI;
 
 public class BaldiScript : MonoBehaviour
 {
+	public float startDelay = 5f;
+
 	public bool db;
 
 	public float baseTime;
@@ -17,7 +19,7 @@ public class BaldiScript : MonoBehaviour
 
 	public float baldiWait;
 
-	public float baldiSpeedScale = 1f;
+	public float baldiSpeedScale;
 
 	private float moveFrames;
 
@@ -59,36 +61,11 @@ public class BaldiScript : MonoBehaviour
 
 	private NavMeshAgent agent;
 
-	public GameControllerScript gc;
-
-	public float baldiSpeed = 35f;
-
-	private bool hasStartedChasing;
-
 	private void Start()
 	{
 		baldiAudio = GetComponent<AudioSource>();
 		agent = GetComponent<NavMeshAgent>();
-		if (gc != null && gc.baldiSettingsList != null)
-		{
-			foreach (BaldiSettings baldiSettings in gc.baldiSettingsList)
-			{
-				if (baldiSettings.baldiObject == gameObject)
-				{
-					baldiSpeed = baldiSettings.baldiSpeed;
-					baseTime = baldiSettings.baldiWaitTime;
-					baldiWait = baseTime;
-					break;
-				}
-			}
-		}
-		if (baldiWait == 0f)
-		{
-			baldiWait = baseTime;
-		}
-		timeToMove = baldiWait;
-		hasStartedChasing = false;
-		Wander();
+		timeToMove = baseTime;
 		if (PlayerPrefs.GetInt("Rumble") == 1)
 		{
 			rumble = true;
@@ -97,18 +74,21 @@ public class BaldiScript : MonoBehaviour
 
 	private void Update()
 	{
+		if (startDelay > 0f)
+		{
+			startDelay -= Time.deltaTime;
+			if (startDelay <= 0f)
+			{
+				Wander();
+			}
+			return;
+		}
 		if (timeToMove > 0f)
 		{
 			timeToMove -= 1f * Time.deltaTime;
 		}
 		else
 		{
-			if (!hasStartedChasing)
-			{
-				hasStartedChasing = true;
-				baldiWait = 0.03f;
-				timeToMove = baldiWait;
-			}
 			Move();
 		}
 		if (coolDown > 0f)
@@ -146,24 +126,27 @@ public class BaldiScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (moveFrames > 0f)
+		if (!(startDelay > 0f))
 		{
-			moveFrames--;
-			agent.speed = baldiSpeed;
-		}
-		else
-		{
-			agent.speed = 0f;
-		}
-		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
-		{
-			db = true;
-			TargetPlayer();
-		}
-		else
-		{
-			db = false;
+			if (moveFrames > 0f)
+			{
+				moveFrames--;
+				agent.speed = speed;
+			}
+			else
+			{
+				agent.speed = 0f;
+			}
+			Vector3 direction = player.position - transform.position;
+			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
+			{
+				db = true;
+				TargetPlayer();
+			}
+			else
+			{
+				db = false;
+			}
 		}
 	}
 
@@ -190,25 +173,8 @@ public class BaldiScript : MonoBehaviour
 		}
 		moveFrames = 10f;
 		timeToMove = baldiWait - baldiTempAnger;
-		if (timeToMove < 0f)
-		{
-			timeToMove = 0f;
-		}
 		previous = transform.position;
-		AudioClip baldiSound = slap;
-		if (gc != null && gc.baldiSettingsList != null)
-		{
-			foreach (BaldiSettings baldiSettings in gc.baldiSettingsList)
-			{
-				if (baldiSettings.baldiObject == gameObject && baldiSettings.baldiSound != null)
-				{
-					baldiSound = baldiSettings.baldiSound;
-					break;
-				}
-			}
-		}
-		baldiAudio.PlayOneShot(baldiSound);
-		baldiAnimator.SetTrigger("slap");
+		baldiAudio.PlayOneShot(slap);
 		if (rumble)
 		{
 			float num = Vector3.Distance(transform.position, player.position);
@@ -226,27 +192,12 @@ public class BaldiScript : MonoBehaviour
 		{
 			baldiAnger = 0.5f;
 		}
-		if (hasStartedChasing)
-		{
-			baldiWait = -3f * baldiAnger / (baldiAnger + 2f / baldiSpeedScale) + 3f;
-			if (baldiWait < 0.03f)
-			{
-				baldiWait = 0.03f;
-			}
-			if (baldiWait > 3f)
-			{
-				baldiWait = 3f;
-			}
-		}
+		baldiWait = -3f * baldiAnger / (baldiAnger + 2f / baldiSpeedScale) + 3f;
 	}
 
 	public void GetTempAngry(float value)
 	{
 		baldiTempAnger += value;
-		if (baldiTempAnger > baldiWait * 0.8f)
-		{
-			baldiTempAnger = baldiWait * 0.8f;
-		}
 	}
 
 	public void Hear(Vector3 soundLocation, float priority)

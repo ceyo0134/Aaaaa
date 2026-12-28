@@ -9,25 +9,25 @@ Sprite:
   m_Name: SizeSmall
   m_Rect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 256
-    height: 60
-  m_Offset: {x: 0, y: 0}
+    x: 61.076122
+    y: 15.07612
+    width: 180.84775
+    height: 28.897127
+  m_Offset: {x: -23.499998, y: 0.47531605}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.37005645, y: 0.51644856}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
   m_PackingTag:
   m_RenderDataKey:
-    785758374635f4c4b8a099dba75acc6f: 21300000
+    918e44053cf954042a720cf3cab08873: 21300000
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: 74f82f4ad8dac4542b5c3c397d63e85d, type: 3}
+    texture: {fileID: 2800000, guid: a061d23f8a9385c4e9fa689c6a172b44, type: 3}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
@@ -111,7 +111,7 @@ Sprite:
       y: 15.07612
       width: 180.84775
       height: 28.897127
-    textureRectOffset: {x: 61.076122, y: 15.07612}
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 128, z: 100, w: 30}

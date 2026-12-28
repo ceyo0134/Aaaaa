@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,11 +8,13 @@ public class InputManager : Singleton<InputManager>
 
 	private Dictionary<KeyCode, SimulatedKeyState> simulatedKeys = new Dictionary<KeyCode, SimulatedKeyState>();
 
-	private bool[] currentKeyStates = new bool[13];
+	private bool[] currentKeyStates = new bool[15];
 
-	private bool[] previousKeyStates = new bool[13];
+	private bool[] previousKeyStates = new bool[15];
 
 	private const string SavePrefix = "InputBinding_";
+
+	private bool[] mobileOverride = new bool[15];
 
 	public Dictionary<InputAction, InputBinding> Mappings
 	{
@@ -43,14 +46,34 @@ public class InputManager : Singleton<InputManager>
 		previousKeyStates = currentKeyStates;
 		currentKeyStates = array;
 		UpdateSimulatedKeys();
-		for (int i = 0; i < 13; i++)
+		bool flag = MobileModeManager.Instance != null && MobileModeManager.Instance.IsMobile;
+		for (int i = 0; i < 15; i++)
 		{
-			if (KeyboardMapping.TryGetValue((InputAction)i, out var value))
+			bool flag2 = false;
+			if (!flag && KeyboardMapping.TryGetValue((InputAction)i, out var value))
 			{
-				bool flag = (value.primaryKey != KeyCode.None && GetKeyState(value.primaryKey)) || (value.secondaryKey != KeyCode.None && GetKeyState(value.secondaryKey)) || MobileInput.GetAction((InputAction)i);
-				currentKeyStates[i] = flag;
+				flag2 = (value.primaryKey != KeyCode.None && GetKeyState(value.primaryKey)) || (value.secondaryKey != KeyCode.None && GetKeyState(value.secondaryKey));
 			}
+			flag2 = flag2 || mobileOverride[i] || MobileInput.GetAction((InputAction)i);
+			currentKeyStates[i] = flag2;
 		}
+	}
+
+	public void SetMobileAction(InputAction action, bool state)
+	{
+		mobileOverride[(int)action] = state;
+	}
+
+	public void PulseMobileAction(InputAction action)
+	{
+		StartCoroutine(PulseRoutine(action));
+	}
+
+	private IEnumerator PulseRoutine(InputAction action)
+	{
+		mobileOverride[(int)action] = true;
+		yield return null;
+		mobileOverride[(int)action] = false;
 	}
 
 	private void UpdateSimulatedKeys()
@@ -180,7 +203,7 @@ public class InputManager : Singleton<InputManager>
 	public void Load()
 	{
 		KeyboardMapping.Clear();
-		for (int i = 0; i < 13; i++)
+		for (int i = 0; i < 15; i++)
 		{
 			InputAction inputAction = (InputAction)i;
 			string key = "InputBinding_" + inputAction;
@@ -200,7 +223,7 @@ public class InputManager : Singleton<InputManager>
 	public void SetDefaults()
 	{
 		KeyboardMapping.Clear();
-		for (int i = 0; i < 13; i++)
+		for (int i = 0; i < 15; i++)
 		{
 			InputAction inputAction = (InputAction)i;
 			KeyboardMapping[inputAction] = GetDefaultBinding(inputAction);
@@ -244,6 +267,8 @@ public class InputManager : Singleton<InputManager>
 			InputAction.Slot0 => new InputBinding(KeyCode.Alpha1), 
 			InputAction.Slot1 => new InputBinding(KeyCode.Alpha2), 
 			InputAction.Slot2 => new InputBinding(KeyCode.Alpha3), 
+			InputAction.Slot3 => new InputBinding(KeyCode.Alpha4), 
+			InputAction.Slot4 => new InputBinding(KeyCode.Alpha5), 
 			InputAction.Run => new InputBinding(KeyCode.LeftShift), 
 			InputAction.LookBehind => new InputBinding(KeyCode.Space), 
 			InputAction.Jump => new InputBinding(KeyCode.Space), 

@@ -9,25 +9,25 @@ Sprite:
   m_Name: Rumble
   m_Rect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 256
-    height: 128
-  m_Offset: {x: 0, y: 0}
+    x: 48.076122
+    y: 50.076122
+    width: 159.84775
+    height: 27.897129
+  m_Offset: {x: 0, y: -0.024686737}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.49911508}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
   m_PackingTag:
   m_RenderDataKey:
-    cd47441dd97b05b49869acac017ffa88: 21300000
+    7f20c38a6cc264b45b38b730bccf7441: 21300000
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: 2e6aca4c7c5451f4ba46dfec2c04c52e, type: 3}
+    texture: {fileID: 2800000, guid: ed2a625c489286942be9a9e53763da42, type: 3}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
@@ -111,7 +111,7 @@ Sprite:
       y: 50.076122
       width: 159.84775
       height: 27.89713
-    textureRectOffset: {x: 48.076122, y: 50.076122}
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 128, z: 100, w: 64}

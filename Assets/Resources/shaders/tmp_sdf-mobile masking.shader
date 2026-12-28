@@ -91,5 +91,4 @@ Shader "TextMeshPro/Mobile/Distance Field - Masking" {
 			ENDHLSL
 		}
 	}
-	//CustomEditor "TMPro.EditorUtilities.TMP_SDFShaderGUI"
 }

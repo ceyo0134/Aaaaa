@@ -117,5 +117,4 @@ Shader "TextMeshPro/Distance Field Overlay" {
 		}
 	}
 	Fallback "TextMeshPro/Mobile/Distance Field"
-	//CustomEditor "TMPro.EditorUtilities.TMP_SDFShaderGUI"
 }

@@ -5,6 +5,12 @@ using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
+	private float mobileLookInput;
+
+	public bool mobileJumpHeld;
+
+	private Vector2 joystickInput;
+
 	public GameControllerScript gc;
 
 	public BaldiScript baldi;
@@ -67,7 +73,9 @@ public class PlayerScript : MonoBehaviour
 
 	public Transform firstPrizeTransform;
 
-	public Slider staminaBar;
+	public Image staminaBar;
+
+	private RectTransform staminaBarRect;
 
 	public float db;
 
@@ -81,6 +89,8 @@ public class PlayerScript : MonoBehaviour
 
 	public Canvas hud;
 
+	public Canvas mob;
+
 	private void Start()
 	{
 		height = transform.position.y;
@@ -93,6 +103,10 @@ public class PlayerScript : MonoBehaviour
 		}
 		principalBugFixer = 1;
 		flipaturn = 1f;
+		if (staminaBar != null)
+		{
+			staminaBarRect = staminaBar.GetComponent<RectTransform>();
+		}
 	}
 
 	private void Update()
@@ -102,10 +116,6 @@ public class PlayerScript : MonoBehaviour
 		PlayerMove();
 		StaminaCheck();
 		GuiltCheck();
-		if (cc.velocity.magnitude > 0f)
-		{
-			gc.LockMouse();
-		}
 		if (jumpRope & ((transform.position - frozenPosition).magnitude >= 1f))
 		{
 			DeactivateJumpRope();
@@ -121,35 +131,53 @@ public class PlayerScript : MonoBehaviour
 
 	private void MouseMove()
 	{
-		playerRotation.eulerAngles = new Vector3(playerRotation.eulerAngles.x, playerRotation.eulerAngles.y, fliparoo);
-		playerRotation.eulerAngles += Vector3.up * ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
-		transform.rotation = playerRotation;
+		Vector3 eulerAngles = transform.rotation.eulerAngles;
+		float num = 0f;
+		if (!(MobileModeManager.Instance != null) || !MobileModeManager.Instance.IsMobile)
+		{
+			num = ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.timeScale * flipaturn;
+		}
+		num += mobileLookInput;
+		mobileLookInput = 0f;
+		Quaternion rotation = Quaternion.Euler(eulerAngles.x, eulerAngles.y + num, fliparoo);
+		transform.rotation = rotation;
+		playerRotation = rotation;
+	}
+
+	public void AddMobileLook(float deltaX)
+	{
+		mobileLookInput += deltaX;
+	}
+
+	public void SetMobileJump(bool held)
+	{
+		mobileJumpHeld = held;
+	}
+
+	public void SetJoystickInput(Vector2 input)
+	{
+		joystickInput = input;
 	}
 
 	private void PlayerMove()
 	{
-		// Joystick: kendi olu bolgesi var; burada sadece kisa bir yumusatma, itme miktari hizi belirler.
+		// Joystick: kisa bir yumusatma, itme miktari hizi belirler.
 		Vector2 stick = Vector2.ClampMagnitude(new Vector2(ControlFreak2.CF2Input.GetAxis("Strafe"), ControlFreak2.CF2Input.GetAxis("Forward")), 1f);
 		smoothStick = Vector2.Lerp(smoothStick, stick, 1f - Mathf.Exp(-25f * Time.deltaTime));
 		if (stick == Vector2.zero && smoothStick.sqrMagnitude < 0.001f)
 		{
 			smoothStick = Vector2.zero;
 		}
-		Vector3 movement = transform.right * smoothStick.x + transform.forward * smoothStick.y;
+		playerSpeed = walkSpeed;
 		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
-			playerSpeed = gc.PlayerRunSpeed;
+			playerSpeed = runSpeed;
 			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
 			{
 				ResetGuilt("running", 0.1f);
 			}
 		}
-		else
-		{
-			playerSpeed = gc.PlayerSpeed;
-		}
-		playerSpeed *= Time.deltaTime;
-		moveDirection = movement * playerSpeed;
+		moveDirection = (transform.right * smoothStick.x + transform.forward * smoothStick.y) * (playerSpeed * Time.deltaTime);
 		if (!(!jumpRope & !sweeping & !hugging))
 		{
 			if (sweeping && !bootsActive)
@@ -170,11 +198,12 @@ public class PlayerScript : MonoBehaviour
 
 	private void StaminaCheck()
 	{
-		if (cc.velocity.magnitude > 0.1f)
+		bool flag = Singleton<InputManager>.Instance.GetActionKey(InputAction.Run);
+		if (smoothStick.sqrMagnitude > 0.01f)
 		{
-			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) & (stamina > 0f))
+			if (flag & (stamina > 0f))
 			{
-				stamina -= gc.PlayerStaminaRate * Time.deltaTime;
+				stamina -= staminaRate * Time.deltaTime;
 			}
 			if ((stamina < 0f) & (stamina > -5f))
 			{
@@ -183,20 +212,25 @@ public class PlayerScript : MonoBehaviour
 		}
 		else if (stamina < maxStamina)
 		{
-			stamina += gc.PlayerStaminaRate * Time.deltaTime;
+			stamina += staminaRate * Time.deltaTime;
 		}
-		staminaBar.value = stamina / maxStamina * 100f;
+		if (staminaBarRect != null)
+		{
+			float t = Mathf.Clamp01(stamina / maxStamina);
+			float x = Mathf.Lerp(9f, 139f, t);
+			staminaBarRect.anchoredPosition = new Vector2(x, staminaBarRect.anchoredPosition.y);
+		}
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if ((other.transform.name == "Baldi") & !gc.debugMode)
+		if (other.transform.name.StartsWith("Baldi") & !gc.debugMode)
 		{
 			gameOver = true;
 			RenderSettings.skybox = blackSky;
 			StartCoroutine(KeepTheHudOff());
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 1f))
+		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
 		{
 			ActivateJumpRope();
 		}

@@ -62,7 +62,6 @@ namespace TMPro.Examples
 			else
 			{
 				_ = SpawnType;
-				_ = 2;
 			}
 		}
 

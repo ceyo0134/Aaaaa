@@ -66,5 +66,4 @@ Shader "TextMeshPro/Bitmap" {
 			ENDHLSL
 		}
 	}
-	//CustomEditor "TMPro.EditorUtilities.TMP_BitmapShaderGUI"
 }

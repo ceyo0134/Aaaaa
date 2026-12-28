@@ -24,18 +24,6 @@ public class CameraScript : MonoBehaviour
 
 	public Vector3 jumpHeightV3;
 
-	public float bobSpeed;
-
-	public float bobHeight;
-
-	public float swayAmount;
-
-	public float runningBobSpeedMultiplier;
-
-	private float bobTimer;
-
-	private Vector3 bobPosition = Vector3.zero;
-
 	private void Start()
 	{
 		offset = transform.position - player.transform.position;
@@ -50,35 +38,20 @@ public class CameraScript : MonoBehaviour
 			if (jumpHeight <= 0f)
 			{
 				jumpHeight = 0f;
-				if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Jump))
+				if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Jump) || ps.mobileJumpHeld)
 				{
 					velocity = initVelocity;
 				}
 			}
 			jumpHeightV3 = new Vector3(0f, jumpHeight, 0f);
 		}
-		else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.LookBehind))
+		else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.LookBehind) || SpaceButton.IsLookingBehind)
 		{
 			lookBehind = 180;
 		}
 		else
 		{
 			lookBehind = 0;
-		}
-		float magnitude = ps.cc.velocity.magnitude;
-		if (magnitude > 0.1f)
-		{
-			float num = ((Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) && ps.stamina > 0f) ? runningBobSpeedMultiplier : 1f);
-			bobTimer += Time.deltaTime * magnitude * bobSpeed * num;
-			float y = Mathf.Sin(bobTimer) * bobHeight;
-			bobPosition = new Vector3(0f, y, 0f);
-			float x = Mathf.Sin(bobTimer * 0.5f) * swayAmount;
-			bobPosition.x = x;
-		}
-		else
-		{
-			bobPosition = Vector3.Lerp(bobPosition, Vector3.zero, Time.deltaTime * 5f);
-			bobTimer = 0f;
 		}
 	}
 
@@ -87,7 +60,7 @@ public class CameraScript : MonoBehaviour
 		transform.position = player.transform.position + offset;
 		if (!ps.gameOver & !ps.jumpRope)
 		{
-			transform.position = player.transform.position + offset + bobPosition;
+			transform.position = player.transform.position + offset;
 			transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
 		}
 		else if (ps.gameOver)
