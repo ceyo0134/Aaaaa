@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using ControlFreak2;
 using TMPro;
 using UnityEngine;
 
@@ -89,7 +90,7 @@ public class DebugScript : MonoBehaviour
 		}
 		foreach (KeyCode value in Enum.GetValues(typeof(KeyCode)))
 		{
-			if (ControlFreak2.CF2Input.GetKeyDown(value))
+			if (CF2Input.GetKeyDown(value))
 			{
 				keyText.text = value.ToString() + " :Input";
 				break;

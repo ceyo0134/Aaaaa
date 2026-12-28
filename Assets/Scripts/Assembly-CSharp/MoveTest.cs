@@ -4,6 +4,6 @@ public class MoveTest : MonoBehaviour
 {
 	private void Update()
 	{
-		transform.position += new Vector3(0.1f, 0f, 0f);
+		base.transform.position = base.transform.position + new Vector3(0.1f, 0f, 0f);
 	}
 }

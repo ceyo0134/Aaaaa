@@ -1,3 +1,4 @@
+using ControlFreak2;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,7 +8,7 @@ public class WarningScreenScript : MonoBehaviour
 
 	private void Update()
 	{
-		if (Input.anyKeyDown)
+		if (CF2Input.anyKeyDown)
 		{
 			SceneManager.LoadScene(LoadScene);
 		}

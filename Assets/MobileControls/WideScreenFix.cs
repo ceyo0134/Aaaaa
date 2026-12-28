@@ -3,91 +3,186 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Oyunun ekranlari 16:9 bilgisayara gore dizilmis; daha genis telefonda parcalar birbirinden kaymasin.
+// Oyunun ekranlari 16:9 bilgisayara gore dizilmis; daha genis telefonda parcalar kaymasin, tasmasin.
 public static class WideScreenFix
 {
 	private const float Design = 16f / 9f;
 
-	public static void Apply(Scene scene)
+	private static float Aspect
 	{
-		LetTouchesThroughTexts(scene);
-		float aspect = (float)Mathf.Max(Screen.width, Screen.height) / Mathf.Min(Screen.width, Screen.height);
-		if (aspect <= Design + 0.01f)
-		{
-			return;
-		}
-		foreach (GameObject root in scene.GetRootGameObjects())
-		{
-			Canvas canvas = root.GetComponent<Canvas>();
-			CanvasScaler scaler = root.GetComponent<CanvasScaler>();
-			if (canvas == null || scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
-			{
-				continue;
-			}
-			// Kapali ekranlarin olculeri henuz hesaplanmadigi icin yukseklik ayardan bulunur (Expand).
-			Vector2 reference = scaler.referenceResolution;
-			float height = Mathf.Max(reference.y, reference.x / aspect);
-			if (scene.name != "MainMenu")
-			{
-				continue;
-			}
-			// Ana menude parcalar ortaya ve kenara bagli, zaten duzgun duruyor.
-			if (root.name != "MainMenu")
-			{
-				Frame(root.transform, height * Design);
-			}
-		}
+		get { return (float)Mathf.Max(Screen.width, Screen.height) / Mathf.Min(Screen.width, Screen.height); }
 	}
 
-	// Duz yazilarin gorunmez kutusu altindaki dugmeyi (orn. START) kapatiyordu; dokunus alttakine gecsin.
-	private static void LetTouchesThroughTexts(Scene scene)
+	public static void Apply(Scene scene)
 	{
 		foreach (GameObject root in scene.GetRootGameObjects())
 		{
-			foreach (Graphic graphic in root.GetComponentsInChildren<Graphic>(true))
+			foreach (CanvasScaler scaler in root.GetComponentsInChildren<CanvasScaler>(true))
 			{
-				bool isText = graphic is Text || graphic is TMPro.TMP_Text;
-				// Oyun ici resimler kontrollerin onunu kapatmasin.
-				bool picture = root.name == "Hud" && graphic.GetComponentInParent<Button>(true) == null;
-				if (isText || picture)
+				FixScaler(scaler);
+			}
+			LetTouchesThrough(root);
+			if (scene.name == "MainMenu")
+			{
+				FixMenu(root);
+			}
+		}
+		if (Aspect > Design + 0.01f)
+		{
+			// Sabit genislikteki arka planlar ekranin kenarlarini da kaplasin.
+			float wide = Aspect / Design;
+			foreach (GameObject root in scene.GetRootGameObjects())
+			{
+				Widen(root.transform, "BG Blocker", wide);
+				Widen(root.transform, "Rope", wide);
+				Widen(root.transform, "FallingMainMenu", wide);
+				if (scene.name == "Results")
 				{
-					graphic.raycastTarget = false;
+					Widen(root.transform, "BackGround", wide);
 				}
 			}
 		}
 	}
 
-	// Oyun ekrani: metre olcer ve kosu cubugu dokunmatik dugmelerin altinda kalmasin.
-	public static void FixHud(GameControllerScript game)
+	private static void FixScaler(CanvasScaler scaler)
 	{
-		Canvas.ForceUpdateCanvases();
-		float unit = Screen.height / 480f;
-		Vector3[] corners = new Vector3[4];
-		BaldiDistanceMeter meter = Object.FindObjectOfType<BaldiDistanceMeter>();
-		RectTransform box = meter != null && meter.distanceText != null ? meter.distanceText.transform.parent as RectTransform : null;
-		if (box != null && box.GetComponent<Image>() != null)
+		if (scaler.uiScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize && scaler.gameObject.scene.name == "GameOver")
 		{
-			// Defter sayacinin altina.
-			box.GetWorldCorners(corners);
-			box.position += new Vector3(6f * unit - corners[0].x, Screen.height - 75f * unit - corners[1].y, 0f);
+			// Piksel boyutlu ekran telefonda minicik kaliyor.
+			scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+			scaler.referenceResolution = new Vector2(960f, 540f);
+			scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+			return;
 		}
-		RectTransform stamina = game.player != null && game.player.staminaBar != null ? game.player.staminaBar.transform as RectTransform : null;
-		if (stamina != null)
+		if (scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
 		{
-			stamina.GetWorldCorners(corners);
-			if (corners[0].x < 200f * unit)
+			return;
+		}
+		if (scaler.screenMatchMode == CanvasScaler.ScreenMatchMode.Shrink)
+		{
+			// "Shrink" 16:9 ekranda genisligi doldurup ust ve alttan kirpiyor; gorunen o alan (640x360) her telefonda sigsin.
+			Vector2 size = scaler.referenceResolution;
+			scaler.referenceResolution = new Vector2(size.x, size.x / Design);
+		}
+		scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+	}
+
+	private static void FixMenu(GameObject root)
+	{
+		if (root.name == "MainMenu")
+		{
+			Show(root.transform, "Mobile Port Text", true);
+		}
+		else if (root.name == "OptionsMenu")
+		{
+			// Klavye tuslari yerine dokunmatik kontrollerin anlatimi.
+			Show(root.transform, "ControlsButtonPC", false);
+			Show(root.transform, "ControlsButtonMobile", true);
+		}
+		CanvasScaler scaler = root.GetComponent<CanvasScaler>();
+		if (scaler == null || Aspect <= Design + 0.01f)
+		{
+			return;
+		}
+		// Kapali ekranlarin olculeri henuz hesaplanmadigi icin yukseklik ayardan bulunur (Expand).
+		Vector2 reference = scaler.referenceResolution;
+		float height = Mathf.Max(reference.y, reference.x / Aspect);
+		Frame(root.transform, height * Design);
+	}
+
+	private static void Show(Transform root, string name, bool show)
+	{
+		Transform found = root.Find(name);
+		if (found != null)
+		{
+			found.gameObject.SetActive(show);
+		}
+	}
+
+	private static void Widen(Transform root, string name, float wide)
+	{
+		foreach (RectTransform child in root.GetComponentsInChildren<RectTransform>(true))
+		{
+			if (child.name == name)
 			{
-				stamina.position += new Vector3(200f * unit - corners[0].x, 0f, 0f);
+				Vector3 scale = child.localScale;
+				child.localScale = new Vector3(scale.x * wide, scale.y, scale.z);
 			}
 		}
-		// Beyaz parlama ekranin kenarlarini da kaplasin.
-		if (game.beyazEkran != null)
+	}
+
+	// Duz yazilarin gorunmez kutusu altindaki dugmeyi, oyun ici resimler de kontrolleri kapatmasin.
+	private static void LetTouchesThrough(GameObject root)
+	{
+		foreach (Graphic graphic in root.GetComponentsInChildren<Graphic>(true))
 		{
-			RectTransform flash = game.beyazEkran.rectTransform;
-			flash.anchorMin = Vector2.zero;
-			flash.anchorMax = Vector2.one;
-			flash.offsetMin = Vector2.zero;
-			flash.offsetMax = Vector2.zero;
+			// Geri dugmelerinin bir kismi yazinin kendisi; onlara dokunma.
+			if (graphic.GetComponentInParent<Selectable>(true) != null)
+			{
+				continue;
+			}
+			bool isText = graphic is Text || graphic is TMPro.TMP_Text;
+			Canvas canvas = graphic.canvas;
+			bool picture = canvas != null && canvas.name == "Hud";
+			if (isText || picture)
+			{
+				graphic.raycastTarget = false;
+			}
+		}
+	}
+
+	// Centik/kamera deligi payi: x sol, y sag; verilen ekran yuksekligi biriminde.
+	public static Vector2 SafeInset(float height)
+	{
+		Rect safe = Screen.safeArea;
+		float unit = Screen.height / height;
+		return new Vector2(Mathf.Max(0f, safe.xMin), Mathf.Max(0f, Screen.width - safe.xMax)) / unit;
+	}
+
+	// Oyun ekrani: sayac ve mesafe sol ustte, envanter sag ustte, enerji cubugu dugmelerin arasinda.
+	public static void FixHud(RectTransform inventory)
+	{
+		GameObject hud = GameObject.Find("Hud");
+		Transform box = hud != null ? hud.transform.Find("HUD_ROTATOR") : null;
+		if (box == null)
+		{
+			Debug.LogError("HUD_ROTATOR bulunamadi");
+			return;
+		}
+		// Hud 640x360'lik alana gore dizili; fazla genislik iki kenara paylastirilir.
+		float width = Mathf.Max(640f, 360f * Aspect);
+		float edge = (width - 640f) * 0.5f;
+		Vector2 safe = SafeInset(360f);
+		float left = safe.x - edge;
+
+		Move(box, "NotebookCount", left, 0f);
+		Move(box, "Image", left - 334f, 268f);
+		Move(box, "Text (TMP)", left - 334f, 268f);
+		Move(box, "Text (TMP) (1)", left - 334f, 268f);
+		foreach (FpsSayaci fps in box.GetComponentsInChildren<FpsSayaci>(true))
+		{
+			RectTransform text = fps.transform as RectTransform;
+			// Olcekli 200'luk kutunun sol kenari sayacla ayni hizada.
+			text.anchoredPosition = new Vector2(-263f + left, 62f);
+		}
+		RectTransform stamina = box.Find("StamInometer") as RectTransform;
+		if (stamina != null)
+		{
+			// Joystick'in sagi.
+			stamina.anchoredPosition = new Vector2(left - 96f, stamina.anchoredPosition.y);
+		}
+		if (inventory != null)
+		{
+			inventory.anchoredPosition += new Vector2(edge - safe.y, 0f);
+		}
+	}
+
+	private static void Move(Transform box, string name, float x, float y)
+	{
+		RectTransform found = box.Find(name) as RectTransform;
+		if (found != null)
+		{
+			found.anchoredPosition += new Vector2(x, y);
 		}
 	}
 

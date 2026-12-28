@@ -26,7 +26,7 @@ public class CameraScript : MonoBehaviour
 
 	private void Start()
 	{
-		offset = transform.position - player.transform.position;
+		offset = base.transform.position - player.transform.position;
 	}
 
 	private void Update()
@@ -57,21 +57,21 @@ public class CameraScript : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		transform.position = player.transform.position + offset;
+		base.transform.position = player.transform.position + offset;
 		if (!ps.gameOver & !ps.jumpRope)
 		{
-			transform.position = player.transform.position + offset;
-			transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
+			base.transform.position = player.transform.position + offset;
+			base.transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
 		}
 		else if (ps.gameOver)
 		{
-			transform.position = baldi.transform.position + baldi.transform.forward * BaldiOffset.z + new Vector3(0f, BaldiOffset.y, 0f);
-			transform.LookAt(new Vector3(baldi.position.x, baldi.position.y + BaldiOffset.y, baldi.position.z));
+			base.transform.position = baldi.transform.position + baldi.transform.forward * BaldiOffset.z + new Vector3(0f, BaldiOffset.y, 0f);
+			base.transform.LookAt(new Vector3(baldi.position.x, baldi.position.y + BaldiOffset.y, baldi.position.z));
 		}
 		else if (ps.jumpRope)
 		{
-			transform.position = player.transform.position + offset + jumpHeightV3;
-			transform.rotation = player.transform.rotation;
+			base.transform.position = player.transform.position + offset + jumpHeightV3;
+			base.transform.rotation = player.transform.rotation;
 		}
 	}
 }

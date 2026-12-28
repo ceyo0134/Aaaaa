@@ -1,4 +1,5 @@
 using System;
+using ControlFreak2;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -89,7 +90,7 @@ namespace MaterialKit
 
 		protected override void OnEnable()
 		{
-			base.OnEnable();
+			OnEnable();
 			m_Canvas = GetComponent<Canvas>();
 			Handle();
 		}
@@ -98,7 +99,7 @@ namespace MaterialKit
 		{
 			SetScaleFactor(1f);
 			SetReferencePixelsPerUnit(100f);
-			base.OnDisable();
+			OnDisable();
 		}
 
 		protected virtual void Update()
@@ -129,7 +130,7 @@ namespace MaterialKit
 
 		protected virtual void HandleConstantPhysicalSize()
 		{
-			float dpi = Screen.dpi;
+			float dpi = CFScreen.dpi;
 			float num = ((dpi != 0f) ? dpi : m_FallbackScreenDPI);
 			float num2 = 160f;
 			SetScaleFactor(num / num2);

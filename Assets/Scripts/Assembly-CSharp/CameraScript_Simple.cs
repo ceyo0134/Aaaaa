@@ -10,12 +10,12 @@ public class CameraScript_Simple : MonoBehaviour
 
 	private void Start()
 	{
-		offset = transform.position - player.transform.position;
+		offset = base.transform.position - player.transform.position;
 	}
 
 	private void LateUpdate()
 	{
-		transform.position = player.transform.position + offset;
-		transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
+		base.transform.position = player.transform.position + offset;
+		base.transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
 	}
 }

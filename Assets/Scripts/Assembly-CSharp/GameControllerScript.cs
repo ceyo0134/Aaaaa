@@ -1,77 +1,35 @@
-using System;
 using System.Collections;
+using ControlFreak2;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameControllerScript : MonoBehaviour
 {
-	private Coroutine chaseSequenceCoroutine;
+	public AudioSource chaseMusic;
 
-	private Coroutine fogTransitionCoroutine;
+	public Animator baldiAnimator;
 
-	private Coroutine exitFogTransitionCoroutine;
+	public Sprite chaserSprite;
 
-	private Coroutine chaseImageCoroutine;
+	public SpriteRenderer baldiSpriteRenderer;
 
-	private Coroutine whiteFlashCoroutine;
+	public bool hasSlowedDown;
 
-	private Coroutine cameraBurstCoroutine;
-
-	private Coroutine serbestDiyalogCoroutine;
-
-	private bool chaseHizlariKaliciAktif;
-
-	private float normalFov = 60f;
-
-	private bool zoomAktif;
-
-	private bool oncekiFogDurumu;
-
-	private bool serbestIkinciDefterTetiklendi;
-
-	private bool serbestDiyalogAktif;
-
-	private bool serbestDiyalogIlerlet;
-
-	private float oncekiWalkSpeed;
-
-	private float oncekiRunSpeed;
-
-	private float oncekiFlipaturn;
-
-	private readonly (string konusmaci, string satir)[] serbestDiyalogSatirlari = new (string, string)[7]
-	{
-		("Oyuncu", "Ogrenci: Noluyor lan?"),
-		("Oyuncu", "Ogrenci: Neden etraf karardi?"),
-		("Oyuncu", "Ogrenci: Bugun okullarin tatil olmasi gerekiyordu?"),
-		("Dış Ses", "Dis Ses: Okulda guvenliklerinde oldugunu fark ettin"),
-		("Dış Ses", "Dis Ses: Onlardan kacman lazim yoksa seni okuldan atarlar"),
-		("Dış Ses", "Dis Ses: Bu guvenlikler seni gorunce dahada hizlaniyor."),
-		("Dış Ses", "Dis Ses: Yani demem o ki dikkatli olman lazım")
-	};
-
-	[Header("Controllers & Player")]
 	public CursorControllerScript cursorController;
 
 	public PlayerScript player;
 
 	public Transform playerTransform;
 
-	public CharacterController playerCharacter;
-
-	public Collider playerCollider;
-
-	public AILocationSelectorScript AILocationSelector;
-
 	public Transform cameraTransform;
 
-	public Camera playerCamera;
+	public Camera camera;
 
 	private int cullingMask;
 
-	[Header("Exits & GameObjects")]
 	public EntranceScript entrance_0;
 
 	public EntranceScript entrance_1;
@@ -80,42 +38,18 @@ public class GameControllerScript : MonoBehaviour
 
 	public EntranceScript entrance_3;
 
-	public GameObject baldiTutor;
+	public GameObject[] baldiTutor;
 
-	public GameObject baldi;
+	public GameObject[] baldi;
 
 	public BaldiScript baldiScrpt;
 
-	[Header("Audio Clips")]
 	public AudioClip aud_Prize;
 
 	public AudioClip aud_PrizeMobile;
 
 	public AudioClip aud_AllNotebooks;
 
-	public AudioClip aud_Teleport;
-
-	public AudioClip aud_Soda;
-
-	public AudioClip aud_Spray;
-
-	public AudioClip aud_buzz;
-
-	public AudioClip aud_Hang;
-
-	public AudioClip aud_MachineQuiet;
-
-	public AudioClip aud_MachineStart;
-
-	public AudioClip aud_MachineRev;
-
-	public AudioClip aud_MachineLoop;
-
-	public AudioClip aud_Switch;
-
-	private bool flipped;
-
-	[Header("Entities")]
 	public GameObject principal;
 
 	public GameObject crafters;
@@ -136,78 +70,18 @@ public class GameControllerScript : MonoBehaviour
 
 	public GameObject quarter;
 
-	[Header("Audio Sources")]
+	[Tooltip("İlk defterde Quarter'ın geleceği Empty objesini buraya sürükle.")]
+	public GameObject quarterLocation;
+
 	public AudioSource tutorBaldi;
 
-	public AudioSource schoolMusic;
-
-	public AudioSource learnMusic;
-
-	public AudioSource chaseBaslangic;
-
-	public AudioSource chaseMusic;
-
-	private AudioSource audioDevice;
-
-	[Header("2. Defter Görsel Efekt")]
-	public Image chaseGorsel;
-
-	public float gorselFadeSuresi = 0.75f;
-
-	public float gorselBeklemeSuresi = 1.5f;
-
-	[Header("Fog, Hız & Burst Effects")]
-	public bool fogSistemiAktif = true;
-
-	public KeyCode fogDegistirTusu;
-
-	public float chaseWalkSpeed = 50f;
-
-	public float chaseRunSpeed = 100f;
-
-	public float fogTransitionDuration = 3f;
-
-	public Image beyazEkran;
-
-	public float beyazEkranBelirmeSuresi = 0.08f;
-
-	public float beyazEkranSonmeSuresi = 0.45f;
-
-	public float kameraAnimasyonSuresi = 0.45f;
-
-	public float kameraSarsintiGucu = 0.18f;
-
-	public float kameraEgimDerecesi = 4.5f;
-
-	[Header("Serbest Sahne Siyah Fog & Diyalog")]
-	public float serbestSiyahFogSuresi = 3f;
-
-	public float diyalogHarfHizi = 0.035f;
-
-	public GameObject diyalogPaneli;
-
-	public TMP_Text konusmaciYazisi;
-
-	public TMP_Text diyalogYazisi;
-
-	public AudioSource diyalogAudioSource;
-
-	public AudioClip diyalogSesi;
-
-	[Header("Zom Zom Zoom Ayarı")]
-	public float zoomFov = 30f;
-
-	public float zoomHizi = 10f;
-
-	[Header("YouTube Kanal Butonu")]
-	public string youtubeKanalUrl = "https://www.youtube.com/";
-
-	[Header("UI & Items")]
 	public RectTransform boots;
 
 	public string mode;
 
 	public int notebooks;
+
+	public GameObject[] notebookPickups;
 
 	public int failedNotebooks;
 
@@ -223,19 +97,42 @@ public class GameControllerScript : MonoBehaviour
 
 	public int itemSelected;
 
-	public int[] item = new int[3];
+	public int[] item = new int[5];
 
-	public RawImage[] itemSlot = new RawImage[3];
+	[Header("Baldi Hız ve Mesafe Senkronu")]
+	public bool baldiHizKilidiAktif = true;
+
+	public float hedefBaldiHizi = 120f;
+
+	public float yakalamaMesafesi = 3.2f;
+
+	public bool yakinMesafeYakalamaAktif = true;
+
+	[Header("Mobil Kontroller ve Item Slot Ayarları")]
+	public GameObject mobileControls;
+
+	public bool slotTiklayincaItemKullan = true;
+
+	public float etkilesimMesafesi = 10f;
+
+	public string mobileItemButtonName = "Item";
+
+	public string mobileInteractButtonName = "Interact";
+
+	public string mobilePauseButtonName = "Pause";
+
+	[Header("Item Slot Yeri")]
+	public RawImage[] itemSlot = new RawImage[5];
 
 	private string[] itemNames = new string[12]
 	{
 		"Nothing", "Energy flavored Zesty Bar", "Yellow Door Lock", "Principal's Keys", "BSODA", "Quarter", "Baldi Anti Hearing and Disorienting Tape", "Alarm Clock", "WD-NoSquee (Door Type)", "Safety Scissors",
-		"Big Ol' Boots", "Teleportation Teleporter"
+		"Big Ol' Boots", "Teleporter"
 	};
 
 	public TMP_Text itemText;
 
-	public TMP_Text Yazi;
+	public Object[] items = new Object[10];
 
 	public Texture[] itemTextures = new Texture[10];
 
@@ -247,174 +144,999 @@ public class GameControllerScript : MonoBehaviour
 
 	public GameObject pauseMenu;
 
-	public string ExitGameScene;
-
 	public GameObject highScoreText;
 
 	public GameObject warning;
 
-	public GameObject reticle;
+	[Header("Stamina Ayarları ve Bitti Uyarı Yazısı")]
+	[Min(1f)]
+	public float maksStamina = 150f;
+
+	public bool herDefterdeStaminaFullensin = true;
+
+	public TMP_Text staminaUyariObjesi;
+
+	public string staminaUyariMetni = "YAVAŞLA! ENERJİN BİTTİ!";
+
+	public bool staminaUyarisiSallansin = true;
+
+	public RectTransform reticle;
 
 	public RectTransform itemSelect;
 
-	public int[] itemSelectOffset;
-
-	public int itemSelectPosition;
+	private int[] itemSelectOffset;
 
 	private bool gamePaused;
 
-	public bool learningActive;
+	private bool learningActive;
 
 	private float gameOverDelay;
 
-	public string GameOverScene;
+	private AudioSource audioDevice;
 
-	public GameObject baldi2;
+	public AudioClip aud_Soda;
 
-	public GameObject baldi3;
+	public AudioClip aud_Spray;
 
-	public GameObject baldi4;
+	public AudioClip aud_buzz;
 
-	public GameObject baldi5;
+	public AudioClip aud_Hang;
 
-	public GameObject baldi6;
+	public AudioClip aud_MachineQuiet;
 
-	public GameObject baldi7;
+	public AudioClip aud_MachineStart;
 
-	public GameObject baldi8;
+	public AudioClip aud_MachineRev;
 
-	public GameObject baldi9;
+	public AudioClip aud_MachineLoop;
 
-	public GameObject baldi10;
+	public AudioClip aud_Switch;
+
+	public AudioSource schoolMusic;
+
+	public AudioSource learnMusic;
+
+	[Header("Defter Sayacı ve Yazı Kutucuğu")]
+	public bool storySayaciAktif = true;
+
+	public string ilkDefterOncesiSayacMetni = "";
+
+	public string ozelToplamDefterMetni = "";
+
+	public int varsayilanToplamDefter = 11;
+
+	public string sayacSonEki = " BununTadinaBakBooks";
+
+	[Tooltip("Text objesi, Image objesi veya ikisini birden içeren UI GameObject atayabilirsin.")]
+	public GameObject yaziObjesi;
+
+	public string defterYazisi = "BUNUN TADINA BAK";
+
+	public bool ikinciDefterdeYaziCiksin = true;
+
+	public bool sonrakiDefterlerdeYaziCiksin = true;
+
+	public float yaziGosterimSuresi = 1.6f;
+
+	public float sallanmaHizi = 36f;
+
+	public float sallanmaGenisligi = 14f;
+
+	[Header("Sesler - Başlangıç Sesi ve Defter Sesleri")]
+	public AudioClip baslangicSesiKlibi;
+
+	[Range(0f, 1f)]
+	public float baslangicSesiSeviyesi = 0.8f;
+
+	public AudioClip tamamlananAskerSesKlibi;
+
+	public AudioClip bununTadinaBakSesKlibi;
+
+	[Range(0f, 1f)]
+	public float ikinciDefterBununTadinaBakSeviyesi = 0.35f;
+
+	public AudioClip tamamYeterSesKlibi;
+
+	[Min(0f)]
+	public float tamamYeterSesSeviyesi = 5f;
+
+	public AudioClip sonrakiDefterSesKlibi;
+
+	public float defterSesSeviyesi = 0.9f;
+
+	[Header("Son Defter Toplama Sesi")]
+	public AudioClip sonDefterSesKlibi;
+
+	[Range(0f, 1f)]
+	public float sonDefterSesSeviyesi = 1f;
+
+	[Min(0f)]
+	public float sonDefterSesGecikmesi = 0.35f;
+
+	[Header("Baldi Kaçış Müziği (2. Defter Sonrası)")]
+	public AudioSource kacisMuzigiKaynagi;
+
+	[Range(0f, 1f)]
+	public float kacisMuzigiSeviyesi = 0.85f;
+
+	public bool kacisMuzigiLoop = true;
+
+	[Header("Mod Akışı - Başlangıç ve 2. Defter")]
+	public float baslangicYurumeHizi = 7f;
+
+	public float baslangicKosmaHizi = 12f;
+
+	public float ikinciDefterHizArtisi = 10f;
+
+	public float sonrakiDefterHizArtisi = 2f;
+
+	public GameObject baldiSinirlenmeKutucugu;
+
+	public GameObject karakterResmiObjesi;
+
+	public Image baldiImage;
+
+	public float baldiFadeSuresi = 0.55f;
+
+	public float resimGosterimSuresi = 1.5f;
+
+	public Animator kameraAnimator;
+
+	public string kameraSallantiStateAdi = "Camera Shaking";
+
+	[Header("İlk Animasyon Sonrası Sürekli Loop HUD / Canvas")]
+	public Animator hudTikTikAnimator;
+
+	public string hudTikTikStateAdi = "";
+
+	public RectTransform hudTikTikHedef;
+
+	public float tikTikAraligi = 0.25f;
+
+	public float tikTikDonusAcisi = 11f;
+
+	public float tikTikKaymaGucu = 14f;
+
+	public float ikinciDefterSinirArtisi = 6f;
+
+	public float ikinciDefterBaldiHizi = 24f;
+
+	public float kameraTitremeSuresi = 1.1f;
+
+	public float kameraTitremeSiddeti = 0.35f;
+
+	[Header("Mod Akışı - Final ve Çıkış")]
+	public Sprite seytaniBaldiSprite;
+
+	public float finalBaldiHizi = 28f;
+
+	public float durgunMuzikPitch = 0.55f;
+
+	public int hedefCikisSayisi = 3;
+
+	[Tooltip("3. çıkış tamamlanınca geçilecek kazanma sahnesinin adı.")]
+	public string win = "WinScene";
+
+	public string oyunBittiSahneAdi = "GameOver";
+
+	private int toplamDefterSayisi = 11;
+
+	private int modDefterAsamasi;
+
+	private bool ikinciDefterTetiklendi;
+
+	private bool ikinciDefterBaldiAktif;
+
+	private bool baldiTikKilidiAktif;
+
+	private bool hudTikTikAktif;
+
+	private bool hudTikTikKaliciKapali;
+
+	private bool hudAnimBaslatildi;
+
+	private bool sonDefterSesiCalindi;
+
+	private bool finalSinirAktif;
+
+	private bool ilkDefterParasiVerildi;
+
+	private Vector3 staminaUyariIlkPos;
+
+	private Quaternion staminaUyariIlkRot;
+
+	private bool staminaUyariIlkDegerKaydedildi;
+
+	private float tikTikZamanlayici;
+
+	private int tikTikYon = 1;
+
+	private Vector3 tikTikIlkPos;
+
+	private Quaternion tikTikIlkRot;
+
+	private bool tikTikIlkDegerKaydedildi;
+
+	private AudioSource baslangicSesiKaynagi;
+
+	private AudioSource tamamYeterBoostKaynagi;
+
+	private Coroutine yaziCoroutine;
+
+	private Coroutine ikinciDefterSekansCoroutine;
+
+	private Coroutine kameraAnimCoroutine;
+
+	private Coroutine kameraTitremeCoroutine;
+
+	private Coroutine sonDefterSesCoroutine;
+
+	public float baldiMesafe { get; private set; }
+
+	public GameControllerScript()
+	{
+		itemSelectOffset = new int[5] { 107, 147, 187, 227, 267 };
+	}
+
+	public Transform AktifBaldiTransformunuAl()
+	{
+		if (baldiScrpt != null && baldiScrpt.gameObject.activeInHierarchy)
+		{
+			return baldiScrpt.transform;
+		}
+		if (baldi != null)
+		{
+			for (int i = 0; i < baldi.Length; i++)
+			{
+				if (baldi[i] != null && baldi[i].activeInHierarchy)
+				{
+					return baldi[i].transform;
+				}
+			}
+		}
+		BaldiScript baldiScript = Object.FindObjectOfType<BaldiScript>();
+		if (!(baldiScript != null))
+		{
+			return null;
+		}
+		return baldiScript.transform;
+	}
+
+	public float BaldiMesafesiniGuncelle()
+	{
+		Transform transform = AktifBaldiTransformunuAl();
+		if (transform == null || playerTransform == null)
+		{
+			return baldiMesafe;
+		}
+		baldiMesafe = Vector3.Distance(transform.position, playerTransform.position);
+		return baldiMesafe;
+	}
+
+	private void BaldiHiziniUygula(BaldiScript b)
+	{
+		if (b == null || !baldiHizKilidiAktif)
+		{
+			return;
+		}
+		float num = (b.speed = Mathf.Max(0f, hedefBaldiHizi));
+		b.angrySpeed = Mathf.Max(b.angrySpeed, num);
+		NavMeshAgent component = b.GetComponent<NavMeshAgent>();
+		if (!(component != null) || !component.enabled)
+		{
+			return;
+		}
+		component.speed = num;
+		component.acceleration = Mathf.Max(component.acceleration, num * 4f);
+		component.angularSpeed = Mathf.Max(component.angularSpeed, 720f);
+		if (component.isOnNavMesh)
+		{
+			component.isStopped = false;
+			if (playerTransform != null)
+			{
+				component.SetDestination(playerTransform.position);
+			}
+		}
+	}
+
+	private void YakinMesafeYakalamaKontrolu()
+	{
+		if (yakinMesafeYakalamaAktif && spoopMode && !(player == null) && !player.gameOver && BaldiMesafesiniGuncelle() <= yakalamaMesafesi)
+		{
+			player.gameOver = true;
+		}
+	}
+
+	private void StaminaKapasitesiniUygula(bool fullDoldur)
+	{
+		if (!(player == null))
+		{
+			float num = Mathf.Max(1f, maksStamina);
+			player.maxStamina = num;
+			if (fullDoldur || player.stamina > num)
+			{
+				player.stamina = num;
+			}
+		}
+	}
+
+	private void StaminayiFulle()
+	{
+		if (herDefterdeStaminaFullensin && !(player == null))
+		{
+			float num = Mathf.Max(1f, maksStamina);
+			player.maxStamina = num;
+			player.stamina = num;
+		}
+	}
+
+	private void TamamYeterSesiCal(AudioClip klip, float seviye)
+	{
+		if (!(klip == null))
+		{
+			if (tamamYeterBoostKaynagi == null)
+			{
+				tamamYeterBoostKaynagi = base.gameObject.AddComponent<AudioSource>();
+				tamamYeterBoostKaynagi.playOnAwake = false;
+				tamamYeterBoostKaynagi.spatialBlend = 0f;
+			}
+			float num = Mathf.Max(0f, seviye);
+			tamamYeterBoostKaynagi.volume = Mathf.Clamp01(num);
+			int num2 = Mathf.Clamp(Mathf.CeilToInt(num), 1, 6);
+			for (int i = 0; i < num2; i++)
+			{
+				tamamYeterBoostKaynagi.PlayOneShot(klip, 1f);
+			}
+		}
+	}
+
+	private void SonDefterSesiniCal()
+	{
+		if (!sonDefterSesiCalindi && !(sonDefterSesKlibi == null))
+		{
+			sonDefterSesiCalindi = true;
+			if (sonDefterSesCoroutine != null)
+			{
+				StopCoroutine(sonDefterSesCoroutine);
+			}
+			sonDefterSesCoroutine = StartCoroutine(SonDefterSesiniGecikmeliCal());
+		}
+	}
+
+	private IEnumerator SonDefterSesiniGecikmeliCal()
+	{
+		float num = Mathf.Max(0f, sonDefterSesGecikmesi);
+		if (num > 0f)
+		{
+			yield return new WaitForSecondsRealtime(num);
+		}
+		if (sonDefterSesKlibi != null)
+		{
+			if (audioDevice != null)
+			{
+				audioDevice.PlayOneShot(sonDefterSesKlibi, Mathf.Clamp01(sonDefterSesSeviyesi));
+			}
+			else
+			{
+				AudioSource.PlayClipAtPoint(sonDefterSesKlibi, (cameraTransform != null) ? cameraTransform.position : base.transform.position, Mathf.Clamp01(sonDefterSesSeviyesi));
+			}
+		}
+		sonDefterSesCoroutine = null;
+	}
+
+	private void BaldiTikKilidiniAc()
+	{
+		if (!hudTikTikKaliciKapali)
+		{
+			baldiTikKilidiAktif = true;
+			hudTikTikAktif = true;
+		}
+	}
+
+	private void BaldiTikiniBeklet()
+	{
+		hudTikTikAktif = false;
+		hudAnimBaslatildi = false;
+		if (hudTikTikAnimator != null)
+		{
+			hudTikTikAnimator.speed = 0f;
+		}
+		BaldiScript[] array = Object.FindObjectsOfType<BaldiScript>(includeInactive: true);
+		foreach (BaldiScript baldiScript in array)
+		{
+			if (!(baldiScript == null))
+			{
+				baldiScript.canChase = false;
+				NavMeshAgent component = baldiScript.GetComponent<NavMeshAgent>();
+				if (component != null && component.isActiveAndEnabled && component.isOnNavMesh)
+				{
+					component.isStopped = true;
+				}
+				AudioSource component2 = baldiScript.GetComponent<AudioSource>();
+				if (component2 != null)
+				{
+					component2.mute = true;
+				}
+			}
+		}
+	}
+
+	private void BaldiTikiniZorlaAcikTut()
+	{
+		if (hudTikTikKaliciKapali || !baldiTikKilidiAktif || !hudTikTikAktif)
+		{
+			return;
+		}
+		if (baldiScrpt == null)
+		{
+			baldiScrpt = Object.FindObjectOfType<BaldiScript>(includeInactive: true);
+		}
+		BaldiScript[] array = Object.FindObjectsOfType<BaldiScript>(includeInactive: true);
+		foreach (BaldiScript baldiScript in array)
+		{
+			if (baldiScript == null)
+			{
+				continue;
+			}
+			if (!baldiScript.gameObject.activeSelf)
+			{
+				baldiScript.gameObject.SetActive(value: true);
+			}
+			if (!baldiScript.enabled)
+			{
+				baldiScript.enabled = true;
+			}
+			baldiScript.canChase = true;
+			baldiScript.antiHearing = false;
+			BaldiHiziniUygula(baldiScript);
+			AudioSource component = baldiScript.GetComponent<AudioSource>();
+			if (component != null)
+			{
+				if (!component.enabled)
+				{
+					component.enabled = true;
+				}
+				component.mute = false;
+			}
+		}
+		if (baldiAnimator != null)
+		{
+			if (!baldiAnimator.gameObject.activeSelf)
+			{
+				baldiAnimator.gameObject.SetActive(value: true);
+			}
+			if (!baldiAnimator.enabled)
+			{
+				baldiAnimator.enabled = true;
+			}
+			if (baldiAnimator.speed <= 0f)
+			{
+				baldiAnimator.speed = 1f;
+			}
+		}
+	}
+
+	private bool BaldiNavMeshHazirMi(BaldiScript b)
+	{
+		if (b == null || !b.gameObject.activeInHierarchy)
+		{
+			return false;
+		}
+		NavMeshAgent component = b.GetComponent<NavMeshAgent>();
+		if (component != null && component.isActiveAndEnabled)
+		{
+			return component.isOnNavMesh;
+		}
+		return false;
+	}
+
+	private void OyuncuHiziniArtir(float artis)
+	{
+		if (!(player == null))
+		{
+			player.walkSpeed += artis;
+			player.runSpeed += artis;
+		}
+	}
+
+	private bool MobilButonBasildiMi(string buttonName)
+	{
+		if (string.IsNullOrEmpty(buttonName))
+		{
+			return false;
+		}
+		try
+		{
+			return CF2Input.GetButtonDown(buttonName);
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	private float MobilEksenAl(string axisName)
+	{
+		if (string.IsNullOrEmpty(axisName))
+		{
+			return 0f;
+		}
+		try
+		{
+			return CF2Input.GetAxisRaw(axisName);
+		}
+		catch
+		{
+			return 0f;
+		}
+	}
+
+	public void ItemSlotSec(int slotIndex)
+	{
+		int max = ((item != null && item.Length != 0) ? (item.Length - 1) : 4);
+		itemSelected = Mathf.Clamp(slotIndex, 0, max);
+		UpdateItemSelection();
+	}
+
+	public void ItemSlotSecVeKullan(int slotIndex)
+	{
+		ItemSlotSec(slotIndex);
+		if (slotTiklayincaItemKullan && Time.timeScale != 0f && !learningActive)
+		{
+			UseItem();
+		}
+	}
+
+	public void MobilItemKullan()
+	{
+		if (Time.timeScale != 0f && !learningActive)
+		{
+			UseItem();
+		}
+	}
+
+	public void MobilEtkilesim()
+	{
+		if (Time.timeScale != 0f && !learningActive)
+		{
+			Interact();
+		}
+	}
+
+	private int PickupAdindanItemIdBul(string objeAdi)
+	{
+		if (string.IsNullOrEmpty(objeAdi))
+		{
+			return 0;
+		}
+		string text = objeAdi.ToLowerInvariant();
+		if (text.Contains("machine"))
+		{
+			return 0;
+		}
+		if (text.Contains("pickup_bsoda"))
+		{
+			return 4;
+		}
+		return objeAdi switch
+		{
+			"Pickup_EnergyFlavoredZestyBar" => 1, 
+			"Pickup_YellowDoorLock" => 2, 
+			"Pickup_Key" => 3, 
+			"Pickup_Quarter" => 5, 
+			"Pickup_Tape" => 6, 
+			"Pickup_AlarmClock" => 7, 
+			"Pickup_WD-3D" => 8, 
+			"Pickup_SafetyScissors" => 9, 
+			"Pickup_BigBoots" => 10, 
+			"Pickup_Teleporter" => 11, 
+			_ => 0, 
+		};
+	}
+
+	public void Interact()
+	{
+		if (playerTransform == null)
+		{
+			return;
+		}
+		Camera camera = ((this.camera != null) ? this.camera : Camera.main);
+		if (camera == null || !Physics.Raycast(camera.ScreenPointToRay(new Vector3((float)Screen.width * 0.5f, (float)Screen.height * 0.5f, 0f)), out var hitInfo, etkilesimMesafesi))
+		{
+			return;
+		}
+		Transform transform = hitInfo.transform;
+		if (Vector3.Distance(playerTransform.position, transform.position) > etkilesimMesafesi)
+		{
+			return;
+		}
+		DoorScript componentInParent = hitInfo.collider.GetComponentInParent<DoorScript>();
+		if (componentInParent != null)
+		{
+			if (!componentInParent.DoorLocked)
+			{
+				componentInParent.OpenDoor();
+			}
+			return;
+		}
+		NotebookScript componentInParent2 = hitInfo.collider.GetComponentInParent<NotebookScript>();
+		if (componentInParent2 != null || hitInfo.collider.CompareTag("Notebook"))
+		{
+			CollectNotebook();
+			if (componentInParent2 != null)
+			{
+				componentInParent2.gameObject.SetActive(value: false);
+			}
+			else
+			{
+				transform.gameObject.SetActive(value: false);
+			}
+			return;
+		}
+		PickupScript componentInParent3 = hitInfo.collider.GetComponentInParent<PickupScript>();
+		if (componentInParent3 != null)
+		{
+			int num = PickupAdindanItemIdBul(transform.name);
+			if (num == 0)
+			{
+				num = PickupAdindanItemIdBul(componentInParent3.name);
+			}
+			if (num > 0)
+			{
+				transform.gameObject.SetActive(value: false);
+				CollectItem(num);
+			}
+		}
+	}
+
+	private void ReticleAktifliginiAyarla(bool aktif)
+	{
+		if (reticle == null)
+		{
+			return;
+		}
+		try
+		{
+			reticle.gameObject.SetActive(aktif);
+		}
+		catch
+		{
+			reticle = null;
+		}
+	}
+
+	private void SeciciyiSlotaTasi()
+	{
+		if (itemSelect == null)
+		{
+			return;
+		}
+		try
+		{
+			itemSelect.gameObject.SetActive(value: true);
+		}
+		catch
+		{
+			itemSelect = null;
+			return;
+		}
+		int max = ((itemSlot != null && itemSlot.Length != 0) ? (itemSlot.Length - 1) : 4);
+		itemSelected = Mathf.Clamp(itemSelected, 0, max);
+		if (itemSlot != null && itemSelected < itemSlot.Length && itemSlot[itemSelected] != null)
+		{
+			RectTransform rectTransform = itemSlot[itemSelected].rectTransform;
+			if (rectTransform != null)
+			{
+				if (itemSelect.parent == rectTransform.parent)
+				{
+					itemSelect.anchoredPosition = rectTransform.anchoredPosition;
+				}
+				else
+				{
+					itemSelect.position = rectTransform.position;
+				}
+				return;
+			}
+		}
+		int num = Mathf.Clamp(itemSelected, 0, itemSelectOffset.Length - 1);
+		itemSelect.anchoredPosition = new Vector2(itemSelectOffset[num], itemSelect.anchoredPosition.y);
+	}
+
+	private void HesaplaToplamDefterSayisi()
+	{
+		if (!string.IsNullOrWhiteSpace(ozelToplamDefterMetni) && int.TryParse(ozelToplamDefterMetni.Trim(), out var result) && result > 0)
+		{
+			toplamDefterSayisi = result;
+			return;
+		}
+		int num = 0;
+		if (notebookPickups != null && notebookPickups.Length != 0)
+		{
+			for (int i = 0; i < notebookPickups.Length; i++)
+			{
+				if (notebookPickups[i] != null)
+				{
+					num++;
+				}
+			}
+		}
+		if (num == 0)
+		{
+			NotebookScript[] array = Object.FindObjectsOfType<NotebookScript>(includeInactive: true);
+			if (array != null && array.Length != 0)
+			{
+				num = array.Length;
+			}
+		}
+		if (num == 0)
+		{
+			GameObject[] array2 = GameObject.FindGameObjectsWithTag("Notebook");
+			if (array2 != null && array2.Length != 0)
+			{
+				num = array2.Length;
+			}
+		}
+		if (num <= 0)
+		{
+			num = Mathf.Max(1, varsayilanToplamDefter);
+		}
+		toplamDefterSayisi = num;
+	}
+
+	private void BaslangicSesiniCal()
+	{
+		if (!(baslangicSesiKlibi == null))
+		{
+			if (baslangicSesiKaynagi == null)
+			{
+				baslangicSesiKaynagi = base.gameObject.AddComponent<AudioSource>();
+				baslangicSesiKaynagi.playOnAwake = false;
+				baslangicSesiKaynagi.spatialBlend = 0f;
+			}
+			baslangicSesiKaynagi.clip = baslangicSesiKlibi;
+			baslangicSesiKaynagi.volume = baslangicSesiSeviyesi;
+			baslangicSesiKaynagi.loop = true;
+			baslangicSesiKaynagi.Play();
+		}
+	}
+
+	private void BaslangicSesiniKes()
+	{
+		if (baslangicSesiKaynagi != null)
+		{
+			baslangicSesiKaynagi.Stop();
+			baslangicSesiKaynagi.clip = null;
+		}
+	}
+
+	private void KacisMuziginiBaslat()
+	{
+		if (!(kacisMuzigiKaynagi == null))
+		{
+			if (!kacisMuzigiKaynagi.gameObject.activeSelf)
+			{
+				kacisMuzigiKaynagi.gameObject.SetActive(value: true);
+			}
+			if (!kacisMuzigiKaynagi.enabled)
+			{
+				kacisMuzigiKaynagi.enabled = true;
+			}
+			kacisMuzigiKaynagi.volume = Mathf.Clamp01(kacisMuzigiSeviyesi);
+			kacisMuzigiKaynagi.loop = kacisMuzigiLoop;
+			if (!kacisMuzigiKaynagi.isPlaying)
+			{
+				kacisMuzigiKaynagi.Play();
+			}
+		}
+	}
+
+	private void IlkDefterParasiniVer()
+	{
+		if (ilkDefterParasiVerildi)
+		{
+			return;
+		}
+		ilkDefterParasiVerildi = true;
+		if (quarter != null)
+		{
+			if (quarterLocation != null)
+			{
+				quarter.transform.position = quarterLocation.transform.position;
+			}
+			quarter.SetActive(value: true);
+		}
+	}
+
+	private void StaminaUyarisiniGuncelle()
+	{
+		bool flag = player != null && player.stamina <= 0f;
+		if (warning != null && warning.activeSelf != flag)
+		{
+			warning.SetActive(flag);
+		}
+		if (staminaUyariObjesi == null)
+		{
+			return;
+		}
+		RectTransform rectTransform = staminaUyariObjesi.rectTransform;
+		if (!staminaUyariIlkDegerKaydedildi && rectTransform != null)
+		{
+			staminaUyariIlkPos = rectTransform.anchoredPosition;
+			staminaUyariIlkRot = rectTransform.localRotation;
+			staminaUyariIlkDegerKaydedildi = true;
+		}
+		if (flag)
+		{
+			if (!staminaUyariObjesi.gameObject.activeSelf)
+			{
+				staminaUyariObjesi.gameObject.SetActive(value: true);
+			}
+			staminaUyariObjesi.transform.SetAsLastSibling();
+			if (!string.IsNullOrEmpty(staminaUyariMetni) && staminaUyariObjesi.text != staminaUyariMetni)
+			{
+				staminaUyariObjesi.text = staminaUyariMetni;
+			}
+			if (staminaUyarisiSallansin && rectTransform != null && !gamePaused && !learningActive)
+			{
+				float num = Time.unscaledTime * sallanmaHizi;
+				float x = Mathf.Sin(num) * (sallanmaGenisligi * 0.65f);
+				float z = Mathf.Sin(num * 1.25f) * 4f;
+				rectTransform.anchoredPosition = staminaUyariIlkPos + new Vector3(x, 0f, 0f);
+				rectTransform.localRotation = staminaUyariIlkRot * Quaternion.Euler(0f, 0f, z);
+			}
+		}
+		else
+		{
+			if (rectTransform != null && staminaUyariIlkDegerKaydedildi)
+			{
+				rectTransform.anchoredPosition = staminaUyariIlkPos;
+				rectTransform.localRotation = staminaUyariIlkRot;
+			}
+			if (staminaUyariObjesi.gameObject.activeSelf)
+			{
+				staminaUyariObjesi.gameObject.SetActive(value: false);
+			}
+		}
+	}
 
 	private void Start()
 	{
-		if (player == null)
+		if (camera == null)
 		{
-			player = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
+			camera = Camera.main;
 		}
-		cullingMask = playerCamera.cullingMask;
+		if (cameraTransform == null && camera != null)
+		{
+			cameraTransform = camera.transform;
+		}
+		if (playerTransform == null && player != null)
+		{
+			playerTransform = player.transform;
+		}
+		if (baldiScrpt == null)
+		{
+			baldiScrpt = Object.FindObjectOfType<BaldiScript>(includeInactive: true);
+		}
+		if (kameraAnimator == null && cameraTransform != null)
+		{
+			kameraAnimator = cameraTransform.GetComponent<Animator>();
+		}
+		notebooks = Mathf.Max(0, notebooks);
+		HesaplaToplamDefterSayisi();
+		cullingMask = ((camera != null) ? camera.cullingMask : 0);
 		audioDevice = GetComponent<AudioSource>();
 		mode = PlayerPrefs.GetString("CurrentMode");
-		if (diyalogAudioSource == null)
+		if (string.IsNullOrEmpty(mode) && storySayaciAktif)
 		{
-			diyalogAudioSource = gameObject.AddComponent<AudioSource>();
+			mode = "story";
 		}
-		diyalogAudioSource.playOnAwake = false;
-		diyalogAudioSource.loop = true;
-		diyalogAudioSource.spatialBlend = 0f;
 		if (player != null)
 		{
-			player.walkSpeed = player.baslangicWalkSpeed;
-			player.runSpeed = player.baslangicRunSpeed;
+			player.walkSpeed = baslangicYurumeHizi;
+			player.runSpeed = baslangicKosmaHizi;
+			StaminaKapasitesiniUygula(fullDoldur: true);
 		}
-		if (playerCamera != null)
-		{
-			playerCamera.fieldOfView = 60f;
-			normalFov = playerCamera.fieldOfView;
-		}
-		if (chaseGorsel != null)
-		{
-			Color color = chaseGorsel.color;
-			color.a = 0f;
-			chaseGorsel.color = color;
-			chaseGorsel.gameObject.SetActive(value: false);
-		}
-		if (beyazEkran != null)
-		{
-			Color color2 = beyazEkran.color;
-			color2.r = 1f;
-			color2.g = 1f;
-			color2.b = 1f;
-			color2.a = 0f;
-			beyazEkran.color = color2;
-			beyazEkran.gameObject.SetActive(value: false);
-		}
-		if (diyalogPaneli != null)
-		{
-			diyalogPaneli.SetActive(value: false);
-		}
-		if (mode == "endless")
+		if (mode == "endless" && baldiScrpt != null)
 		{
 			baldiScrpt.endless = true;
 		}
-		if (Yazi != null)
+		if (yaziObjesi != null)
 		{
-			Yazi.gameObject.SetActive(value: false);
+			yaziObjesi.SetActive(value: false);
 		}
-		oncekiFogDurumu = fogSistemiAktif;
-		if (!fogSistemiAktif)
+		if (staminaUyariObjesi != null)
 		{
-			RenderSettings.fog = false;
+			staminaUyariObjesi.gameObject.SetActive(value: false);
 		}
-		schoolMusic.Play();
+		if (karakterResmiObjesi != null)
+		{
+			karakterResmiObjesi.SetActive(value: false);
+		}
+		if (baldiImage != null)
+		{
+			baldiImage.gameObject.SetActive(value: false);
+		}
+		if (baldiSinirlenmeKutucugu != null)
+		{
+			baldiSinirlenmeKutucugu.SetActive(value: false);
+		}
+		if (schoolMusic != null)
+		{
+			schoolMusic.Play();
+		}
+		BaslangicSesiniCal();
 		LockMouse();
-		UpdateNotebookCount();
 		itemSelected = 0;
+		UpdateItemSelection();
+		UpdateNotebookCount();
+		BaldiMesafesiniGuncelle();
 		gameOverDelay = 0.5f;
+	}
+
+	private void HudTikTikLoopAktiflestir()
+	{
+		if (hudTikTikKaliciKapali || !hudTikTikAktif || hudTikTikAnimator == null || hudTikTikAnimator.runtimeAnimatorController == null)
+		{
+			return;
+		}
+		if (!hudTikTikAnimator.gameObject.activeSelf)
+		{
+			hudTikTikAnimator.gameObject.SetActive(value: true);
+		}
+		if (!hudTikTikAnimator.enabled)
+		{
+			hudTikTikAnimator.enabled = true;
+		}
+		hudTikTikAnimator.speed = 1f;
+		if (!hudAnimBaslatildi)
+		{
+			hudAnimBaslatildi = true;
+			if (!string.IsNullOrEmpty(hudTikTikStateAdi) && hudTikTikAnimator.HasState(0, Animator.StringToHash(hudTikTikStateAdi)))
+			{
+				hudTikTikAnimator.Play(Animator.StringToHash(hudTikTikStateAdi), 0, 0f);
+			}
+			else
+			{
+				hudTikTikAnimator.Play(0, 0, 0f);
+			}
+		}
+	}
+
+	private void HudTikTikDurdurVeSifirla()
+	{
+		baldiTikKilidiAktif = false;
+		hudTikTikKaliciKapali = true;
+		hudTikTikAktif = false;
+		hudAnimBaslatildi = false;
+		tikTikZamanlayici = 0f;
+		if (hudTikTikAnimator != null)
+		{
+			hudTikTikAnimator.speed = 0f;
+			hudTikTikAnimator.enabled = false;
+		}
+		if (hudTikTikHedef != null && tikTikIlkDegerKaydedildi)
+		{
+			hudTikTikHedef.anchoredPosition = tikTikIlkPos;
+			hudTikTikHedef.localRotation = tikTikIlkRot;
+		}
 	}
 
 	private void Update()
 	{
-		if (player == null)
+		if (camera == null)
 		{
-			player = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
+			camera = Camera.main;
 		}
-		if (serbestDiyalogAktif)
+		if (playerTransform == null && player != null)
 		{
-			OyuncuHareketiniKilitle();
-			if (SceneManager.GetActiveScene().name == "Serbest" && ControlFreak2.CF2Input.GetKeyDown(KeyCode.E))
-			{
-				serbestDiyalogIlerlet = true;
-			}
+			playerTransform = player.transform;
 		}
-		if (fogDegistirTusu != KeyCode.None && !learningActive && Time.timeScale > 0f && ControlFreak2.CF2Input.GetKeyDown(fogDegistirTusu))
-		{
-			FogSisteminiDegistir();
-		}
-		if (oncekiFogDurumu != fogSistemiAktif)
-		{
-			oncekiFogDurumu = fogSistemiAktif;
-			if (!fogSistemiAktif)
-			{
-				if (fogTransitionCoroutine != null)
-				{
-					StopCoroutine(fogTransitionCoroutine);
-					fogTransitionCoroutine = null;
-				}
-				if (exitFogTransitionCoroutine != null)
-				{
-					StopCoroutine(exitFogTransitionCoroutine);
-					exitFogTransitionCoroutine = null;
-				}
-				RenderSettings.fog = false;
-			}
-			else if (chaseMusic != null && chaseMusic.isPlaying)
-			{
-				StartFogTransition();
-			}
-		}
-		if (player != null && !serbestDiyalogAktif)
-		{
-			bool flag = chaseMusic != null && chaseMusic.isPlaying;
-			bool flag2 = !fogSistemiAktif || FogBeyazMi();
-			if (!chaseHizlariKaliciAktif & flag & flag2)
-			{
-				chaseHizlariKaliciAktif = true;
-			}
-			if (chaseHizlariKaliciAktif)
-			{
-				player.KovalamacaHizlariniUygula(chaseWalkSpeed, chaseRunSpeed);
-			}
-			else
-			{
-				player.walkSpeed = player.baslangicWalkSpeed;
-				player.runSpeed = player.baslangicRunSpeed;
-			}
-		}
+		BaldiTikiniZorlaAcikTut();
+		BaldiMesafesiniGuncelle();
+		YakinMesafeYakalamaKontrolu();
 		if (!learningActive)
 		{
-			if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.PauseOrCancel) && !player.gameOver)
+			if (CF2Input.GetButtonDown("Pause") || MobilButonBasildiMi(mobilePauseButtonName))
 			{
 				if (!gamePaused)
 				{
@@ -425,46 +1147,62 @@ public class GameControllerScript : MonoBehaviour
 					UnpauseGame();
 				}
 			}
-			if (ControlFreak2.CF2Input.GetKeyDown(KeyCode.Y) && gamePaused)
+			if (CF2Input.GetKeyDown(KeyCode.Y) & gamePaused)
 			{
 				ExitGame();
 			}
-			else if (ControlFreak2.CF2Input.GetKeyDown(KeyCode.N) && gamePaused)
+			else if (CF2Input.GetKeyDown(KeyCode.N) & gamePaused)
 			{
 				UnpauseGame();
 			}
-			if (!gamePaused && Time.timeScale != 1f)
+			if (!gamePaused & (Time.timeScale != 1f))
 			{
 				Time.timeScale = 1f;
 			}
-			if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.UseItem) && Time.timeScale != 0f)
+			if (Time.timeScale != 0f)
 			{
-				UseItem();
+				if (CF2Input.GetMouseButtonDown(0) || CF2Input.GetKeyDown(KeyCode.E) || MobilButonBasildiMi(mobileInteractButtonName))
+				{
+					Interact();
+				}
+				if (CF2Input.GetMouseButtonDown(1) || CF2Input.GetKeyDown(KeyCode.Q) || MobilButonBasildiMi(mobileItemButtonName))
+				{
+					UseItem();
+				}
 			}
-			float axis = ControlFreak2.CF2Input.GetAxis("Mouse ScrollWheel");
-			if (axis > 0f && Time.timeScale != 0f)
+			if (CF2Input.GetAxis("Mouse ScrollWheel") > 0f && Time.timeScale != 0f)
 			{
 				DecreaseItemSelection();
 			}
-			else if (axis < 0f && Time.timeScale != 0f)
+			else if (CF2Input.GetAxis("Mouse ScrollWheel") < 0f && Time.timeScale != 0f)
 			{
 				IncreaseItemSelection();
 			}
 			if (Time.timeScale != 0f)
 			{
-				if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot0))
+				if (CF2Input.GetKeyDown(KeyCode.Alpha1))
 				{
 					itemSelected = 0;
 					UpdateItemSelection();
 				}
-				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot1))
+				else if (CF2Input.GetKeyDown(KeyCode.Alpha2))
 				{
 					itemSelected = 1;
 					UpdateItemSelection();
 				}
-				else if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Slot2))
+				else if (CF2Input.GetKeyDown(KeyCode.Alpha3))
 				{
 					itemSelected = 2;
+					UpdateItemSelection();
+				}
+				else if (CF2Input.GetKeyDown(KeyCode.Alpha4))
+				{
+					itemSelected = 3;
+					UpdateItemSelection();
+				}
+				else if (CF2Input.GetKeyDown(KeyCode.Alpha5))
+				{
+					itemSelected = 4;
 					UpdateItemSelection();
 				}
 			}
@@ -473,25 +1211,23 @@ public class GameControllerScript : MonoBehaviour
 		{
 			Time.timeScale = 0f;
 		}
-		ZomZomZoomKontrol();
-		if (player.stamina < 0f && !warning.activeSelf)
+		StaminaUyarisiniGuncelle();
+		if (player != null && player.gameOver)
 		{
-			warning.SetActive(value: true);
-		}
-		else if (player.stamina > 0f && warning.activeSelf)
-		{
-			warning.SetActive(value: false);
-		}
-		if (player.gameOver)
-		{
-			if (mode == "endless" && notebooks > PlayerPrefs.GetInt("HighBooks") && !highScoreText.activeSelf)
+			if (mode == "endless" && notebooks > PlayerPrefs.GetInt("HighBooks") && highScoreText != null && !highScoreText.activeSelf)
 			{
 				highScoreText.SetActive(value: true);
 			}
 			Time.timeScale = 0f;
 			gameOverDelay -= Time.unscaledDeltaTime * 0.5f;
-			playerCamera.farClipPlane = gameOverDelay * 400f;
-			audioDevice.PlayOneShot(aud_buzz);
+			if (camera != null)
+			{
+				camera.farClipPlane = gameOverDelay * 400f;
+			}
+			if (audioDevice != null && aud_buzz != null)
+			{
+				audioDevice.PlayOneShot(aud_buzz);
+			}
 			if (gameOverDelay <= 0f)
 			{
 				if (mode == "endless")
@@ -503,10 +1239,10 @@ public class GameControllerScript : MonoBehaviour
 					PlayerPrefs.SetInt("CurrentBooks", notebooks);
 				}
 				Time.timeScale = 1f;
-				SceneManager.LoadScene(GameOverScene);
+				SceneManager.LoadScene("GameOver");
 			}
 		}
-		if (finaleMode && !audioDevice.isPlaying && exitsReached == 3)
+		if (finaleMode && audioDevice != null && !audioDevice.isPlaying && exitsReached >= hedefCikisSayisi && aud_MachineLoop != null)
 		{
 			audioDevice.clip = aud_MachineLoop;
 			audioDevice.loop = true;
@@ -514,416 +1250,652 @@ public class GameControllerScript : MonoBehaviour
 		}
 	}
 
-	private void OyuncuHareketiniKilitle()
+	private void LateUpdate()
 	{
-		if (player == null)
-		{
-			player = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
-		}
-		if (!(player == null))
-		{
-			oncekiWalkSpeed = player.walkSpeed;
-			oncekiRunSpeed = player.runSpeed;
-			oncekiFlipaturn = player.flipaturn;
-			player.walkSpeed = 0f;
-			player.runSpeed = 0f;
-			player.flipaturn = 0f;
-		}
-	}
-
-	private void OyuncuHareketiniAc()
-	{
-		if (!(player == null))
-		{
-			player.flipaturn = ((oncekiFlipaturn != 0f) ? oncekiFlipaturn : 1f);
-			if (chaseHizlariKaliciAktif)
-			{
-				player.KovalamacaHizlariniUygula(chaseWalkSpeed, chaseRunSpeed);
-				return;
-			}
-			player.walkSpeed = ((oncekiWalkSpeed > 0f) ? oncekiWalkSpeed : player.baslangicWalkSpeed);
-			player.runSpeed = ((oncekiRunSpeed > 0f) ? oncekiRunSpeed : player.baslangicRunSpeed);
-		}
-	}
-
-	private void SiyahFogMesafesiniAyarla()
-	{
-		RenderSettings.fog = true;
-		if (RenderSettings.fogMode == FogMode.Linear)
-		{
-			if (RenderSettings.fogEndDistance <= 5f)
-			{
-				RenderSettings.fogStartDistance = 1f;
-				RenderSettings.fogEndDistance = 28f;
-			}
-		}
-		else if (RenderSettings.fogDensity <= 0.001f)
-		{
-			RenderSettings.fogDensity = 0.08f;
-		}
-	}
-
-	public void FogSisteminiAc()
-	{
-		fogSistemiAktif = true;
-		oncekiFogDurumu = true;
-		if (chaseMusic != null && chaseMusic.isPlaying)
-		{
-			StartFogTransition();
-		}
-	}
-
-	public void FogSisteminiKapat()
-	{
-		fogSistemiAktif = false;
-		oncekiFogDurumu = false;
-		if (fogTransitionCoroutine != null)
-		{
-			StopCoroutine(fogTransitionCoroutine);
-			fogTransitionCoroutine = null;
-		}
-		if (exitFogTransitionCoroutine != null)
-		{
-			StopCoroutine(exitFogTransitionCoroutine);
-			exitFogTransitionCoroutine = null;
-		}
-		RenderSettings.fog = false;
-	}
-
-	public void FogSisteminiDegistir()
-	{
-		if (fogSistemiAktif)
-		{
-			FogSisteminiKapat();
-		}
-		else
-		{
-			FogSisteminiAc();
-		}
-	}
-
-	public void YouTubeKanaliniAc()
-	{
-		if (!string.IsNullOrWhiteSpace(youtubeKanalUrl))
-		{
-			string text = youtubeKanalUrl.Trim();
-			if (!text.StartsWith("http://") && !text.StartsWith("https://"))
-			{
-				text = "https://" + text;
-			}
-			Application.OpenURL(text);
-		}
-	}
-
-	private void ZomZomZoomKontrol()
-	{
-		if (playerCamera == null)
+		SeciciyiSlotaTasi();
+		BaldiTikiniZorlaAcikTut();
+		BaldiMesafesiniGuncelle();
+		if (hudTikTikKaliciKapali || !hudTikTikAktif || gamePaused || learningActive)
 		{
 			return;
 		}
-		if (SceneManager.GetActiveScene().name == "Zom Zom" && !learningActive && Time.timeScale > 0f && (MobileZoom.Held || ControlFreak2.CF2Input.GetKey(KeyCode.E)))
+		if (hudTikTikAnimator != null && hudTikTikAnimator.runtimeAnimatorController != null)
 		{
-			if (!zoomAktif)
+			if (!hudTikTikAnimator.gameObject.activeSelf)
 			{
-				normalFov = playerCamera.fieldOfView;
-				zoomAktif = true;
+				hudTikTikAnimator.gameObject.SetActive(value: true);
 			}
-			float b = Mathf.Clamp(zoomFov, 10f, normalFov);
-			playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, b, Time.unscaledDeltaTime * zoomHizi);
+			if (!hudTikTikAnimator.enabled)
+			{
+				hudTikTikAnimator.enabled = true;
+			}
+			hudTikTikAnimator.speed = 1f;
+			return;
 		}
-		else if (zoomAktif)
+		float num = CF2Input.GetAxisRaw("Horizontal");
+		float num2 = CF2Input.GetAxisRaw("Vertical");
+		if (Mathf.Approximately(num, 0f))
 		{
-			playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, normalFov, Time.unscaledDeltaTime * zoomHizi);
-			if (Mathf.Abs(playerCamera.fieldOfView - normalFov) < 0.05f)
+			num = MobilEksenAl("Horizontal");
+		}
+		if (Mathf.Approximately(num2, 0f))
+		{
+			num2 = MobilEksenAl("Vertical");
+		}
+		if ((Mathf.Abs(num) > 0.01f || Mathf.Abs(num2) > 0.01f) && !(hudTikTikHedef == null))
+		{
+			if (!hudTikTikHedef.gameObject.activeSelf)
 			{
-				playerCamera.fieldOfView = normalFov;
-				zoomAktif = false;
+				hudTikTikHedef.gameObject.SetActive(value: true);
 			}
+			hudTikTikHedef.SetAsLastSibling();
+			if (!tikTikIlkDegerKaydedildi)
+			{
+				tikTikIlkPos = hudTikTikHedef.anchoredPosition;
+				tikTikIlkRot = hudTikTikHedef.localRotation;
+				tikTikIlkDegerKaydedildi = true;
+			}
+			float num3 = Mathf.Max(0.05f, tikTikAraligi);
+			tikTikZamanlayici += Time.unscaledDeltaTime;
+			if (tikTikZamanlayici >= num3)
+			{
+				tikTikZamanlayici = 0f;
+				tikTikYon *= -1;
+			}
+			float num4 = Mathf.Clamp01(tikTikZamanlayici / num3);
+			float num5 = Mathf.Pow(1f - num4, 2.2f);
+			float z = (float)tikTikYon * tikTikDonusAcisi * num5;
+			float x = (float)tikTikYon * tikTikKaymaGucu * num5;
+			hudTikTikHedef.anchoredPosition = tikTikIlkPos + new Vector3(x, 0f, 0f);
+			hudTikTikHedef.localRotation = tikTikIlkRot * Quaternion.Euler(0f, 0f, z);
 		}
 	}
 
-	private bool FogBeyazMi()
+	private void UpdateNotebookCount()
 	{
-		if (!fogSistemiAktif)
+		HesaplaToplamDefterSayisi();
+		int num = Mathf.Max(0, notebooks);
+		string text = sayacSonEki ?? string.Empty;
+		if (notebookCount != null)
 		{
-			return true;
+			if (num == 0 && !string.IsNullOrEmpty(ilkDefterOncesiSayacMetni))
+			{
+				notebookCount.text = ilkDefterOncesiSayacMetni;
+			}
+			else if (mode == "story" || storySayaciAktif)
+			{
+				notebookCount.text = num + "/" + toplamDefterSayisi + text;
+			}
+			else
+			{
+				notebookCount.text = num + text;
+			}
 		}
-		if (!RenderSettings.fog)
+		if (num > 0 && ((num >= toplamDefterSayisi) & (mode == "story" || storySayaciAktif)))
 		{
-			return false;
+			ActivateFinaleMode();
 		}
-		Color fogColor = RenderSettings.fogColor;
-		if (fogColor.r >= 0.99f && fogColor.g >= 0.99f)
+	}
+
+	private void YaziObjesiniKapatVeSifirla()
+	{
+		if (yaziCoroutine != null)
 		{
-			return fogColor.b >= 0.99f;
+			StopCoroutine(yaziCoroutine);
+			yaziCoroutine = null;
 		}
-		return false;
+		if (yaziObjesi != null)
+		{
+			yaziObjesi.SetActive(value: false);
+		}
+	}
+
+	private void DefterSesiCal(AudioClip ozelKlip, AudioClip yedekKlip, float seviye)
+	{
+		if (!(audioDevice == null))
+		{
+			AudioClip audioClip = ((ozelKlip != null) ? ozelKlip : yedekKlip);
+			if (audioClip != null)
+			{
+				audioDevice.PlayOneShot(audioClip, Mathf.Clamp01(seviye));
+			}
+		}
 	}
 
 	public void CollectNotebook()
 	{
-		notebooks++;
+		notebooks = Mathf.Max(0, notebooks) + 1;
+		modDefterAsamasi++;
+		StaminayiFulle();
 		UpdateNotebookCount();
-		if (Yazi != null)
+		if (notebooks == 1 || modDefterAsamasi == 1)
 		{
-			StopCoroutine("YaziyiGosterCoroutine");
-			StartCoroutine("YaziyiGosterCoroutine");
+			IlkDefterParasiniVer();
 		}
-		if (player != null && player.stamina < 100f)
+		bool num = notebooks >= toplamDefterSayisi;
+		bool flag = notebooks == 2 || modDefterAsamasi == 2;
+		if (num)
 		{
-			player.stamina = 100f;
+			if (baldiSinirlenmeKutucugu != null)
+			{
+				baldiSinirlenmeKutucugu.SetActive(value: false);
+			}
+			if (sonrakiDefterlerdeYaziCiksin)
+			{
+				TetikleDefterYazisi();
+			}
+			else
+			{
+				YaziObjesiniKapatVeSifirla();
+			}
+			DefterSesiCal(bununTadinaBakSesKlibi, sonrakiDefterSesKlibi, defterSesSeviyesi);
+			SonDefterSesiniCal();
+			BaldiTikKilidiniAc();
+			BaldiTikiniZorlaAcikTut();
+			hudTikTikAktif = true;
+			HudTikTikLoopAktiflestir();
 		}
-		if (notebooks == 2 && SceneManager.GetActiveScene().name == "Serbest" && !serbestIkinciDefterTetiklendi)
+		else if (flag && !ikinciDefterTetiklendi)
 		{
-			serbestIkinciDefterTetiklendi = true;
-			if (baldi != null)
+			BaslangicSesiniKes();
+			if (baldiSinirlenmeKutucugu != null)
 			{
-				baldi.SetActive(value: false);
+				baldiSinirlenmeKutucugu.SetActive(value: false);
 			}
-			if (baldi2 != null)
-			{
-				baldi2.SetActive(value: false);
-			}
-			if (serbestDiyalogCoroutine != null)
-			{
-				StopCoroutine(serbestDiyalogCoroutine);
-			}
-			serbestDiyalogCoroutine = StartCoroutine(SerbestSiyahFogVeDiyalogSekansi());
-			return;
+			TetikleIkinciDefterKizmaVeGorsel();
 		}
-		if (notebooks == 1)
+		else if (modDefterAsamasi == 1)
 		{
-			if (quarter != null)
+			if (baldiSinirlenmeKutucugu != null)
 			{
-				quarter.SetActive(value: true);
+				baldiSinirlenmeKutucugu.SetActive(value: false);
 			}
-			if (tutorBaldi != null && aud_Prize != null)
-			{
-				tutorBaldi.PlayOneShot(aud_Prize);
-			}
-			return;
+			TetikleDefterYazisi();
+			DefterSesiCal(tamamlananAskerSesKlibi, bununTadinaBakSesKlibi, defterSesSeviyesi);
 		}
-		if (notebooks == 2 && chaseGorsel != null)
+		else
 		{
-			if (chaseImageCoroutine != null)
+			BaldiTikKilidiniAc();
+			if (baldiSinirlenmeKutucugu != null)
 			{
-				StopCoroutine(chaseImageCoroutine);
+				baldiSinirlenmeKutucugu.SetActive(value: false);
 			}
-			chaseImageCoroutine = StartCoroutine(ShowFadeImageCoroutine());
+			if (sonrakiDefterlerdeYaziCiksin)
+			{
+				TetikleDefterYazisi();
+			}
+			else
+			{
+				YaziObjesiniKapatVeSifirla();
+			}
+			DefterSesiCal(sonrakiDefterSesKlibi, (tamamlananAskerSesKlibi != null) ? tamamlananAskerSesKlibi : bununTadinaBakSesKlibi, defterSesSeviyesi);
+			BaldiTikiniZorlaAcikTut();
+			hudTikTikAktif = true;
+			HudTikTikLoopAktiflestir();
 		}
+	}
+
+	public void TetikleDefterYazisi()
+	{
+		if (!(yaziObjesi == null))
+		{
+			YaziObjesiniKapatVeSifirla();
+			yaziCoroutine = StartCoroutine(SallananYaziKutucuguGoster());
+		}
+	}
+
+	private IEnumerator SallananYaziKutucuguGoster()
+	{
+		if (yaziObjesi == null)
+		{
+			yaziCoroutine = null;
+			yield break;
+		}
+		GameObject kutucukObjesi = yaziObjesi;
+		RectTransform rt = yaziObjesi.GetComponent<RectTransform>();
+		if (rt == null)
+		{
+			yaziCoroutine = null;
+			yield break;
+		}
+		Vector3 basePos = rt.anchoredPosition;
+		Quaternion baseRot = rt.localRotation;
+		kutucukObjesi.SetActive(value: true);
+		yaziObjesi.transform.SetAsLastSibling();
+		if (!string.IsNullOrEmpty(defterYazisi))
+		{
+			TMP_Text tMP_Text = yaziObjesi.GetComponent<TMP_Text>();
+			if (tMP_Text == null)
+			{
+				tMP_Text = yaziObjesi.GetComponentInChildren<TMP_Text>();
+			}
+			if (tMP_Text != null)
+			{
+				tMP_Text.text = defterYazisi;
+			}
+		}
+		float sure = Mathf.Max(0.1f, yaziGosterimSuresi);
+		float elapsed = 0f;
+		try
+		{
+			while (elapsed < sure && rt != null)
+			{
+				elapsed += Time.unscaledDeltaTime;
+				float x = Mathf.Sin(elapsed * sallanmaHizi) * sallanmaGenisligi;
+				float y = Mathf.Cos(elapsed * (sallanmaHizi * 0.85f)) * (sallanmaGenisligi * 0.5f);
+				float z = Mathf.Sin(elapsed * (sallanmaHizi * 1.2f)) * 7f;
+				rt.anchoredPosition = basePos + new Vector3(x, y, 0f);
+				rt.localRotation = baseRot * Quaternion.Euler(0f, 0f, z);
+				yield return null;
+			}
+		}
+		finally
+		{
+			GameControllerScript gameControllerScript = this;
+			if (rt != null)
+			{
+				rt.anchoredPosition = basePos;
+				rt.localRotation = baseRot;
+			}
+			if (kutucukObjesi != null)
+			{
+				kutucukObjesi.SetActive(value: false);
+			}
+			gameControllerScript.yaziCoroutine = null;
+		}
+	}
+
+	private IEnumerator BaldiGorseliYaziSuresindeSoldur(float sure)
+	{
+		if (baldiImage == null)
+		{
+			if (sure > 0f)
+			{
+				yield return new WaitForSecondsRealtime(sure);
+			}
+			if (karakterResmiObjesi != null)
+			{
+				karakterResmiObjesi.SetActive(value: false);
+			}
+			yield break;
+		}
+		baldiImage.gameObject.SetActive(value: true);
+		Color color = baldiImage.color;
+		color.a = 1f;
+		baldiImage.color = color;
+		float hedefSure = Mathf.Max(0.05f, sure);
+		float gecen = 0f;
+		while (gecen < hedefSure && baldiImage != null)
+		{
+			gecen += Time.unscaledDeltaTime;
+			Color color2 = baldiImage.color;
+			color2.a = Mathf.Lerp(1f, 0f, Mathf.Clamp01(gecen / hedefSure));
+			baldiImage.color = color2;
+			yield return null;
+		}
+		if (baldiImage != null)
+		{
+			Color color3 = baldiImage.color;
+			color3.a = 0f;
+			baldiImage.color = color3;
+			baldiImage.gameObject.SetActive(value: false);
+		}
+		if (karakterResmiObjesi != null)
+		{
+			karakterResmiObjesi.SetActive(value: false);
+		}
+	}
+
+	public void TetikleIkinciDefterKizmaVeGorsel()
+	{
+		ikinciDefterTetiklendi = true;
+		hudTikTikKaliciKapali = false;
+		BaldiTikiniBeklet();
+		BaslangicSesiniKes();
+		YaziObjesiniKapatVeSifirla();
+		if (baldiSinirlenmeKutucugu != null)
+		{
+			baldiSinirlenmeKutucugu.SetActive(value: false);
+		}
+		if (karakterResmiObjesi != null)
+		{
+			karakterResmiObjesi.SetActive(value: false);
+		}
+		if (baldiImage != null)
+		{
+			baldiImage.gameObject.SetActive(value: false);
+		}
+		if (ikinciDefterSekansCoroutine != null)
+		{
+			StopCoroutine(ikinciDefterSekansCoroutine);
+		}
+		ikinciDefterSekansCoroutine = StartCoroutine(IkinciDefterSekansi());
+	}
+
+	private IEnumerator IkinciDefterSekansi()
+	{
+		BaldiTikiniBeklet();
+		DefterSesiCal(bununTadinaBakSesKlibi, tamamlananAskerSesKlibi, ikinciDefterBununTadinaBakSeviyesi);
+		float sure = Mathf.Max(0.1f, yaziGosterimSuresi);
+		if (ikinciDefterdeYaziCiksin)
+		{
+			TetikleDefterYazisi();
+		}
+		if (karakterResmiObjesi != null)
+		{
+			karakterResmiObjesi.SetActive(value: true);
+			karakterResmiObjesi.transform.SetAsLastSibling();
+		}
+		Coroutine baldiFadeCoroutine = StartCoroutine(BaldiGorseliYaziSuresindeSoldur(sure));
+		if (tamamYeterSesKlibi != null)
+		{
+			TamamYeterSesiCal(tamamYeterSesKlibi, tamamYeterSesSeviyesi);
+			yield return new WaitForSecondsRealtime(Mathf.Max(0.1f, tamamYeterSesKlibi.length));
+		}
+		if (baldiFadeCoroutine != null)
+		{
+			yield return baldiFadeCoroutine;
+		}
+		if (yaziCoroutine != null)
+		{
+			yield return yaziCoroutine;
+		}
+		ikinciDefterBaldiAktif = true;
 		if (!spoopMode)
 		{
 			ActivateSpoopMode();
 		}
-		if (baldiScrpt != null)
+		if (baldiScrpt == null)
 		{
-			if (!baldi.activeSelf)
+			baldiScrpt = Object.FindObjectOfType<BaldiScript>(includeInactive: true);
+		}
+		if (baldiScrpt != null && !baldiScrpt.gameObject.activeSelf)
+		{
+			baldiScrpt.gameObject.SetActive(value: true);
+		}
+		OyuncuHiziniArtir(ikinciDefterHizArtisi);
+		KacisMuziginiBaslat();
+		yield return StartCoroutine(TetikleVeBekleIlkAnimasyonu());
+		BaldiTikKilidiniAc();
+		BaldiyiOyuncuyaYonlendir();
+		BaldiTikiniZorlaAcikTut();
+		HudTikTikLoopAktiflestir();
+		ikinciDefterSekansCoroutine = null;
+	}
+
+	private IEnumerator TetikleVeBekleIlkAnimasyonu()
+	{
+		if (kameraAnimator != null && kameraAnimator.runtimeAnimatorController != null)
+		{
+			if (kameraAnimCoroutine != null)
 			{
-				baldi.SetActive(value: true);
+				StopCoroutine(kameraAnimCoroutine);
 			}
-			baldiScrpt.GetAngry(1f);
+			kameraAnimCoroutine = StartCoroutine(KameraSallantiAnimatorOynat());
+			yield return kameraAnimCoroutine;
+		}
+		else
+		{
+			if (kameraTitremeCoroutine != null)
+			{
+				StopCoroutine(kameraTitremeCoroutine);
+			}
+			kameraTitremeCoroutine = StartCoroutine(KameraTitremeDongusu(kameraTitremeSuresi, kameraTitremeSiddeti));
+			yield return kameraTitremeCoroutine;
 		}
 	}
 
-	private void DiyalogSesiniBaslat()
+	private IEnumerator KameraSallantiAnimatorOynat()
 	{
-		if (!(diyalogAudioSource == null) && !(diyalogSesi == null))
+		if (kameraAnimator == null)
 		{
-			diyalogAudioSource.clip = diyalogSesi;
-			diyalogAudioSource.loop = true;
-			if (!diyalogAudioSource.isPlaying)
-			{
-				diyalogAudioSource.Play();
-			}
-		}
-	}
-
-	private void DiyalogSesiniDurdur()
-	{
-		if (diyalogAudioSource != null && diyalogAudioSource.isPlaying)
-		{
-			diyalogAudioSource.Stop();
-		}
-	}
-
-	private IEnumerator SerbestSiyahFogVeDiyalogSekansi()
-	{
-		serbestDiyalogAktif = true;
-		OyuncuHareketiniKilitle();
-		if (baldi != null)
-		{
-			baldi.SetActive(value: false);
-		}
-		if (baldi2 != null)
-		{
-			baldi2.SetActive(value: false);
-		}
-		if (fogTransitionCoroutine != null)
-		{
-			StopCoroutine(fogTransitionCoroutine);
-			fogTransitionCoroutine = null;
-		}
-		SiyahFogMesafesiniAyarla();
-		Color baslangicFog = RenderSettings.fogColor;
-		float sure = Mathf.Max(0.1f, serbestSiyahFogSuresi);
-		float gecen = 0f;
-		while (gecen < sure)
-		{
-			if (SceneManager.GetActiveScene().name != "Serbest")
-			{
-				DiyalogSesiniDurdur();
-				serbestDiyalogAktif = false;
-				OyuncuHareketiniAc();
-				yield break;
-			}
-			gecen += Time.deltaTime;
-			float t = Mathf.Clamp01(gecen / sure);
-			RenderSettings.fogColor = Color.Lerp(baslangicFog, Color.black, t);
-			yield return null;
-		}
-		RenderSettings.fogColor = Color.black;
-		yield return StartCoroutine(SerbestDiyalogAkisiniCalistir());
-		serbestDiyalogAktif = false;
-		OyuncuHareketiniAc();
-		if (SceneManager.GetActiveScene().name == "Serbest")
-		{
-			if (fogSistemiAktif)
-			{
-				RenderSettings.fog = true;
-				RenderSettings.fogColor = Color.white;
-				chaseHizlariKaliciAktif = true;
-			}
-			if (!spoopMode)
-			{
-				ActivateSpoopMode();
-			}
-			if (baldi != null)
-			{
-				baldi.SetActive(value: true);
-			}
-			if (baldi2 != null)
-			{
-				baldi2.SetActive(value: true);
-			}
-			if (baldiScrpt != null)
-			{
-				baldiScrpt.GetAngry(1f);
-			}
-			if (chaseMusic != null && !chaseMusic.isPlaying)
-			{
-				chaseMusic.Play();
-			}
-		}
-	}
-
-	private IEnumerator SerbestDiyalogAkisiniCalistir()
-	{
-		if (SceneManager.GetActiveScene().name != "Serbest")
-		{
-			DiyalogSesiniDurdur();
+			kameraAnimCoroutine = null;
 			yield break;
 		}
-		serbestDiyalogAktif = true;
-		serbestDiyalogIlerlet = false;
-		if (diyalogPaneli != null)
+		CameraScript camScript = kameraAnimator.GetComponent<CameraScript>();
+		if (camScript == null && camera != null)
 		{
-			diyalogPaneli.SetActive(value: true);
+			camScript = camera.GetComponent<CameraScript>();
 		}
-		float harfSuresi = Mathf.Max(0.005f, diyalogHarfHizi);
-		for (int i = 0; i < serbestDiyalogSatirlari.Length; i++)
+		bool oncekiDurum = camScript != null && camScript.enabled;
+		if (camScript != null)
 		{
-			if (SceneManager.GetActiveScene().name != "Serbest")
+			camScript.enabled = false;
+		}
+		if (!kameraAnimator.gameObject.activeSelf)
+		{
+			kameraAnimator.gameObject.SetActive(value: true);
+		}
+		if (!kameraAnimator.enabled)
+		{
+			kameraAnimator.enabled = true;
+		}
+		kameraAnimator.speed = 1f;
+		kameraAnimator.Rebind();
+		if (!string.IsNullOrEmpty(kameraSallantiStateAdi) && kameraAnimator.HasState(0, Animator.StringToHash(kameraSallantiStateAdi)))
+		{
+			kameraAnimator.Play(Animator.StringToHash(kameraSallantiStateAdi), 0, 0f);
+		}
+		else
+		{
+			kameraAnimator.Play(0, 0, 0f);
+		}
+		kameraAnimator.Update(0f);
+		yield return null;
+		float sure = kameraTitremeSuresi;
+		AnimatorStateInfo currentAnimatorStateInfo = kameraAnimator.GetCurrentAnimatorStateInfo(0);
+		if (currentAnimatorStateInfo.length > 0f)
+		{
+			sure = currentAnimatorStateInfo.length;
+		}
+		float gecen = 0f;
+		while (gecen < sure && kameraAnimator != null)
+		{
+			gecen += Time.unscaledDeltaTime;
+			kameraAnimator.Update(Time.unscaledDeltaTime);
+			yield return null;
+		}
+		if (camScript != null)
+		{
+			camScript.enabled = oncekiDurum;
+		}
+		kameraAnimCoroutine = null;
+	}
+
+	private void BaldiyiOyuncuyaYonlendir()
+	{
+		if (playerTransform == null)
+		{
+			return;
+		}
+		BaldiScript[] array = Object.FindObjectsOfType<BaldiScript>(includeInactive: true);
+		foreach (BaldiScript baldiScript in array)
+		{
+			if (BaldiNavMeshHazirMi(baldiScript))
 			{
-				break;
-			}
-			string item = serbestDiyalogSatirlari[i].konusmaci;
-			string item2 = serbestDiyalogSatirlari[i].satir;
-			string tamMetin = ((konusmaciYazisi != null) ? item2 : (item + ": " + item2));
-			if (konusmaciYazisi != null)
-			{
-				konusmaciYazisi.text = item + ":";
-			}
-			if (diyalogYazisi != null)
-			{
-				diyalogYazisi.text = "";
-			}
-			while (ControlFreak2.CF2Input.GetKey(KeyCode.E))
-			{
-				yield return null;
-			}
-			serbestDiyalogIlerlet = false;
-			DiyalogSesiniBaslat();
-			if (diyalogYazisi != null)
-			{
-				for (int c = 0; c < tamMetin.Length; c++)
+				baldiScript.canChase = true;
+				baldiScript.coolDown = 0f;
+				baldiScript.antiHearing = false;
+				BaldiHiziniUygula(baldiScript);
+				try
 				{
-					if (SceneManager.GetActiveScene().name != "Serbest")
-					{
-						break;
-					}
-					if (serbestDiyalogIlerlet)
-					{
-						serbestDiyalogIlerlet = false;
-						diyalogYazisi.text = tamMetin;
-						break;
-					}
-					diyalogYazisi.text += tamMetin[c];
-					yield return new WaitForSeconds(harfSuresi);
+					baldiScript.Hear(playerTransform.position, 999f);
+					baldiScript.TargetPlayer();
 				}
-				diyalogYazisi.text = tamMetin;
+				catch
+				{
+				}
 			}
-			DiyalogSesiniDurdur();
-			serbestDiyalogIlerlet = false;
-			while (!serbestDiyalogIlerlet && !(SceneManager.GetActiveScene().name != "Serbest"))
+		}
+	}
+
+	private void BaldiyiKizdir(float sinirPuan, float hedefHiz)
+	{
+		if (!spoopMode)
+		{
+			ActivateSpoopMode();
+		}
+		if (baldiScrpt == null)
+		{
+			baldiScrpt = Object.FindObjectOfType<BaldiScript>(includeInactive: true);
+		}
+		BaldiScript[] array = Object.FindObjectsOfType<BaldiScript>(includeInactive: true);
+		foreach (BaldiScript baldiScript in array)
+		{
+			if (baldiScript == null || !baldiScript.gameObject.activeInHierarchy)
 			{
-				yield return null;
+				continue;
+			}
+			BaldiHiziniUygula(baldiScript);
+			if (playerTransform != null && BaldiNavMeshHazirMi(baldiScript))
+			{
+				try
+				{
+					baldiScript.Hear(playerTransform.position, 999f);
+					baldiScript.TargetPlayer();
+				}
+				catch
+				{
+				}
 			}
 		}
-		DiyalogSesiniDurdur();
-		if (diyalogPaneli != null)
-		{
-			diyalogPaneli.SetActive(value: false);
-		}
-		serbestDiyalogIlerlet = false;
-		serbestDiyalogCoroutine = null;
 	}
 
-	private IEnumerator YaziyiGosterCoroutine()
+	public void TetikleKameraTitremesi(float sure, float siddet)
 	{
-		Yazi.gameObject.SetActive(value: true);
-		yield return new WaitForSeconds(2.5f);
-		Yazi.gameObject.SetActive(value: false);
+		if (!(cameraTransform == null))
+		{
+			if (kameraTitremeCoroutine != null)
+			{
+				StopCoroutine(kameraTitremeCoroutine);
+			}
+			kameraTitremeCoroutine = StartCoroutine(KameraTitremeDongusu(sure, siddet));
+		}
 	}
 
-	private IEnumerator ShowFadeImageCoroutine()
+	private IEnumerator KameraTitremeDongusu(float sure, float siddet)
 	{
-		chaseGorsel.gameObject.SetActive(value: true);
-		Color col = chaseGorsel.color;
-		col.a = 0f;
-		chaseGorsel.color = col;
-		float fadeDuration = Mathf.Max(0.01f, gorselFadeSuresi);
-		float timer = 0f;
-		while (timer < fadeDuration)
+		if (cameraTransform == null)
 		{
-			timer += Time.deltaTime;
-			col.a = Mathf.Clamp01(timer / fadeDuration);
-			chaseGorsel.color = col;
+			kameraTitremeCoroutine = null;
+			yield break;
+		}
+		Vector3 ilkYerelKonum = cameraTransform.localPosition;
+		float gecen = 0f;
+		while (gecen < sure && cameraTransform != null)
+		{
+			gecen += Time.unscaledDeltaTime;
+			float num = siddet * (1f - Mathf.Clamp01(gecen / sure));
+			cameraTransform.localPosition = ilkYerelKonum + new Vector3(Random.Range(-1f, 1f) * num, Random.Range(-1f, 1f) * num, 0f);
 			yield return null;
 		}
-		col.a = 1f;
-		chaseGorsel.color = col;
-		yield return new WaitForSeconds(gorselBeklemeSuresi);
-		timer = 0f;
-		while (timer < fadeDuration)
+		if (cameraTransform != null)
 		{
-			timer += Time.deltaTime;
-			col.a = 1f - Mathf.Clamp01(timer / fadeDuration);
-			chaseGorsel.color = col;
-			yield return null;
+			cameraTransform.localPosition = ilkYerelKonum;
 		}
-		col.a = 0f;
-		chaseGorsel.color = col;
-		chaseGorsel.gameObject.SetActive(value: false);
+		kameraTitremeCoroutine = null;
+	}
+
+	public void TumDefterlerToplandi()
+	{
+		finalSinirAktif = true;
+		RenderSettings.fog = true;
+		if (baldiAnimator != null)
+		{
+			baldiAnimator.enabled = false;
+		}
+		if (baldiSpriteRenderer != null && seytaniBaldiSprite != null)
+		{
+			baldiSpriteRenderer.sprite = seytaniBaldiSprite;
+		}
+		if (schoolMusic != null)
+		{
+			schoolMusic.pitch = durgunMuzikPitch;
+		}
+		if (chaseMusic != null)
+		{
+			chaseMusic.pitch = durgunMuzikPitch;
+		}
+		if (learnMusic != null)
+		{
+			learnMusic.pitch = durgunMuzikPitch;
+		}
+		if (kacisMuzigiKaynagi != null)
+		{
+			kacisMuzigiKaynagi.pitch = durgunMuzikPitch;
+		}
+	}
+
+	public void LockMouse()
+	{
+		if (!learningActive && cursorController != null)
+		{
+			cursorController.LockCursor();
+			mouseLocked = true;
+			ReticleAktifliginiAyarla(aktif: true);
+		}
+	}
+
+	public void UnlockMouse()
+	{
+		if (cursorController != null)
+		{
+			cursorController.UnlockCursor();
+		}
+		mouseLocked = false;
+		ReticleAktifliginiAyarla(aktif: false);
+	}
+
+	public void PauseGame()
+	{
+		if (learningActive)
+		{
+			return;
+		}
+		UnlockMouse();
+		AudioSource[] array = Object.FindObjectsOfType<AudioSource>();
+		Time.timeScale = 0f;
+		gamePaused = true;
+		if (pauseMenu != null)
+		{
+			pauseMenu.SetActive(value: true);
+		}
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (array[i] != null)
+			{
+				array[i].Pause();
+			}
+		}
+	}
+
+	public void ExitGame()
+	{
+		Time.timeScale = 1f;
+		gamePaused = false;
+		learningActive = false;
+		CFCursor.lockState = CursorLockMode.None;
+		CFCursor.visible = true;
+		SceneManager.LoadScene("MainMenu");
+	}
+
+	public void UnpauseGame()
+	{
+		AudioSource[] array = Object.FindObjectsOfType<AudioSource>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (array[i] != null)
+			{
+				array[i].UnPause();
+			}
+		}
+		Time.timeScale = 1f;
+		gamePaused = false;
+		if (pauseMenu != null)
+		{
+			pauseMenu.SetActive(value: false);
+		}
+		LockMouse();
 	}
 
 	public void ActivateSpoopMode()
@@ -947,11 +1919,27 @@ public class GameControllerScript : MonoBehaviour
 		}
 		if (baldiTutor != null)
 		{
-			baldiTutor.SetActive(value: false);
+			for (int i = 0; i < baldiTutor.Length; i++)
+			{
+				if (baldiTutor[i] != null)
+				{
+					baldiTutor[i].SetActive(value: false);
+				}
+			}
 		}
 		if (baldi != null)
 		{
-			baldi.SetActive(value: true);
+			for (int j = 0; j < baldi.Length; j++)
+			{
+				if (baldi[j] != null)
+				{
+					baldi[j].SetActive(value: true);
+				}
+			}
+		}
+		if (baldiScrpt != null && !baldiScrpt.gameObject.activeSelf)
+		{
+			baldiScrpt.gameObject.SetActive(value: true);
 		}
 		if (principal != null)
 		{
@@ -977,6 +1965,8 @@ public class GameControllerScript : MonoBehaviour
 		{
 			firstPrize.SetActive(value: true);
 		}
+		BaldiTikKilidiniAc();
+		BaldiTikiniZorlaAcikTut();
 		if (audioDevice != null && aud_Hang != null)
 		{
 			audioDevice.PlayOneShot(aud_Hang);
@@ -989,316 +1979,6 @@ public class GameControllerScript : MonoBehaviour
 		{
 			schoolMusic.Stop();
 		}
-		if (chaseSequenceCoroutine != null)
-		{
-			StopCoroutine(chaseSequenceCoroutine);
-		}
-		chaseSequenceCoroutine = StartCoroutine(PlayChaseIntroThenMusic());
-		if (baldi2 != null)
-		{
-			baldi2.SetActive(value: true);
-		}
-		if (baldi3 != null)
-		{
-			baldi3.SetActive(value: true);
-		}
-		if (baldi4 != null)
-		{
-			baldi4.SetActive(value: true);
-		}
-		if (baldi5 != null)
-		{
-			baldi5.SetActive(value: true);
-		}
-		if (baldi6 != null)
-		{
-			baldi6.SetActive(value: true);
-		}
-		if (baldi7 != null)
-		{
-			baldi7.SetActive(value: true);
-		}
-		if (baldi8 != null)
-		{
-			baldi8.SetActive(value: true);
-		}
-		if (baldi9 != null)
-		{
-			baldi9.SetActive(value: true);
-		}
-		if (baldi10 != null)
-		{
-			baldi10.SetActive(value: true);
-		}
-	}
-
-	private IEnumerator PlayChaseIntroThenMusic()
-	{
-		if (chaseMusic != null)
-		{
-			chaseMusic.Stop();
-		}
-		if (chaseBaslangic != null)
-		{
-			chaseBaslangic.Play();
-			while (chaseBaslangic.isPlaying)
-			{
-				yield return null;
-			}
-		}
-		StartChaseMusicAndFogSequence();
-	}
-
-	private void StartChaseMusicAndFogSequence()
-	{
-		if (chaseMusic != null && !chaseMusic.isPlaying)
-		{
-			chaseMusic.Play();
-		}
-		StartFogTransition();
-	}
-
-	private void StartFogTransition()
-	{
-		if (!fogSistemiAktif)
-		{
-			RenderSettings.fog = false;
-			return;
-		}
-		if (fogTransitionCoroutine != null)
-		{
-			StopCoroutine(fogTransitionCoroutine);
-		}
-		fogTransitionCoroutine = StartCoroutine(TransitionFogBlackToWhiteThenBurst());
-	}
-
-	private IEnumerator TransitionFogBlackToWhiteThenBurst()
-	{
-		if (!fogSistemiAktif)
-		{
-			RenderSettings.fog = false;
-			yield break;
-		}
-		RenderSettings.fog = true;
-		RenderSettings.fogColor = Color.black;
-		float elapsed = 0f;
-		float duration = Mathf.Max(0.01f, fogTransitionDuration);
-		while (elapsed < duration)
-		{
-			if (!fogSistemiAktif)
-			{
-				RenderSettings.fog = false;
-				yield break;
-			}
-			elapsed += Time.deltaTime;
-			float t = Mathf.Clamp01(elapsed / duration);
-			RenderSettings.fogColor = Color.Lerp(Color.black, Color.white, t);
-			yield return null;
-		}
-		if (!fogSistemiAktif)
-		{
-			RenderSettings.fog = false;
-			yield break;
-		}
-		RenderSettings.fogColor = Color.white;
-		chaseHizlariKaliciAktif = true;
-		if (playerCamera != null)
-		{
-			playerCamera.fieldOfView = 82f;
-		}
-		if (beyazEkran != null)
-		{
-			if (whiteFlashCoroutine != null)
-			{
-				StopCoroutine(whiteFlashCoroutine);
-			}
-			whiteFlashCoroutine = StartCoroutine(QuickWhiteScreenFlashCoroutine());
-		}
-		if (playerCamera != null)
-		{
-			if (cameraBurstCoroutine != null)
-			{
-				StopCoroutine(cameraBurstCoroutine);
-			}
-			cameraBurstCoroutine = StartCoroutine(CameraBurstAnimationCoroutine());
-		}
-	}
-
-	private IEnumerator QuickWhiteScreenFlashCoroutine()
-	{
-		beyazEkran.gameObject.SetActive(value: true);
-		Color col = beyazEkran.color;
-		col.r = 1f;
-		col.g = 1f;
-		col.b = 1f;
-		col.a = 0f;
-		beyazEkran.color = col;
-		float inTime = Mathf.Max(0.01f, beyazEkranBelirmeSuresi);
-		float outTime = Mathf.Max(0.01f, beyazEkranSonmeSuresi);
-		float t = 0f;
-		while (t < inTime)
-		{
-			t += Time.deltaTime;
-			col.a = Mathf.Clamp01(t / inTime);
-			beyazEkran.color = col;
-			yield return null;
-		}
-		col.a = 1f;
-		beyazEkran.color = col;
-		t = 0f;
-		while (t < outTime)
-		{
-			t += Time.deltaTime;
-			col.a = 1f - Mathf.Clamp01(t / outTime);
-			beyazEkran.color = col;
-			yield return null;
-		}
-		col.a = 0f;
-		beyazEkran.color = col;
-		beyazEkran.gameObject.SetActive(value: false);
-	}
-
-	private IEnumerator CameraBurstAnimationCoroutine()
-	{
-		Transform camTrans = playerCamera.transform;
-		Vector3 baseLocalPos = camTrans.localPosition;
-		Quaternion baseLocalRot = camTrans.localRotation;
-		float animDuration = Mathf.Max(0.05f, kameraAnimasyonSuresi);
-		float elapsed = 0f;
-		while (elapsed < animDuration)
-		{
-			elapsed += Time.deltaTime;
-			float num = Mathf.Clamp01(elapsed / animDuration);
-			float num2 = 1f - num;
-			float num3 = Mathf.Sin(num * MathF.PI) * kameraSarsintiGucu * 1.4f;
-			float num4 = UnityEngine.Random.Range(-1f, 1f) * kameraSarsintiGucu * num2;
-			float y = UnityEngine.Random.Range(-1f, 1f) * kameraSarsintiGucu * num2;
-			camTrans.localPosition = baseLocalPos + new Vector3(num4, y, 0f - num3);
-			float z = Mathf.Sin(num * MathF.PI * 2f) * kameraEgimDerecesi * num2;
-			float x = Mathf.Sin(num * MathF.PI) * (kameraEgimDerecesi * 0.6f) * num2;
-			camTrans.localRotation = baseLocalRot * Quaternion.Euler(x, num4 * 25f, z);
-			yield return null;
-		}
-		camTrans.localPosition = baseLocalPos;
-		camTrans.localRotation = baseLocalRot;
-	}
-
-	public void ActivateLearningGame()
-	{
-		learningActive = true;
-		UnlockMouse();
-		if (tutorBaldi != null)
-		{
-			tutorBaldi.Stop();
-		}
-		if (!spoopMode)
-		{
-			schoolMusic.Stop();
-			learnMusic.Play();
-			return;
-		}
-		if (chaseBaslangic != null)
-		{
-			chaseBaslangic.Stop();
-		}
-		if (chaseMusic != null)
-		{
-			chaseMusic.Stop();
-		}
-	}
-
-	public void DeactivateLearningGame(GameObject subject)
-	{
-		playerCamera.cullingMask = cullingMask;
-		learningActive = false;
-		if (subject != null)
-		{
-			UnityEngine.Object.Destroy(subject);
-		}
-		LockMouse();
-		if (player.stamina < 100f)
-		{
-			player.stamina = 100f;
-		}
-		if (!spoopMode)
-		{
-			schoolMusic.Play();
-			learnMusic.Stop();
-		}
-		else if (exitsReached == 0 && chaseMusic != null && !chaseMusic.isPlaying)
-		{
-			chaseMusic.Play();
-		}
-		if (notebooks == 1 && !spoopMode)
-		{
-			quarter.SetActive(value: true);
-			if (tutorBaldi != null)
-			{
-				tutorBaldi.PlayOneShot(aud_Prize);
-			}
-		}
-		else if (notebooks == 20 && mode == "story")
-		{
-			audioDevice.PlayOneShot(aud_AllNotebooks, 0.8f);
-		}
-	}
-
-	private void UpdateNotebookCount()
-	{
-		if (mode == "story")
-		{
-			notebookCount.text = notebooks + "/20 Eyemegbooks";
-		}
-		else
-		{
-			notebookCount.text = notebooks + " Eyemegbooks";
-		}
-		if (notebooks == 20 && mode == "story")
-		{
-			ActivateFinaleMode();
-		}
-	}
-
-	public void LockMouse()
-	{
-		if (!learningActive)
-		{
-			cursorController.LockCursor();
-			mouseLocked = true;
-			reticle.SetActive(value: true);
-		}
-	}
-
-	public void UnlockMouse()
-	{
-		cursorController.UnlockCursor();
-		mouseLocked = false;
-		reticle.SetActive(value: false);
-	}
-
-	public void PauseGame()
-	{
-		if (!learningActive)
-		{
-			UnlockMouse();
-			Time.timeScale = 0f;
-			gamePaused = true;
-			pauseMenu.SetActive(value: true);
-		}
-	}
-
-	public void ExitGame()
-	{
-		Time.timeScale = 1f;
-		SceneManager.LoadScene(ExitGameScene);
-	}
-
-	public void UnpauseGame()
-	{
-		Time.timeScale = 1f;
-		gamePaused = false;
-		pauseMenu.SetActive(value: false);
-		LockMouse();
 	}
 
 	private void ActivateFinaleMode()
@@ -1328,72 +2008,130 @@ public class GameControllerScript : MonoBehaviour
 		{
 			ActivateSpoopMode();
 		}
+		if (baldiScrpt == null)
+		{
+			baldiScrpt = Object.FindObjectOfType<BaldiScript>(includeInactive: true);
+		}
 		if (baldiScrpt != null)
 		{
 			baldiScrpt.GetAngry(value);
+			BaldiHiziniUygula(baldiScrpt);
+		}
+	}
+
+	public void ActivateLearningGame()
+	{
+		learningActive = true;
+		UnlockMouse();
+		if (tutorBaldi != null)
+		{
+			tutorBaldi.Stop();
+		}
+		if (!spoopMode)
+		{
+			if (schoolMusic != null)
+			{
+				schoolMusic.Stop();
+			}
+			if (learnMusic != null)
+			{
+				learnMusic.Play();
+			}
+		}
+	}
+
+	public void DeactivateLearningGame(GameObject subject)
+	{
+		if (camera != null)
+		{
+			camera.cullingMask = cullingMask;
+		}
+		learningActive = false;
+		if (subject != null)
+		{
+			Object.Destroy(subject);
+		}
+		LockMouse();
+		StaminaKapasitesiniUygula(fullDoldur: true);
+		if (!spoopMode)
+		{
+			if (schoolMusic != null)
+			{
+				schoolMusic.Play();
+			}
+			if (learnMusic != null)
+			{
+				learnMusic.Stop();
+			}
+		}
+		if ((notebooks == 1) & !spoopMode)
+		{
+			IlkDefterParasiniVer();
+			if (tutorBaldi != null && aud_Prize != null)
+			{
+				tutorBaldi.PlayOneShot(aud_Prize);
+			}
+		}
+		else if (((notebooks >= toplamDefterSayisi) & (mode == "story" || storySayaciAktif)) && audioDevice != null && aud_AllNotebooks != null)
+		{
+			audioDevice.PlayOneShot(aud_AllNotebooks, 0.8f);
 		}
 	}
 
 	private void IncreaseItemSelection()
 	{
-		itemSelected++;
-		if (itemSelected > 2)
-		{
-			itemSelected = 0;
-		}
-		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
-		UpdateItemName();
+		itemSelected = (itemSelected + 1) % 5;
+		UpdateItemSelection();
 	}
 
 	private void DecreaseItemSelection()
 	{
-		itemSelected--;
-		if (itemSelected < 0)
-		{
-			itemSelected = 2;
-		}
-		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
+		itemSelected = (itemSelected + 4) % 5;
+		UpdateItemSelection();
+	}
+
+	private void UpdateItemSelection()
+	{
+		SeciciyiSlotaTasi();
 		UpdateItemName();
 	}
 
-	public void UpdateItemSelection()
+	private void SlotDokusuAta(int slotIndex, int itemId)
 	{
-		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
-		UpdateItemName();
+		if (itemSlot != null && slotIndex >= 0 && slotIndex < itemSlot.Length && itemSlot[slotIndex] != null && itemTextures != null && itemId >= 0 && itemId < itemTextures.Length)
+		{
+			itemSlot[slotIndex].texture = itemTextures[itemId];
+		}
 	}
 
 	public void CollectItem(int item_ID)
 	{
-		if (item[0] == 0)
+		for (int i = 0; i < 5; i++)
 		{
-			item[0] = item_ID;
-			itemSlot[0].texture = itemTextures[item_ID];
+			if (item[i] == 0)
+			{
+				item[i] = item_ID;
+				SlotDokusuAta(i, item_ID);
+				UpdateItemName();
+				return;
+			}
 		}
-		else if (item[1] == 0)
-		{
-			item[1] = item_ID;
-			itemSlot[1].texture = itemTextures[item_ID];
-		}
-		else if (item[2] == 0)
-		{
-			item[2] = item_ID;
-			itemSlot[2].texture = itemTextures[item_ID];
-		}
-		else
-		{
-			item[itemSelected] = item_ID;
-			itemSlot[itemSelected].texture = itemTextures[item_ID];
-		}
+		item[itemSelected] = item_ID;
+		SlotDokusuAta(itemSelected, item_ID);
 		UpdateItemName();
 	}
 
-	public void UseItem()
+	private void UseItem()
 	{
-		if (item[itemSelected] == 0)
+		if (player == null || playerTransform == null)
 		{
 			return;
 		}
-		RaycastHit hitInfo;
+		Camera camera = ((this.camera != null) ? this.camera : Camera.main);
+		if (camera == null || item[itemSelected] == 0)
+		{
+			return;
+		}
 		if (item[itemSelected] == 1)
 		{
 			player.stamina = player.maxStamina * 2f;
@@ -1401,87 +2139,129 @@ public class GameControllerScript : MonoBehaviour
 		}
 		else if (item[itemSelected] == 2)
 		{
-			if (Physics.Raycast(playerCamera.ScreenPointToRay(new Vector3((float)Screen.width / 2f, (float)Screen.height / 2f, 0f)), out hitInfo) && hitInfo.collider.CompareTag("SwingingDoor") && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
+			if (Physics.Raycast(camera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && hitInfo.collider.tag == "SwingingDoor" && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= etkilesimMesafesi)
 			{
-				hitInfo.collider.gameObject.GetComponent<SwingingDoorScript>().LockDoor(15f);
-				ResetItem();
+				SwingingDoorScript component = hitInfo.collider.gameObject.GetComponent<SwingingDoorScript>();
+				if (component != null)
+				{
+					component.LockDoor(15f);
+					ResetItem();
+				}
 			}
 		}
 		else if (item[itemSelected] == 3)
 		{
-			if (Physics.Raycast(playerCamera.ScreenPointToRay(new Vector3((float)Screen.width / 2f, (float)Screen.height / 2f, 0f)), out hitInfo) && hitInfo.collider.CompareTag("Door") && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
+			if (Physics.Raycast(camera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo2) && hitInfo2.collider.tag == "Door" && Vector3.Distance(playerTransform.position, hitInfo2.transform.position) <= etkilesimMesafesi)
 			{
-				DoorScript component = hitInfo.collider.gameObject.GetComponent<DoorScript>();
-				if (component.DoorLocked)
+				DoorScript component2 = hitInfo2.collider.gameObject.GetComponent<DoorScript>();
+				if (component2 != null && component2.DoorLocked)
 				{
-					component.UnlockDoor();
-					component.OpenDoor();
+					component2.UnlockDoor();
+					component2.OpenDoor();
 					ResetItem();
 				}
 			}
 		}
 		else if (item[itemSelected] == 4)
 		{
-			UnityEngine.Object.Instantiate(bsodaSpray, playerTransform.position, cameraTransform.rotation);
+			if (bsodaSpray != null && cameraTransform != null)
+			{
+				Object.Instantiate(bsodaSpray, playerTransform.position, cameraTransform.rotation);
+			}
 			ResetItem();
 			player.ResetGuilt("drink", 1f);
-			audioDevice.PlayOneShot(aud_Soda);
+			if (audioDevice != null && aud_Soda != null)
+			{
+				audioDevice.PlayOneShot(aud_Soda);
+			}
 		}
 		else if (item[itemSelected] == 5)
 		{
-			if (Physics.Raycast(playerCamera.ScreenPointToRay(new Vector3((float)Screen.width / 2f, (float)Screen.height / 2f, 0f)), out hitInfo))
+			if (!Physics.Raycast(camera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo3))
 			{
-				if (hitInfo.collider.name == "BSODAMachine" && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
+				return;
+			}
+			if (hitInfo3.collider.name == "BSODAMachine" && Vector3.Distance(playerTransform.position, hitInfo3.transform.position) <= etkilesimMesafesi)
+			{
+				ResetItem();
+				CollectItem(4);
+			}
+			else if (hitInfo3.collider.name == "ZestyMachine" && Vector3.Distance(playerTransform.position, hitInfo3.transform.position) <= etkilesimMesafesi)
+			{
+				ResetItem();
+				CollectItem(1);
+			}
+			else if (hitInfo3.collider.name == "PayPhone" && Vector3.Distance(playerTransform.position, hitInfo3.transform.position) <= etkilesimMesafesi)
+			{
+				TapePlayerScript component3 = hitInfo3.collider.gameObject.GetComponent<TapePlayerScript>();
+				if (component3 != null)
 				{
-					ResetItem();
-					CollectItem(4);
-				}
-				else if (hitInfo.collider.name == "ZestyMachine" && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
-				{
-					ResetItem();
-					CollectItem(1);
-				}
-				else if (hitInfo.collider.name == "PayPhone" && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
-				{
-					hitInfo.collider.gameObject.GetComponent<TapePlayerScript>().Play();
+					component3.Play();
 					ResetItem();
 				}
 			}
 		}
 		else if (item[itemSelected] == 6)
 		{
-			if (Physics.Raycast(playerCamera.ScreenPointToRay(new Vector3((float)Screen.width / 2f, (float)Screen.height / 2f, 0f)), out hitInfo) && hitInfo.collider.name == "TapePlayer" && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
+			if (Physics.Raycast(camera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo4) && hitInfo4.collider.name == "TapePlayer" && Vector3.Distance(playerTransform.position, hitInfo4.transform.position) <= etkilesimMesafesi)
 			{
-				hitInfo.collider.gameObject.GetComponent<TapePlayerScript>().Play();
-				ResetItem();
+				TapePlayerScript component4 = hitInfo4.collider.gameObject.GetComponent<TapePlayerScript>();
+				if (component4 != null)
+				{
+					component4.Play();
+					ResetItem();
+				}
 			}
 		}
 		else if (item[itemSelected] == 7)
 		{
-			UnityEngine.Object.Instantiate(alarmClock, playerTransform.position, cameraTransform.rotation).GetComponent<AlarmClockScript>().baldi = baldiScrpt;
-			ResetItem();
+			if (alarmClock != null && cameraTransform != null)
+			{
+				GameObject gameObject = Object.Instantiate(alarmClock, playerTransform.position, cameraTransform.rotation);
+				AlarmClockScript alarmClockScript = ((gameObject != null) ? gameObject.GetComponent<AlarmClockScript>() : null);
+				if (alarmClockScript != null && baldiScrpt != null)
+				{
+					alarmClockScript.baldi = baldiScrpt;
+				}
+				ResetItem();
+			}
 		}
 		else if (item[itemSelected] == 8)
 		{
-			if (Physics.Raycast(playerCamera.ScreenPointToRay(new Vector3((float)Screen.width / 2f, (float)Screen.height / 2f, 0f)), out hitInfo) && hitInfo.collider.CompareTag("Door") && Vector3.Distance(playerTransform.position, hitInfo.transform.position) <= 10f)
+			if (!Physics.Raycast(camera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo5) || !(hitInfo5.collider.tag == "Door") || !(Vector3.Distance(playerTransform.position, hitInfo5.transform.position) <= etkilesimMesafesi))
 			{
-				hitInfo.collider.gameObject.GetComponent<DoorScript>().SilenceDoor();
+				return;
+			}
+			DoorScript component5 = hitInfo5.collider.gameObject.GetComponent<DoorScript>();
+			if (component5 != null)
+			{
+				component5.SilenceDoor();
 				ResetItem();
-				audioDevice.PlayOneShot(aud_Spray);
+				if (audioDevice != null && aud_Spray != null)
+				{
+					audioDevice.PlayOneShot(aud_Spray);
+				}
 			}
 		}
 		else if (item[itemSelected] == 9)
 		{
-			Ray ray = playerCamera.ScreenPointToRay(new Vector3((float)Screen.width / 2f, (float)Screen.height / 2f, 0f));
+			Ray ray = camera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f));
+			RaycastHit hitInfo6;
 			if (player.jumpRope)
 			{
 				player.DeactivateJumpRope();
-				playtimeScript.Disappoint();
+				if (playtimeScript != null)
+				{
+					playtimeScript.Disappoint();
+				}
 				ResetItem();
 			}
-			else if (Physics.Raycast(ray, out hitInfo) && hitInfo.collider.name == "1st Prize")
+			else if (Physics.Raycast(ray, out hitInfo6) && hitInfo6.collider.name == "1st Prize")
 			{
-				firstPrizeScript.GoCrazy();
+				if (firstPrizeScript != null)
+				{
+					firstPrizeScript.GoCrazy();
+				}
 				ResetItem();
 			}
 		}
@@ -1491,163 +2271,165 @@ public class GameControllerScript : MonoBehaviour
 			StartCoroutine(BootAnimation());
 			ResetItem();
 		}
-		else if (item[itemSelected] == 11)
-		{
-			StartCoroutine(Teleporter());
-			ResetItem();
-		}
 	}
 
 	private IEnumerator BootAnimation()
 	{
-		float time = 15f;
-		float height = 375f;
-		boots.gameObject.SetActive(value: true);
-		Vector3 localPosition;
-		while (height > -375f)
+		if (!(boots == null))
 		{
-			height -= 375f * Time.deltaTime;
-			time -= Time.deltaTime;
-			localPosition = boots.localPosition;
-			localPosition.y = height;
-			boots.localPosition = localPosition;
-			yield return null;
-		}
-		localPosition = boots.localPosition;
-		localPosition.y = -375f;
-		boots.localPosition = localPosition;
-		boots.gameObject.SetActive(value: false);
-		while (time > 0f)
-		{
-			time -= Time.deltaTime;
-			yield return null;
-		}
-		boots.gameObject.SetActive(value: true);
-		while (height < 375f)
-		{
-			height += 375f * Time.deltaTime;
-			localPosition = boots.localPosition;
-			localPosition.y = height;
-			boots.localPosition = localPosition;
-			yield return null;
-		}
-		localPosition = boots.localPosition;
-		localPosition.y = 375f;
-		boots.localPosition = localPosition;
-		boots.gameObject.SetActive(value: false);
-	}
-
-	private IEnumerator Teleporter()
-	{
-		playerCharacter.enabled = false;
-		playerCollider.enabled = false;
-		int teleports = UnityEngine.Random.Range(12, 16);
-		int teleportCount = 0;
-		float baseTime = 0.2f;
-		float currentTime = baseTime;
-		float increaseFactor = 1.1f;
-		while (teleportCount < teleports)
-		{
-			currentTime -= Time.deltaTime;
-			if (currentTime < 0f)
+			float time = 15f;
+			float height = 375f;
+			boots.gameObject.SetActive(value: true);
+			while (height > -375f && boots != null)
 			{
-				Teleport();
-				teleportCount++;
-				baseTime *= increaseFactor;
-				currentTime = baseTime;
+				height -= 375f * Time.deltaTime;
+				time -= Time.deltaTime;
+				boots.localPosition = new Vector3(boots.localPosition.x, height, boots.localPosition.z);
+				yield return null;
 			}
-			player.height = (flipped ? 6f : 4f);
-			yield return null;
+			if (boots != null)
+			{
+				boots.localPosition = new Vector3(boots.localPosition.x, -375f, boots.localPosition.z);
+				boots.gameObject.SetActive(value: false);
+			}
+			while (time > 0f)
+			{
+				time -= Time.deltaTime;
+				yield return null;
+			}
+			if (boots != null)
+			{
+				boots.gameObject.SetActive(value: true);
+			}
+			while (height < 375f && boots != null)
+			{
+				height += 375f * Time.deltaTime;
+				boots.localPosition = new Vector3(boots.localPosition.x, height, boots.localPosition.z);
+				yield return null;
+			}
+			if (boots != null)
+			{
+				boots.localPosition = new Vector3(boots.localPosition.x, 375f, boots.localPosition.z);
+				boots.gameObject.SetActive(value: false);
+			}
 		}
-		playerCharacter.enabled = true;
-		playerCollider.enabled = true;
-	}
-
-	private void Teleport()
-	{
-		AILocationSelector.GetNewTarget();
-		player.transform.position = AILocationSelector.transform.position + Vector3.up * player.height;
-		audioDevice.PlayOneShot(aud_Teleport);
 	}
 
 	private void ResetItem()
 	{
 		item[itemSelected] = 0;
-		itemSlot[itemSelected].texture = itemTextures[0];
+		SlotDokusuAta(itemSelected, 0);
 		UpdateItemName();
 	}
 
 	public void LoseItem(int id)
 	{
-		item[id] = 0;
-		itemSlot[id].texture = itemTextures[0];
-		UpdateItemName();
+		if (item != null && id >= 0 && id < item.Length)
+		{
+			item[id] = 0;
+			SlotDokusuAta(id, 0);
+			UpdateItemName();
+		}
 	}
 
 	private void UpdateItemName()
 	{
-		itemText.text = itemNames[item[itemSelected]];
+		if (!(itemText == null) && itemNames != null && item != null)
+		{
+			int num = Mathf.Clamp(itemSelected, 0, item.Length - 1);
+			int num2 = Mathf.Clamp(item[num], 0, itemNames.Length - 1);
+			itemText.text = itemNames[num2];
+		}
 	}
 
 	public void ExitReached()
 	{
 		exitsReached++;
-		if (exitsReached == 1)
+		if (audioDevice != null && aud_Switch != null)
 		{
-			if (chaseSequenceCoroutine != null)
+			audioDevice.PlayOneShot(aud_Switch, 0.8f);
+			audioDevice.Play();
+		}
+		if (exitsReached >= 1)
+		{
+			HudTikTikDurdurVeSifirla();
+			if (!finalSinirAktif)
 			{
-				StopCoroutine(chaseSequenceCoroutine);
+				TumDefterlerToplandi();
 			}
-			if (chaseBaslangic != null)
+		}
+		if (!hasSlowedDown)
+		{
+			StartCoroutine(Anger());
+		}
+		if (exitsReached >= hedefCikisSayisi)
+		{
+			Time.timeScale = 1f;
+			CFCursor.lockState = CursorLockMode.None;
+			CFCursor.visible = true;
+			string text = ((!string.IsNullOrWhiteSpace(win)) ? win.Trim() : oyunBittiSahneAdi);
+			if (!string.IsNullOrEmpty(text))
 			{
-				chaseBaslangic.Stop();
+				SceneManager.LoadScene(text);
 			}
+		}
+	}
+
+	public void DespawnCrafters()
+	{
+		if (crafters != null)
+		{
+			crafters.SetActive(value: false);
+		}
+	}
+
+	private IEnumerator Anger()
+	{
+		hasSlowedDown = true;
+		float targetPitch = 1f;
+		RenderSettings.fog = true;
+		if (baldiAnimator != null)
+		{
+			baldiAnimator.enabled = false;
+		}
+		if (baldiScrpt != null)
+		{
+			baldiScrpt.speed = (baldiHizKilidiAktif ? Mathf.Max(baldiScrpt.angrySpeed, hedefBaldiHizi) : baldiScrpt.angrySpeed);
+		}
+		if (camera != null)
+		{
+			camera.fieldOfView = 90f;
+		}
+		if (baldiSpriteRenderer != null && chaserSprite != null)
+		{
+			baldiSpriteRenderer.sprite = chaserSprite;
+		}
+		for (int i = 0; i < 356; i++)
+		{
 			if (chaseMusic != null)
 			{
-				chaseMusic.loop = false;
-				chaseMusic.Stop();
+				chaseMusic.pitch = targetPitch;
 			}
-			if (fogTransitionCoroutine != null)
-			{
-				StopCoroutine(fogTransitionCoroutine);
-			}
-			if (exitFogTransitionCoroutine != null)
-			{
-				StopCoroutine(exitFogTransitionCoroutine);
-			}
-			RenderSettings.fog = fogSistemiAktif;
-			RenderSettings.ambientLight = Color.white;
-			RenderSettings.fogColor = Color.black;
-			audioDevice.PlayOneShot(aud_Switch, 0.8f);
-			audioDevice.clip = aud_MachineQuiet;
-			audioDevice.loop = true;
-			audioDevice.Play();
-		}
-		else if (exitsReached == 2)
-		{
-			audioDevice.volume = 0.8f;
-			audioDevice.clip = aud_MachineStart;
-			audioDevice.loop = true;
-			audioDevice.Play();
-		}
-		else if (exitsReached == 3)
-		{
-			audioDevice.clip = aud_MachineRev;
-			audioDevice.loop = false;
-			audioDevice.Play();
+			targetPitch -= 0.0025f;
+			yield return new WaitForSeconds(0.01f);
 		}
 	}
 
 	public void Fliparoo()
 	{
-		flipped = true;
-		player.height = 6f;
-		player.fliparoo = 180f;
-		player.flipaturn = -1f;
-		CameraScript component = playerCamera.GetComponent<CameraScript>();
-		if (component != null)
+		if (player != null)
 		{
-			component.offset = new Vector3(0f, -1f, 0f);
+			player.height = 6f;
+			player.fliparoo = 180f;
+			player.flipaturn = -1f;
+		}
+		if (Camera.main != null)
+		{
+			CameraScript component = Camera.main.GetComponent<CameraScript>();
+			if (component != null)
+			{
+				component.offset = new Vector3(0f, -1f, 0f);
+			}
 		}
 	}
 }

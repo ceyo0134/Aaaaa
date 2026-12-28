@@ -16,7 +16,7 @@ namespace TMPro.Examples
 
 		private void Start()
 		{
-			m_Transform = transform;
+			m_Transform = base.transform;
 			float num = 0f;
 			float num2 = (Camera.main.orthographicSize = Screen.height / 2);
 			float num4 = num2;

@@ -26,7 +26,7 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			if (enabled)
+			if (base.enabled)
 			{
 				m_camera = Camera.main;
 				GameObject gameObject = new GameObject("Frame Counter");

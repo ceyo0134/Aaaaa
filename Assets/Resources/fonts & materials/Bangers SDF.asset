@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bangers SDF
   m_EditorClassIdentifier:
   hashCode: 2134875903
-  material: {fileID: 2100000, guid: 385b139b9c8ce5042a025d1733b08238, type: 2}
+  material: {fileID: 2100000, guid: f9c8e0fe7fc6ccf44a7824c32b78ec26, type: 2}
   materialHashCode: -2079879681
   m_Version: 1.1.0
   m_SourceFontFileGUID: 5dd49b3eacc540408c98eee0de38e0f1
@@ -1868,7 +1868,7 @@ MonoBehaviour:
     m_GlyphIndex: 0
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 2800000, guid: 1fe05d3dd29f9ba4eb2b1d336ff1a181, type: 3}
+  - {fileID: 2800000, guid: 5ea5a5cd6c83b7346b454520b7114a52, type: 3}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 0
   m_ClearDynamicDataOnBuild: 0
@@ -1896,7 +1896,7 @@ MonoBehaviour:
     Padding: 10
     AtlasWidth: 1024
     AtlasHeight: 1024
-  atlas: {fileID: 2800000, guid: 1fe05d3dd29f9ba4eb2b1d336ff1a181, type: 3}
+  atlas: {fileID: 2800000, guid: 5ea5a5cd6c83b7346b454520b7114a52, type: 3}
   m_AtlasWidth: 1024
   m_AtlasHeight: 1024
   m_AtlasPadding: 10

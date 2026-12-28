@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: 64ae03f3544e48640a2278e1a5cb1e94
-timeCreated: 1798488314
+guid: 1b15cb7d389bf9e4e8eb319c45141803
+timeCreated: 1798504373
 licenseType: Free
 TextureImporter:
   serializedVersion: 13
@@ -29,7 +29,7 @@ TextureImporter:
   vTOnly: 0
   ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
-  generateCubemap: 5
+  generateCubemap: 6
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 24

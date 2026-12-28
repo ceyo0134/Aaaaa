@@ -29,7 +29,7 @@ public class SweepScript : MonoBehaviour
 	{
 		agent = GetComponent<NavMeshAgent>();
 		audioDevice = GetComponent<AudioSource>();
-		origin = transform.position;
+		origin = base.transform.position;
 		waitTime = Random.Range(120f, 180f);
 	}
 

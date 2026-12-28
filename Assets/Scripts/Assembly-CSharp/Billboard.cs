@@ -11,6 +11,6 @@ public class Billboard : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		transform.LookAt(transform.position + m_Camera.transform.rotation * Vector3.forward);
+		base.transform.LookAt(base.transform.position + m_Camera.transform.rotation * Vector3.forward);
 	}
 }

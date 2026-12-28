@@ -7,56 +7,44 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scene/Warning.unity
-    guid: 99286f9a2d8c89d4c95c87787dfa573b
+    guid: 7db013525ed55a9429e8c22bf8a98cf6
   - enabled: 1
     path: Assets/Scene/MainMenu.unity
-    guid: 9c831aa655a131a469981a009dcdeced
+    guid: 93c961025e35ea34889e95db90ba574f
   - enabled: 1
     path: Assets/Scene/School.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
+    path: Assets/Scene/BUNU YAPMIŞ OLAMAM.unity
+    guid: 366da56b61f28fd3444dc91e1f3fe961
+  - enabled: 1
+    path: Assets/Scene/G(OLD) Modu.unity
+    guid: cf0cdc34958221ae520fe3f2e33e18f9
+  - enabled: 1
+    path: Assets/Scene/BUNUN TADINA BAKMA!.unity
+    guid: 376839d903129c9127f57bcb9e3dd179
+  - enabled: 1
+    path: Assets/Scene/SAVEKLL Modu.unity
+    guid: cca4960da0a4db9af988af59fcfd35f9
+  - enabled: 1
+    path: Assets/Scene/ŞİŞMAN HADAM!.unity
+    guid: 7245ad182c76ef49ef7c4291d0ff2e0d
+  - enabled: 1
+    path: Assets/Scene/BELAMIZI VERSİN!.unity
+    guid: 609030bb93505848b316ff6ca9c27f0d
+  - enabled: 1
+    path: Assets/Scene/ISO Modu.unity
+    guid: 824688b847c6d65a13349720235d7780
+  - enabled: 1
+    path: Assets/Scene/BTBL.unity
+    guid: 299634596c8dca6d1da1457362ba8d50
+  - enabled: 1
+    path: Assets/Scene/Geliyorum....unity
+    guid: 9eed986fe805266865e07a386dd3ce73
+  - enabled: 1
     path: Assets/Scene/GameOver.unity
-    guid: 1f12f65b987cbf945b5f06770e3f356d
+    guid: 32fb0efa075bb7d4da5fcb605d5e3688
   - enabled: 1
     path: Assets/Scene/Results.unity
-    guid: a223901c79e706240946e8764f16deba
-  - enabled: 1
-    path: Assets/Scene/Secret.unity
-    guid: 199952e1d2a1454499a573c688a4f22b
-  - enabled: 1
-    path: Assets/Scene/TestRoom.unity
-    guid: 27f05d9c4fd3c1e48b90e90d211f96b5
-  - enabled: 1
-    path: Assets/Scene/TUE AND TUA.unity
-    guid: a9a90078af9952f8a22861d5f82e01ed
-  - enabled: 1
-    path: Assets/Scene/TEMU EYM.unity
-    guid: 5286efc404e057e18f2537d5f8d9ce8d
-  - enabled: 1
-    path: Assets/Scene/BENKELIMADAMIM.unity
-    guid: 1592a4cee31252f8b824247b206fd8ba
-  - enabled: 1
-    path: Assets/Scene/TUD.unity
-    guid: 0ae636242ee753e2840317736b553bc0
-  - enabled: 1
-    path: Assets/Scene/Zom Zom.unity
-    guid: 7bdaa2c136ee53d9b33e254344416c18
-  - enabled: 1
-    path: Assets/Scene/Ne bilem olm.unity
-    guid: 95a779385d3159968ff2b191dbe28fcb
-  - enabled: 1
-    path: Assets/Scene/BBM.unity
-    guid: ca78a1c1c6e259ad8224ed8a9d567087
-  - enabled: 1
-    path: Assets/Scene/BebeAIA.unity
-    guid: b316079b0d5d5f5e90066e2f770079ec
-  - enabled: 1
-    path: Assets/Scene/KSE.unity
-    guid: 666021dd858950afacdc65bce61116a5
-  - enabled: 1
-    path: Assets/Scene/AIA.unity
-    guid: 459b9e1ba3ab5fa29505d30f501c513b
-  - enabled: 1
-    path: Assets/Scene/BELALILAR.unity
-    guid: afd54652c66b56c7b7bed04bf5bcdae7
+    guid: 37c677fc1fd01a97ababe12b7e3a16c2
   m_configObjects: {}

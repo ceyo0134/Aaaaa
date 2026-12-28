@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ControlFreak2;
 using UnityEngine;
 
 public class InputManager : Singleton<InputManager>
@@ -29,11 +30,11 @@ public class InputManager : Singleton<InputManager>
 	{
 		if (Singleton<InputManager>.Instance != null && Singleton<InputManager>.Instance != this)
 		{
-			Object.Destroy(gameObject);
+			Object.Destroy(base.gameObject);
 			return;
 		}
 		base.Awake();
-		Object.DontDestroyOnLoad(gameObject);
+		Object.DontDestroyOnLoad(base.gameObject);
 		Load();
 	}
 
@@ -76,7 +77,7 @@ public class InputManager : Singleton<InputManager>
 	{
 		if (!simulatedKeys.TryGetValue(key, out var value))
 		{
-			value = default;
+			value = default(SimulatedKeyState);
 		}
 		value.currentFrame = true;
 		simulatedKeys[key] = value;
@@ -88,7 +89,7 @@ public class InputManager : Singleton<InputManager>
 		{
 			return true;
 		}
-		return ControlFreak2.CF2Input.GetKey(key);
+		return CF2Input.GetKey(key);
 	}
 
 	public bool GetActionKey(InputAction action)
@@ -153,7 +154,7 @@ public class InputManager : Singleton<InputManager>
 	{
 		if (!KeyboardMapping.TryGetValue(action, out var value))
 		{
-			value = default;
+			value = default(InputBinding);
 		}
 		if (newKey != KeyCode.None)
 		{

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using ControlFreak2;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -116,7 +117,7 @@ public class MathGameScript : MonoBehaviour
 		{
 			baldiFeed.SetBool("talking", value: true);
 		}
-		if ((ControlFreak2.CF2Input.GetKeyDown("return") || ControlFreak2.CF2Input.GetKeyDown("enter")) & questionInProgress)
+		if ((CF2Input.GetKeyDown("return") || CF2Input.GetKeyDown("enter")) & questionInProgress)
 		{
 			questionInProgress = false;
 			CheckAnswer();
@@ -334,12 +335,12 @@ public class MathGameScript : MonoBehaviour
 		{
 			baldiScript.GetAngry(-1f);
 		}
-		gc.DeactivateLearningGame(gameObject);
+		gc.DeactivateLearningGame(base.gameObject);
 	}
 
 	public void ButtonPress(int value)
 	{
-		if ((value >= 0) & (value <= 9))
+		if (value >= 0 && value <= 9)
 		{
 			playerAnswer.text += value;
 		}

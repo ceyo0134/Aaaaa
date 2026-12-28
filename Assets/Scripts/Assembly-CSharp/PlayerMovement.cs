@@ -1,3 +1,4 @@
+using ControlFreak2;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -35,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
 
 	private void Update()
 	{
-		running = ControlFreak2.CF2Input.GetButton("Run");
+		running = CF2Input.GetButton("Run");
 		MouseMove();
 		PlayerMove();
 		StaminaUpdate();
@@ -43,9 +44,9 @@ public class PlayerMovement : MonoBehaviour
 
 	private void MouseMove()
 	{
-		Quaternion rotation = transform.rotation;
-		rotation.eulerAngles += new Vector3(0f, ControlFreak2.CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime * Time.timeScale, 0f);
-		transform.rotation = rotation;
+		Quaternion rotation = base.transform.rotation;
+		rotation.eulerAngles += new Vector3(0f, CF2Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime * Time.timeScale, 0f);
+		base.transform.rotation = rotation;
 	}
 
 	private void PlayerMove()
@@ -55,8 +56,8 @@ public class PlayerMovement : MonoBehaviour
 		{
 			num = runSpeed;
 		}
-		Vector3 vector = transform.right * ControlFreak2.CF2Input.GetAxis("Strafe");
-		Vector3 vector2 = transform.forward * ControlFreak2.CF2Input.GetAxis("Forward");
+		Vector3 vector = base.transform.right * CF2Input.GetAxis("Strafe");
+		Vector3 vector2 = base.transform.forward * CF2Input.GetAxis("Forward");
 		sensitivity = Mathf.Clamp((vector + vector2).magnitude, 0f, 1f);
 		cc.Move((vector + vector2).normalized * num * sensitivity * Time.deltaTime);
 	}

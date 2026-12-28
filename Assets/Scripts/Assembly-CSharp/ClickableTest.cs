@@ -1,3 +1,4 @@
+using ControlFreak2;
 using UnityEngine;
 
 public class ClickableTest : MonoBehaviour
@@ -19,10 +20,10 @@ public class ClickableTest : MonoBehaviour
 
 	private void Update()
 	{
-		if (ControlFreak2.CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(ControlFreak2.CF2Input.mousePosition), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, transform.position) < 10f)))
+		if (CF2Input.GetMouseButtonDown(0) && Physics.Raycast(Camera.main.ScreenPointToRay(CF2Input.mousePosition), out var hitInfo) && ((hitInfo.transform.tag == "Notebook") & (Vector3.Distance(player.position, base.transform.position) < 10f)))
 		{
 			test.PlayOneShot(testHit);
-			gameObject.SetActive(value: false);
+			base.gameObject.SetActive(value: false);
 		}
 	}
 }

@@ -20,9 +20,9 @@ namespace TMPro.Examples
 			{
 				if (SpawnType == 0)
 				{
-					GameObject gameObject = new GameObject();
-					gameObject.transform.position = new Vector3(0f, 0f, 0f);
-					TextMeshPro textMeshPro = gameObject.AddComponent<TextMeshPro>();
+					GameObject obj = new GameObject();
+					obj.transform.position = new Vector3(0f, 0f, 0f);
+					TextMeshPro textMeshPro = obj.AddComponent<TextMeshPro>();
 					textMeshPro.alignment = TextAlignmentOptions.Center;
 					textMeshPro.fontSize = 96f;
 					textMeshPro.text = "@";
@@ -30,9 +30,9 @@ namespace TMPro.Examples
 				}
 				else
 				{
-					GameObject gameObject2 = new GameObject();
-					gameObject2.transform.position = new Vector3(0f, 0f, 0f);
-					TextMesh textMesh = gameObject2.AddComponent<TextMesh>();
+					GameObject obj2 = new GameObject();
+					obj2.transform.position = new Vector3(0f, 0f, 0f);
+					TextMesh textMesh = obj2.AddComponent<TextMesh>();
 					textMesh.GetComponent<Renderer>().sharedMaterial = TheFont.material;
 					textMesh.font = TheFont;
 					textMesh.anchor = TextAnchor.MiddleCenter;

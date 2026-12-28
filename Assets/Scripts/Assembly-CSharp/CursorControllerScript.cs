@@ -1,16 +1,17 @@
+using ControlFreak2;
 using UnityEngine;
 
 public class CursorControllerScript : MonoBehaviour
 {
 	public void LockCursor()
 	{
-		ControlFreak2.CFCursor.lockState = CursorLockMode.Locked;
-		ControlFreak2.CFCursor.visible = false;
+		CFCursor.lockState = CursorLockMode.Locked;
+		CFCursor.visible = false;
 	}
 
 	public void UnlockCursor()
 	{
-		ControlFreak2.CFCursor.lockState = CursorLockMode.None;
-		ControlFreak2.CFCursor.visible = true;
+		CFCursor.lockState = CursorLockMode.None;
+		CFCursor.visible = true;
 	}
 }

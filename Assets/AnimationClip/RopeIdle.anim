@@ -21,7 +21,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 21300000, guid: 04be53027eb939642aa81dd7e68dbcff, type: 2}
+      value: {fileID: 21300000, guid: ba2b6de6799a1d9448efffa18634cfc0, type: 2}
     attribute: script_0x7822D856_UsmorHH
     path:
     classID: 114
@@ -44,7 +44,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 21300000, guid: 04be53027eb939642aa81dd7e68dbcff, type: 2}
+    - {fileID: 21300000, guid: ba2b6de6799a1d9448efffa18634cfc0, type: 2}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

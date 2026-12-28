@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DropCap Numbers
   m_EditorClassIdentifier:
   hashCode: 874831499
-  material: {fileID: 2100000, guid: 7b562a2218162f84e81c6b59f0cf92a8, type: 2}
+  material: {fileID: 2100000, guid: 17b907951de3fd644a980704d696081a, type: 2}
   materialHashCode: 0
   m_Version: 1.1.0
   m_FaceInfo:
@@ -38,7 +38,7 @@ MonoBehaviour:
     m_StrikethroughOffset: 0
     m_StrikethroughThickness: 0
     m_TabWidth: 0
-  spriteSheet: {fileID: 2800000, guid: 7c1e77669b5367f4cb526e1ab7c17621, type: 3}
+  spriteSheet: {fileID: 2800000, guid: 1639eeb6693851f4ba407ae2310ce0e3, type: 3}
   m_SpriteCharacterTable:
   - m_ElementType: 2
     m_Unicode: 65534

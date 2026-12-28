@@ -86,8 +86,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: fe64803751ba88845b632c2fb462601c, type: 2}
-  m_LightingSettings: {fileID: 850595691, guid: 8855d028dcaf471408a336258866eaa3, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 8933643f5dcb08a488d21bbca60d9ed0, type: 2}
+  m_LightingSettings: {fileID: 850595691, guid: 50ec2f2f5f5b0d348ba2049f4da5365f, type: 2}
 --- !u!196 &16
 NavMeshSettings:
   serializedVersion: 2
@@ -323,7 +323,7 @@ AudioSource:
   m_GameObject: {fileID: 6}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 512a9ec27b89cfb4fae2371da5e27728, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 717acf15906f28843ad9a66f0137b234, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -584,8 +584,8 @@ MonoBehaviour:
       m_Calls: []
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 42f64f5daef729f46bd94c00cc6211b9, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: c09672d7dfa0f754abbe463488dc5cc6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 29590d148c9f23045a899844fc010042, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 0fd1de434bb1cf547ad6741ac4dc9f5e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -721,12 +721,12 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   images:
-  - {fileID: 21300000, guid: 5b94283a16feae04c8477673cd7e418b, type: 2}
-  - {fileID: 21300000, guid: b1874347c263e9d42b59271338128674, type: 2}
-  - {fileID: 21300000, guid: 39b092382d962ee44825ad0d96af89d8, type: 2}
-  - {fileID: 21300000, guid: 54fef420c0248054f864d2eae21a74ea, type: 2}
-  - {fileID: 21300000, guid: f1578844789f2e94db7bb241d88020d6, type: 2}
-  rare: {fileID: 21300000, guid: 641a31212d0005d4daeaba08422b8202, type: 2}
+  - {fileID: 21300000, guid: 324cd1f4844a77a46a048c545b364f1d, type: 2}
+  - {fileID: 21300000, guid: e066a923f5c39bc44bf5c82efe7595ac, type: 2}
+  - {fileID: 21300000, guid: 50ad608eacf0b5b468092e119ca65817, type: 2}
+  - {fileID: 21300000, guid: 99ed96d2de6e9234eaf0c6bc3eccecdb, type: 2}
+  - {fileID: 21300000, guid: 629ffcd1bb423f8498f686e0481630c7, type: 2}
+  rare: {fileID: 21300000, guid: e5d42983d379da541af31c2fc761fe10, type: 2}
   LoadScene: MainMenu
 --- !u!114 &32
 MonoBehaviour:
@@ -748,7 +748,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5b94283a16feae04c8477673cd7e418b, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 324cd1f4844a77a46a048c545b364f1d, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

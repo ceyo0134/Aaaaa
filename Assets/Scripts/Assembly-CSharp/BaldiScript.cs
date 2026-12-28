@@ -1,41 +1,55 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class BaldiScript : MonoBehaviour
 {
-	[Header("Chase Başlangıç ve Müzik")]
-	public AudioSource chaseAudioSource;
-
-	public AudioClip chaseIntroMusic;
-
-	public AudioClip chaseLoopMusic;
-
-	[Tooltip("Başlangıç müziği çalarken Baldi'nin hızı")]
-	public float baslangicHizi = 5f;
-
-	[Tooltip("Chase music başladığında Baldi'nin çıkacağı normal hız")]
-	public float normalHiz = 12f;
-
-	[Header("Doğrudan Takip ve Animasyon")]
-	public bool direktOyuncuyaGel = true;
-
-	public bool kesintisizAnimasyon = true;
-
-	public float animasyonHizi = 1f;
-
-	public string hareketBoolParametresi = "";
-
-	public bool cetvelSesiCal = true;
-
-	public float cetvelSesiAraligi = 0.8f;
-
-	public bool cetvelAnimasyonuTetikle;
-
 	public bool db;
 
 	public float baseTime;
 
-	public float speed = 12f;
+	[Header("Hız Ayarı")]
+	[Tooltip("Baldi speed ayarı: Inspector'da ne yazıyorsa oyun içinde aynen korunur.")]
+	public float baldiSpeedAyari = 150f;
+
+	[Header("Koşarken Hıza Bağlı Ses")]
+	[Tooltip("Baldi koşarken/hareket ederken hıza bağlı sürekli çalacak AudioClip.")]
+	public AudioClip kosarkenSesKlibi;
+
+	[Range(0f, 1f)]
+	public float kosarkenSesSeviyesi = 0.8f;
+
+	[Tooltip("Hız 100 civarındayken baz ses aralığı (saniye).")]
+	public float kosarkenBazAralik = 0.45f;
+
+	[Tooltip("Hız arttıkça ses aralığının inebileceği en kısa süre (motor sesi için küçük tut).")]
+	public float kosarkenMinAralik = 0.015f;
+
+	[Tooltip("Hız arttıkça ses aralığının çıkabileceği en uzun süre.")]
+	public float kosarkenMaxAralik = 0.8f;
+
+	[Tooltip("Hızın ses sıklığına etkisi.")]
+	public float kosarkenHizCarpani = 0.015f;
+
+	[Header("Ayak / Yükseklik Kilidi")]
+	[Tooltip("Açık olursa Baldi'nin sahnedeki başlangıç Y yüksekliği ve NavMesh baseOffset korunur.")]
+	public bool ayakYuksekliginiKoru = true;
+
+	[Tooltip("Sahnedeki zemine göre ince Y kaydırma (0 bırakırsan sahnede nasıl duruyorsa öyle kalır).")]
+	public float ayakYOfseti;
+
+	[Header("Idle / Aşağı-Yukarı Hareket")]
+	[Tooltip("BaldiAnimator yoksa veya kapalıysa çalışacak hafif aşağı-yukarı bobbing.")]
+	public bool idleBobAktif = true;
+
+	public float idleBobGenisligi = 0.12f;
+
+	public float idleBobHizi = 4f;
+
+	[HideInInspector]
+	public float speed;
 
 	public float timeToMove;
 
@@ -75,6 +89,10 @@ public class BaldiScript : MonoBehaviour
 
 	private AudioSource baldiAudio;
 
+	private AudioSource kosarkenAudioSource;
+
+	private float kosarkenSesSayaci;
+
 	public AudioClip slap;
 
 	public Animator baldiAnimator;
@@ -87,27 +105,146 @@ public class BaldiScript : MonoBehaviour
 
 	private NavMeshAgent agent;
 
-	private bool introBitti;
+	private float baslangicY;
 
-	private bool introBasladi;
+	private float baslangicBaseOffset;
 
-	private bool gercekKovalamacaAktif;
+	private bool yukseklikKaydedildi;
 
-	private float introGecenSure;
+	public bool canChase;
 
-	private float cetvelSayaci;
+	public AudioSource music;
+
+	public float waitTime;
+
+	public Image flash;
+
+	public Animator cameraAnimator;
+
+	private GameObject hudAnimator;
+
+	public float BPM = 120f;
+
+	private Coroutine hudPulseCoroutine;
+
+	private Coroutine fovCoroutine;
+
+	[HideInInspector]
+	public float angrySpeed = 150f;
+
+	public float playerRunSpeed = 75f;
+
+	public float playerWalkSpeed = 55f;
+
+	public AudioClip chase;
+
+	public AudioSource localSource;
+
+	private float AktifHiz()
+	{
+		return Mathf.Max(0f, baldiSpeedAyari);
+	}
+
+	private void KosarkenSesKaynaginiHazirla()
+	{
+		if (!(kosarkenAudioSource != null))
+		{
+			kosarkenAudioSource = base.gameObject.AddComponent<AudioSource>();
+			kosarkenAudioSource.playOnAwake = false;
+			kosarkenAudioSource.loop = false;
+			kosarkenAudioSource.spatialBlend = ((baldiAudio != null) ? baldiAudio.spatialBlend : 1f);
+			kosarkenAudioSource.minDistance = ((baldiAudio != null) ? baldiAudio.minDistance : 1f);
+			kosarkenAudioSource.maxDistance = ((baldiAudio != null) ? baldiAudio.maxDistance : 40f);
+			kosarkenAudioSource.rolloffMode = ((baldiAudio != null) ? baldiAudio.rolloffMode : AudioRolloffMode.Logarithmic);
+		}
+	}
+
+	private void KosarkenSesiGuncelle()
+	{
+		if (kosarkenSesKlibi == null || !canChase)
+		{
+			return;
+		}
+		float num = AktifHiz();
+		if (agent != null && agent.isActiveAndEnabled && agent.velocity.sqrMagnitude > 0.01f)
+		{
+			num = Mathf.Max(num, agent.velocity.magnitude);
+		}
+		if (!(num <= 0.01f) || !(moveFrames <= 0f))
+		{
+			KosarkenSesKaynaginiHazirla();
+			float num2 = Mathf.Max(0.05f, num * Mathf.Max(0.0001f, kosarkenHizCarpani));
+			float num3 = Mathf.Clamp(kosarkenBazAralik / num2, Mathf.Max(0.005f, kosarkenMinAralik), Mathf.Max(kosarkenMinAralik, kosarkenMaxAralik));
+			kosarkenSesSayaci -= Time.deltaTime;
+			if (kosarkenSesSayaci <= 0f)
+			{
+				kosarkenSesSayaci = num3;
+				kosarkenAudioSource.pitch = Mathf.Clamp(0.8f + num / 250f, 0.8f, 3f);
+				kosarkenAudioSource.PlayOneShot(kosarkenSesKlibi, Mathf.Clamp01(kosarkenSesSeviyesi));
+			}
+		}
+	}
+
+	private void YuksekligiKaydet()
+	{
+		if (!yukseklikKaydedildi)
+		{
+			baslangicY = base.transform.position.y;
+			if (agent == null)
+			{
+				agent = GetComponent<NavMeshAgent>();
+			}
+			if (agent != null)
+			{
+				baslangicBaseOffset = agent.baseOffset;
+			}
+			yukseklikKaydedildi = true;
+		}
+	}
+
+	private void AyakYuksekliginiUygula()
+	{
+		if (ayakYuksekliginiKoru)
+		{
+			YuksekligiKaydet();
+			float num = 0f;
+			bool flag = baldiAnimator != null && baldiAnimator.enabled && baldiAnimator.runtimeAnimatorController != null;
+			if (idleBobAktif && !flag)
+			{
+				num = Mathf.Sin(Time.time * idleBobHizi) * idleBobGenisligi;
+			}
+			if (agent != null && agent.isActiveAndEnabled)
+			{
+				agent.baseOffset = baslangicBaseOffset + ayakYOfseti + num;
+			}
+			Vector3 position = base.transform.position;
+			float num2 = baslangicY + ayakYOfseti + num;
+			if (!Mathf.Approximately(position.y, num2))
+			{
+				position.y = num2;
+				base.transform.position = position;
+			}
+		}
+	}
+
+	private void HiziInspectoraEsitle()
+	{
+		float num = (angrySpeed = (speed = AktifHiz()));
+		if (agent != null && agent.isActiveAndEnabled && moveFrames > 0f)
+		{
+			agent.speed = num;
+		}
+	}
+
+	private void Awake()
+	{
+		agent = GetComponent<NavMeshAgent>();
+		YuksekligiKaydet();
+		HiziInspectoraEsitle();
+	}
 
 	private void Start()
 	{
-		baldiAudio = GetComponent<AudioSource>();
-		agent = GetComponent<NavMeshAgent>();
-		timeToMove = baseTime;
-		cetvelSayaci = cetvelSesiAraligi;
-		if (normalHiz <= 0f)
-		{
-			normalHiz = ((speed > 0f) ? speed : 12f);
-		}
-		speed = normalHiz;
 		if (player == null)
 		{
 			GameObject gameObject = GameObject.FindGameObjectWithTag("Player");
@@ -116,133 +253,124 @@ public class BaldiScript : MonoBehaviour
 				player = gameObject.transform;
 			}
 		}
-		if (chaseAudioSource == null)
+		if (hudAnimator == null)
 		{
-			chaseAudioSource = base.gameObject.AddComponent<AudioSource>();
-			chaseAudioSource.playOnAwake = false;
-			chaseAudioSource.spatialBlend = 0f;
+			hudAnimator = GameObject.Find("HUDRotator");
 		}
-		chaseAudioSource.loop = false;
-		if (baldiAnimator == null)
+		if (cameraAnimator != null)
 		{
-			baldiAnimator = GetComponentInChildren<Animator>();
+			cameraAnimator.enabled = false;
 		}
-		if (baldiAnimator != null)
+		StartCoroutine(wait());
+		baldiAudio = GetComponent<AudioSource>();
+		KosarkenSesKaynaginiHazirla();
+		if (agent == null)
 		{
-			baldiAnimator.enabled = true;
-			baldiAnimator.speed = animasyonHizi;
-			UygulaHareketAnimasyonu(hareketEdiyor: true);
+			agent = GetComponent<NavMeshAgent>();
 		}
+		baseTime = 1f;
+		baldiWait = 0.025f;
+		baldiSpeedScale = 0.2f;
+		vibrationDistance = 50f;
+		timeToMove = baseTime;
+		YuksekligiKaydet();
+		HiziInspectoraEsitle();
+		Wander();
+		AyakYuksekliginiUygula();
 		if (PlayerPrefs.GetInt("Rumble") == 1)
 		{
 			rumble = true;
 		}
-		BaslatOyunBasiChaseAkisi();
 	}
 
-	private void BaslatOyunBasiChaseAkisi()
+	private IEnumerator AnimateFOV(Camera cam, float from, float to, float duration)
 	{
-		gercekKovalamacaAktif = false;
-		introBitti = false;
-		introBasladi = false;
-		introGecenSure = 0f;
-		if (agent != null && agent.enabled && agent.isOnNavMesh)
+		if (!(cam == null))
 		{
-			agent.isStopped = false;
-			agent.speed = baslangicHizi;
-		}
-		if (direktOyuncuyaGel && !antiHearing)
-		{
-			TargetPlayer();
-		}
-		else
-		{
-			Wander();
-		}
-		if (chaseAudioSource != null && chaseIntroMusic != null)
-		{
-			chaseAudioSource.Stop();
-			chaseAudioSource.loop = false;
-			chaseAudioSource.clip = chaseIntroMusic;
-			chaseAudioSource.Play();
-			introBasladi = true;
-		}
-		else
-		{
-			GecisYapGercekKovalamacaya();
+			float elapsed = 0f;
+			while (elapsed < duration)
+			{
+				elapsed += Time.deltaTime;
+				float t = Mathf.Sin(Mathf.Clamp01(elapsed / duration) * (MathF.PI / 2f));
+				cam.fieldOfView = Mathf.Lerp(from, to, t);
+				yield return null;
+			}
+			cam.fieldOfView = to;
+			fovCoroutine = null;
 		}
 	}
 
-	private void GecisYapGercekKovalamacaya()
+	private IEnumerator wait()
 	{
-		if (!gercekKovalamacaAktif)
+		yield return new WaitForSeconds(waitTime);
+		canChase = true;
+		if (music != null)
 		{
-			introBitti = true;
-			gercekKovalamacaAktif = true;
-			if (normalHiz <= 0f)
+			music.Play();
+		}
+		PlayerScript playerScript = ((player != null) ? player.gameObject.GetComponent<PlayerScript>() : null);
+		if (playerScript != null)
+		{
+			playerScript.walkSpeed = playerWalkSpeed;
+			playerScript.runSpeed = playerRunSpeed;
+		}
+		if (cameraAnimator != null)
+		{
+			cameraAnimator.enabled = true;
+			cameraAnimator.Play("CameraWobble", 0, 0f);
+		}
+		if (hudAnimator != null)
+		{
+			hudAnimator.SetActive(value: true);
+			if (hudPulseCoroutine != null)
 			{
-				normalHiz = 12f;
+				StopCoroutine(hudPulseCoroutine);
 			}
-			speed = normalHiz;
-			if (agent != null && agent.enabled && agent.isOnNavMesh)
+			hudPulseCoroutine = StartCoroutine(HudPulse());
+		}
+		if (localSource != null && chase != null)
+		{
+			localSource.PlayOneShot(chase);
+		}
+		if (playerScript != null && playerScript.gc != null && playerScript.gc.camera != null)
+		{
+			float b = 60f / Mathf.Max(1f, BPM);
+			float duration = Mathf.Max(0.05f, b);
+			playerScript.gc.camera.fieldOfView = 110f;
+			if (fovCoroutine != null)
 			{
-				agent.isStopped = false;
-				agent.speed = normalHiz;
+				StopCoroutine(fovCoroutine);
 			}
-			if (chaseAudioSource != null && chaseLoopMusic != null)
+			fovCoroutine = StartCoroutine(AnimateFOV(playerScript.gc.camera, 110f, 120f, duration));
+		}
+		RenderSettings.fog = false;
+		if (flash != null)
+		{
+			float alpha = 1f;
+			for (int i = 0; i < 20; i++)
 			{
-				chaseAudioSource.Stop();
-				chaseAudioSource.loop = true;
-				chaseAudioSource.clip = chaseLoopMusic;
-				chaseAudioSource.Play();
+				flash.color = new Color(1f, 1f, 1f, alpha);
+				alpha -= 0.05f;
+				yield return new WaitForSeconds(0.05f);
 			}
 		}
 	}
 
 	private void Update()
 	{
-		if (baldiAnimator != null)
+		HiziInspectoraEsitle();
+		KosarkenSesiGuncelle();
+		if (timeToMove > 0f)
 		{
-			if (!baldiAnimator.enabled)
-			{
-				baldiAnimator.enabled = true;
-			}
-			baldiAnimator.speed = (kesintisizAnimasyon ? animasyonHizi : baldiAnimator.speed);
-			bool hareketEdiyor = (agent != null && agent.enabled && agent.isOnNavMesh && agent.velocity.sqrMagnitude > 0.01f) || (direktOyuncuyaGel && player != null);
-			UygulaHareketAnimasyonu(hareketEdiyor);
+			timeToMove -= 1f * Time.deltaTime;
 		}
-		if (!introBitti)
+		else
 		{
-			introGecenSure += Time.deltaTime;
-			float num = ((chaseIntroMusic != null) ? chaseIntroMusic.length : 0f);
-			bool num2 = num > 0f && introGecenSure >= num;
-			bool flag = chaseIntroMusic != null && introBasladi && introGecenSure > 0.25f && chaseAudioSource != null && !chaseAudioSource.isPlaying;
-			bool flag2 = chaseIntroMusic == null;
-			if (num2 | flag | flag2)
-			{
-				GecisYapGercekKovalamacaya();
-			}
-		}
-		if (cetvelSesiCal)
-		{
-			cetvelSayaci += Time.deltaTime;
-			if (cetvelSayaci >= cetvelSesiAraligi)
-			{
-				cetvelSayaci = 0f;
-				CetvelSesiVeEfektiCal();
-			}
+			Move();
 		}
 		if (coolDown > 0f)
 		{
 			coolDown -= 1f * Time.deltaTime;
-		}
-		if (baldiTempAnger > 0f)
-		{
-			baldiTempAnger -= 0.02f * Time.deltaTime;
-		}
-		else
-		{
-			baldiTempAnger = 0f;
 		}
 		if (antiHearingTime > 0f)
 		{
@@ -252,44 +380,27 @@ public class BaldiScript : MonoBehaviour
 		{
 			antiHearing = false;
 		}
-		if (endless)
-		{
-			if (timeToAnger > 0f)
-			{
-				timeToAnger -= 1f * Time.deltaTime;
-				return;
-			}
-			timeToAnger = angerFrequency;
-			GetAngry(angerRate);
-			angerRate += angerRateRate;
-		}
 	}
 
 	private void FixedUpdate()
 	{
-		float num = (gercekKovalamacaAktif ? normalHiz : baslangicHizi);
-		if (agent != null && agent.enabled && agent.isOnNavMesh)
+		float num = (angrySpeed = (speed = AktifHiz()));
+		if (agent != null)
 		{
-			agent.isStopped = false;
-			agent.speed = num;
-			if (direktOyuncuyaGel && !antiHearing && player != null)
+			if (moveFrames > 0f)
 			{
-				agent.SetDestination(player.position);
+				moveFrames -= 1f;
+				agent.speed = num;
 			}
-		}
-		else if (direktOyuncuyaGel && !antiHearing && player != null)
-		{
-			Vector3 vector = player.position - transform.position;
-			vector.y = 0f;
-			if (vector.sqrMagnitude > 0.001f)
+			else
 			{
-				transform.position += vector.normalized * num * Time.fixedDeltaTime;
+				agent.speed = 0f;
 			}
 		}
 		if (player != null)
 		{
-			Vector3 direction = player.position - transform.position;
-			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && hitInfo.transform.CompareTag("Player"))
+			Vector3 direction = player.position - base.transform.position;
+			if (Physics.Raycast(base.transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) & (hitInfo.transform.tag == "Player"))
 			{
 				db = true;
 				TargetPlayer();
@@ -299,42 +410,40 @@ public class BaldiScript : MonoBehaviour
 				db = false;
 			}
 		}
+		AyakYuksekliginiUygula();
 	}
 
-	private void CetvelSesiVeEfektiCal()
+	private void LateUpdate()
 	{
-		if (cetvelSesiCal && baldiAudio != null && slap != null)
-		{
-			baldiAudio.PlayOneShot(slap);
-		}
-		if (cetvelAnimasyonuTetikle && baldiAnimator != null)
-		{
-			baldiAnimator.SetTrigger("slap");
-		}
+		AyakYuksekliginiUygula();
 	}
 
-	private void UygulaHareketAnimasyonu(bool hareketEdiyor)
+	private void Move()
 	{
-		if (baldiAnimator == null || string.IsNullOrEmpty(hareketBoolParametresi))
+		if (canChase)
 		{
-			return;
-		}
-		AnimatorControllerParameter[] parameters = baldiAnimator.parameters;
-		foreach (AnimatorControllerParameter animatorControllerParameter in parameters)
-		{
-			if (animatorControllerParameter.name == hareketBoolParametresi && animatorControllerParameter.type == AnimatorControllerParameterType.Bool)
+			if (base.transform.position == previous && coolDown < 0f)
 			{
-				baldiAnimator.SetBool(hareketBoolParametresi, hareketEdiyor);
-				break;
+				Wander();
+			}
+			moveFrames = 10f;
+			timeToMove = baldiWait;
+			previous = base.transform.position;
+			if (baldiAudio != null && slap != null)
+			{
+				baldiAudio.PlayOneShot(slap);
 			}
 		}
 	}
 
 	private void Wander()
 	{
-		if (wanderer != null && wanderTarget != null && agent != null && agent.enabled && agent.isOnNavMesh)
+		if (wanderer != null)
 		{
 			wanderer.GetNewTarget();
+		}
+		if (wanderTarget != null && agent != null)
+		{
 			agent.SetDestination(wanderTarget.position);
 		}
 		coolDown = 1f;
@@ -343,7 +452,7 @@ public class BaldiScript : MonoBehaviour
 
 	public void TargetPlayer()
 	{
-		if (player != null && agent != null && agent.enabled && agent.isOnNavMesh)
+		if (player != null && agent != null)
 		{
 			agent.SetDestination(player.position);
 		}
@@ -351,47 +460,27 @@ public class BaldiScript : MonoBehaviour
 		currentPriority = 0f;
 	}
 
-	private void Move()
+	public void HizAyarla(float yeniHiz)
 	{
-		if (direktOyuncuyaGel && !antiHearing)
-		{
-			TargetPlayer();
-		}
-		else if (transform.position == previous && coolDown < 0f)
-		{
-			Wander();
-		}
-		timeToMove = Mathf.Max(0.05f, baldiWait - baldiTempAnger);
-		previous = transform.position;
-		CetvelSesiVeEfektiCal();
-		if (rumble && player != null)
-		{
-			float num = Vector3.Distance(transform.position, player.position);
-			if (num < vibrationDistance)
-			{
-				_ = num / vibrationDistance;
-			}
-		}
+		HiziInspectoraEsitle();
 	}
 
 	public void GetAngry(float value)
 	{
-		baldiAnger += value;
-		if (baldiAnger < 0.5f)
-		{
-			baldiAnger = 0.5f;
-		}
-		baldiWait = -3f * baldiAnger / (baldiAnger + 2f / baldiSpeedScale) + 3f;
+		canChase = true;
+		HiziInspectoraEsitle();
+		TargetPlayer();
 	}
 
 	public void GetTempAngry(float value)
 	{
-		baldiTempAnger += value;
+		canChase = true;
+		TargetPlayer();
 	}
 
 	public void Hear(Vector3 soundLocation, float priority)
 	{
-		if (!antiHearing && priority >= currentPriority && agent != null && agent.enabled && agent.isOnNavMesh)
+		if (!antiHearing && priority >= currentPriority && agent != null)
 		{
 			agent.SetDestination(soundLocation);
 			currentPriority = priority;
@@ -403,5 +492,41 @@ public class BaldiScript : MonoBehaviour
 		Wander();
 		antiHearing = true;
 		antiHearingTime = t;
+	}
+
+	private IEnumerator HudPulse()
+	{
+		if (hudAnimator == null)
+		{
+			yield break;
+		}
+		Transform ht = hudAnimator.transform;
+		float num = 60f / Mathf.Max(1f, BPM);
+		float half = num / 2f;
+		Vector3 baseScale = Vector3.one;
+		Vector3 peakScale = Vector3.one * 1.1f;
+		int sign = 1;
+		while (!(agent != null) || !(agent.speed >= angrySpeed))
+		{
+			ht.localScale = peakScale;
+			ht.localRotation = Quaternion.Euler(0f, 0f, (float)sign * 2f);
+			float elapsed = 0f;
+			while (elapsed < half)
+			{
+				float t = Mathf.Sin(elapsed / half * (MathF.PI / 2f));
+				ht.localScale = Vector3.Lerp(peakScale, baseScale, t);
+				float z = Mathf.Lerp((float)sign * 2f, 0f, t);
+				ht.localRotation = Quaternion.Euler(0f, 0f, z);
+				elapsed += Time.deltaTime;
+				yield return null;
+			}
+			ht.localScale = baseScale;
+			ht.localRotation = Quaternion.Euler(0f, 0f, 0f);
+			yield return new WaitForSeconds(half);
+			sign = -sign;
+		}
+		ht.localScale = baseScale;
+		ht.localRotation = Quaternion.identity;
+		hudPulseCoroutine = null;
 	}
 }

@@ -1,3 +1,4 @@
+using ControlFreak2;
 using UnityEngine;
 
 namespace TMPro.Examples
@@ -73,9 +74,9 @@ namespace TMPro.Examples
 			}
 			if (Application.platform == RuntimePlatform.IPhonePlayer || Application.platform == RuntimePlatform.Android)
 			{
-				Input.simulateMouseWithTouches = false;
+				CF2Input.simulateMouseWithTouches = false;
 			}
-			cameraTransform = transform;
+			cameraTransform = base.transform;
 			previousSmoothing = MovementSmoothing;
 		}
 
@@ -123,27 +124,27 @@ namespace TMPro.Examples
 		private void GetPlayerInput()
 		{
 			moveVector = Vector3.zero;
-			mouseWheel = Input.GetAxis("Mouse ScrollWheel");
-			float num = Input.touchCount;
-			if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || num > 0f)
+			mouseWheel = CF2Input.GetAxis("Mouse ScrollWheel");
+			float num = CF2Input.touchCount;
+			if (CF2Input.GetKey(KeyCode.LeftShift) || CF2Input.GetKey(KeyCode.RightShift) || num > 0f)
 			{
 				mouseWheel *= 10f;
-				if (Input.GetKeyDown(KeyCode.I))
+				if (CF2Input.GetKeyDown(KeyCode.I))
 				{
 					CameraMode = CameraModes.Isometric;
 				}
-				if (Input.GetKeyDown(KeyCode.F))
+				if (CF2Input.GetKeyDown(KeyCode.F))
 				{
 					CameraMode = CameraModes.Follow;
 				}
-				if (Input.GetKeyDown(KeyCode.S))
+				if (CF2Input.GetKeyDown(KeyCode.S))
 				{
 					MovementSmoothing = !MovementSmoothing;
 				}
-				if (Input.GetMouseButton(1))
+				if (CF2Input.GetMouseButton(1))
 				{
-					mouseY = Input.GetAxis("Mouse Y");
-					mouseX = Input.GetAxis("Mouse X");
+					mouseY = CF2Input.GetAxis("Mouse Y");
+					mouseX = CF2Input.GetAxis("Mouse X");
 					if (mouseY > 0.01f || mouseY < -0.01f)
 					{
 						ElevationAngle -= mouseY * MoveSensitivity;
@@ -162,9 +163,9 @@ namespace TMPro.Examples
 						}
 					}
 				}
-				if (num == 1f && Input.GetTouch(0).phase == TouchPhase.Moved)
+				if (num == 1f && CF2Input.GetTouch(0).phase == TouchPhase.Moved)
 				{
-					Vector2 deltaPosition = Input.GetTouch(0).deltaPosition;
+					Vector2 deltaPosition = CF2Input.GetTouch(0).deltaPosition;
 					if (deltaPosition.y > 0.01f || deltaPosition.y < -0.01f)
 					{
 						ElevationAngle -= deltaPosition.y * 0.1f;
@@ -183,7 +184,7 @@ namespace TMPro.Examples
 						}
 					}
 				}
-				if (Input.GetMouseButton(0) && Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out var hitInfo, 300f, 23552))
+				if (CF2Input.GetMouseButton(0) && Physics.Raycast(Camera.main.ScreenPointToRay(CF2Input.mousePosition), out var hitInfo, 300f, 23552))
 				{
 					if (hitInfo.transform == CameraTarget)
 					{
@@ -196,7 +197,7 @@ namespace TMPro.Examples
 						MovementSmoothing = previousSmoothing;
 					}
 				}
-				if (Input.GetMouseButton(2))
+				if (CF2Input.GetMouseButton(2))
 				{
 					if (dummyTarget == null)
 					{
@@ -215,16 +216,16 @@ namespace TMPro.Examples
 						previousSmoothing = MovementSmoothing;
 						MovementSmoothing = false;
 					}
-					mouseY = Input.GetAxis("Mouse Y");
-					mouseX = Input.GetAxis("Mouse X");
+					mouseY = CF2Input.GetAxis("Mouse Y");
+					mouseX = CF2Input.GetAxis("Mouse X");
 					moveVector = cameraTransform.TransformDirection(mouseX, mouseY, 0f);
 					dummyTarget.Translate(-moveVector, Space.World);
 				}
 			}
 			if (num == 2f)
 			{
-				Touch touch = Input.GetTouch(0);
-				Touch touch2 = Input.GetTouch(1);
+				InputRig.Touch touch = CF2Input.GetTouch(0);
+				InputRig.Touch touch2 = CF2Input.GetTouch(1);
 				Vector2 vector = touch.position - touch.deltaPosition;
 				Vector2 vector2 = touch2.position - touch2.deltaPosition;
 				float magnitude = (vector - vector2).magnitude;

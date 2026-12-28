@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Oswald Bold SDF Material
-  m_Shader: {fileID: 4800000, guid: 6bd3415a548c1ff46bb6df5140e91b72, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0699884da699407478ac7586865303ae, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -36,7 +36,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: f7fb7e5b92c4f014988a2118cccc30c3, type: 3}
+        m_Texture: {fileID: 2800000, guid: cbb0bfafffffa9642a62e04df4470185, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:

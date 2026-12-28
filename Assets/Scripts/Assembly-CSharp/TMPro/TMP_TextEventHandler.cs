@@ -1,4 +1,5 @@
 using System;
+using ControlFreak2;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
@@ -123,10 +124,10 @@ namespace TMPro
 
 		private void Awake()
 		{
-			m_TextComponent = gameObject.GetComponent<TMP_Text>();
+			m_TextComponent = base.gameObject.GetComponent<TMP_Text>();
 			if (m_TextComponent.GetType() == typeof(TextMeshProUGUI))
 			{
-				m_Canvas = gameObject.GetComponentInParent<Canvas>();
+				m_Canvas = base.gameObject.GetComponentInParent<Canvas>();
 				if (m_Canvas != null)
 				{
 					if (m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay)
@@ -147,11 +148,11 @@ namespace TMPro
 
 		private void LateUpdate()
 		{
-			if (!TMP_TextUtilities.IsIntersectingRectTransform(m_TextComponent.rectTransform, Input.mousePosition, m_Camera))
+			if (!TMP_TextUtilities.IsIntersectingRectTransform(m_TextComponent.rectTransform, CF2Input.mousePosition, m_Camera))
 			{
 				return;
 			}
-			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextComponent, Input.mousePosition, m_Camera, visibleOnly: true);
+			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextComponent, CF2Input.mousePosition, m_Camera, visibleOnly: true);
 			if (num != -1 && num != m_lastCharIndex)
 			{
 				m_lastCharIndex = num;
@@ -165,14 +166,14 @@ namespace TMPro
 					break;
 				}
 			}
-			int num2 = TMP_TextUtilities.FindIntersectingWord(m_TextComponent, Input.mousePosition, m_Camera);
+			int num2 = TMP_TextUtilities.FindIntersectingWord(m_TextComponent, CF2Input.mousePosition, m_Camera);
 			if (num2 != -1 && num2 != m_lastWordIndex)
 			{
 				m_lastWordIndex = num2;
 				TMP_WordInfo tMP_WordInfo = m_TextComponent.textInfo.wordInfo[num2];
 				SendOnWordSelection(tMP_WordInfo.GetWord(), tMP_WordInfo.firstCharacterIndex, tMP_WordInfo.characterCount);
 			}
-			int num3 = TMP_TextUtilities.FindIntersectingLine(m_TextComponent, Input.mousePosition, m_Camera);
+			int num3 = TMP_TextUtilities.FindIntersectingLine(m_TextComponent, CF2Input.mousePosition, m_Camera);
 			if (num3 != -1 && num3 != m_lastLineIndex)
 			{
 				m_lastLineIndex = num3;
@@ -185,7 +186,7 @@ namespace TMPro
 				string line = new string(array);
 				SendOnLineSelection(line, tMP_LineInfo.firstCharacterIndex, tMP_LineInfo.characterCount);
 			}
-			int num4 = TMP_TextUtilities.FindIntersectingLink(m_TextComponent, Input.mousePosition, m_Camera);
+			int num4 = TMP_TextUtilities.FindIntersectingLink(m_TextComponent, CF2Input.mousePosition, m_Camera);
 			if (num4 != -1 && num4 != m_selectedLink)
 			{
 				m_selectedLink = num4;

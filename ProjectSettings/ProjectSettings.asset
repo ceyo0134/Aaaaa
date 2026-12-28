@@ -16,11 +16,11 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: EYM Studios
-  productName: "TAMAM ULAN EYEMEG"
-  defaultCursor: {fileID: 2800000, guid: 2809dd2448f29164fb5e3e2c1e284c52, type: 3}
+  companyName: DefaultCompany
+  productName: "KahretsinXtm uln asker"
+  defaultCursor: {fileID: 2800000, guid: a436592be3d3de84c961151e4c194b34, type: 3}
   cursorHotspot: {x: 10, y: 2}
-  m_SplashScreenBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
+  m_SplashScreenBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
   m_ShowUnitySplashScreen: 1
   m_ShowUnitySplashLogo: 1
   m_SplashScreenOverlayOpacity: 1
@@ -29,7 +29,7 @@ PlayerSettings:
   m_SplashScreenDrawMode: 1
   m_SplashScreenBackgroundAnimationZoom: 1
   m_SplashScreenLogoAnimationZoom: 1
-  m_SplashScreenBackgroundLandscapeAspect: 1
+  m_SplashScreenBackgroundLandscapeAspect: 1.7668712
   m_SplashScreenBackgroundPortraitAspect: 1
   m_SplashScreenBackgroundLandscapeUvs:
     serializedVersion: 2
@@ -44,14 +44,14 @@ PlayerSettings:
     width: 1
     height: 1
   m_SplashScreenLogos:
-  - logo: {fileID: 21300000, guid: b3d93a2c8f0c3d146aa8438093425587, type: 2}
-    duration: 3
-  - logo: {fileID: 21300000, guid: 569ea3778a4bf3e4a887bf5dd9bacfec, type: 2}
-    duration: 3
-  - logo: {fileID: 21300000, guid: 1baaf1a9e18aa5447a3ea6897cef17a6, type: 2}
-    duration: 3
-  - logo: {fileID: 21300000, guid: fd681dfeb3575a74bbec0d5b54d27558, type: 2}
-    duration: 3
+  - logo: {fileID: 21300000, guid: 3be25132c4fdbe04ebd27057b987a417, type: 2}
+    duration: 2
+  - logo: {fileID: 21300000, guid: c935e9aa6a3fc8a4fb4c5dbda0d552e7, type: 2}
+    duration: 2.36
+  - logo: {fileID: 21300000, guid: 94e8e2ced3ff5de479507c1ac80e4aa7, type: 2}
+    duration: 2.26
+  - logo: {fileID: 21300000, guid: 78befd6d1af56bf4a99e0f4e499dd808, type: 2}
+    duration: 2.63
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
   defaultScreenWidth: 1024
@@ -153,7 +153,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1
+  bundleVersion: 3.0.0
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -175,7 +175,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.ceyo.tamamulaneyemeg
+    Android: com.ceyo.kahretsinxtmulnasker
   buildNumber: {}
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1

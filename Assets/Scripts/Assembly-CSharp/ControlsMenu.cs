@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using ControlFreak2;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -211,7 +212,7 @@ public class ControlsMenu : MonoBehaviour
 		string actionName = labelTexts[currentActionIndex].text;
 		float remainingTime = duration;
 		counterText.text = $"<size=16>{actionName}<size=21>\nPress a key to assign it to {actionName}\n\n\n\n\n\n{Mathf.CeilToInt(remainingTime)}";
-		while (ControlFreak2.CF2Input.anyKey)
+		while (CF2Input.anyKey)
 		{
 			yield return null;
 		}
@@ -249,19 +250,19 @@ public class ControlsMenu : MonoBehaviour
 		{
 			for (int i = 0; i < 7; i++)
 			{
-				if (ControlFreak2.CF2Input.GetMouseButtonDown(i))
+				if (CF2Input.GetMouseButtonDown(i))
 				{
 					pressedKey = (KeyCode)(323 + i);
 					return true;
 				}
 			}
 		}
-		else if (ControlFreak2.CF2Input.anyKeyDown)
+		else if (CF2Input.anyKeyDown)
 		{
 			KeyCode[] array = allKeyCodes;
 			foreach (KeyCode keyCode in array)
 			{
-				if (ControlFreak2.CF2Input.GetKeyDown(keyCode) && !IsMouseKey(keyCode))
+				if (CF2Input.GetKeyDown(keyCode) && !IsMouseKey(keyCode))
 				{
 					pressedKey = keyCode;
 					return true;

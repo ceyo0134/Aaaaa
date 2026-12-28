@@ -7,13 +7,11 @@ public class MouseSliderScript : MonoBehaviour
 
 	private void Start()
 	{
-		// 200 yazip ayari her seferinde en yuksege cekiyordu.
-		float saved = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
-		if (saved < slider.minValue || saved > slider.maxValue)
+		if (PlayerPrefs.GetFloat("MouseSensitivity") < 100f)
 		{
-			PlayerPrefs.SetFloat("MouseSensitivity", 2f);
+			PlayerPrefs.SetFloat("MouseSensitivity", 200f);
 		}
-		slider.value = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
+		slider.value = PlayerPrefs.GetFloat("MouseSensitivity");
 	}
 
 	private void Update()

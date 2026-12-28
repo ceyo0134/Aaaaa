@@ -1,3 +1,4 @@
+using ControlFreak2;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -19,7 +20,7 @@ namespace TMPro.Examples
 
 		private void Awake()
 		{
-			m_TextMeshPro = gameObject.GetComponent<TextMeshPro>();
+			m_TextMeshPro = base.gameObject.GetComponent<TextMeshPro>();
 			m_Camera = Camera.main;
 			m_TextMeshPro.ForceMeshUpdate();
 		}
@@ -27,7 +28,7 @@ namespace TMPro.Examples
 		private void LateUpdate()
 		{
 			m_isHoveringObject = false;
-			if (TMP_TextUtilities.IsIntersectingRectTransform(m_TextMeshPro.rectTransform, Input.mousePosition, Camera.main))
+			if (TMP_TextUtilities.IsIntersectingRectTransform(m_TextMeshPro.rectTransform, CF2Input.mousePosition, Camera.main))
 			{
 				m_isHoveringObject = true;
 			}
@@ -35,8 +36,8 @@ namespace TMPro.Examples
 			{
 				return;
 			}
-			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, Camera.main, visibleOnly: true);
-			if (num != -1 && num != m_lastCharIndex && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
+			int num = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, CF2Input.mousePosition, Camera.main, visibleOnly: true);
+			if (num != -1 && num != m_lastCharIndex && (CF2Input.GetKey(KeyCode.LeftShift) || CF2Input.GetKey(KeyCode.RightShift)))
 			{
 				m_lastCharIndex = num;
 				int materialReferenceIndex = m_TextMeshPro.textInfo.characterInfo[num].materialReferenceIndex;
@@ -49,7 +50,7 @@ namespace TMPro.Examples
 				colors[vertexIndex + 3] = color;
 				m_TextMeshPro.textInfo.meshInfo[materialReferenceIndex].mesh.colors32 = colors;
 			}
-			int num2 = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, Input.mousePosition, m_Camera);
+			int num2 = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, CF2Input.mousePosition, m_Camera);
 			if ((num2 == -1 && m_selectedLink != -1) || num2 != m_selectedLink)
 			{
 				m_selectedLink = -1;
@@ -60,14 +61,14 @@ namespace TMPro.Examples
 				TMP_LinkInfo tMP_LinkInfo = m_TextMeshPro.textInfo.linkInfo[num2];
 				Debug.Log("Link ID: \"" + tMP_LinkInfo.GetLinkID() + "\"   Link Text: \"" + tMP_LinkInfo.GetLinkText() + "\"");
 				Vector3 worldPoint = Vector3.zero;
-				RectTransformUtility.ScreenPointToWorldPointInRectangle(m_TextMeshPro.rectTransform, Input.mousePosition, m_Camera, out worldPoint);
+				RectTransformUtility.ScreenPointToWorldPointInRectangle(m_TextMeshPro.rectTransform, CF2Input.mousePosition, m_Camera, out worldPoint);
 				string linkID = tMP_LinkInfo.GetLinkID();
 				if (!(linkID == "id_01"))
 				{
 					_ = linkID == "id_02";
 				}
 			}
-			int num3 = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, Input.mousePosition, Camera.main);
+			int num3 = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, CF2Input.mousePosition, Camera.main);
 			if (num3 != -1 && num3 != m_lastWordIndex)
 			{
 				m_lastWordIndex = num3;
