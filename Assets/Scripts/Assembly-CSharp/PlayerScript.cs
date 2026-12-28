@@ -196,7 +196,7 @@ public class PlayerScript : MonoBehaviour
 			RenderSettings.skybox = blackSky;
 			StartCoroutine(KeepTheHudOff());
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 1f))
+		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
 		{
 			ActivateJumpRope();
 		}

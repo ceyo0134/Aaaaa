@@ -86,8 +86,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 21e106d85b7447842888176c7109b5ed, type: 2}
-  m_LightingSettings: {fileID: 850595691, guid: 3858931174264c84dbee4c9499153763, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: f70790fb340a96143bcae942968a9d3a, type: 2}
+  m_LightingSettings: {fileID: 850595691, guid: 71ca8b755de6ba040b1cbf787a972947, type: 2}
 --- !u!196 &16
 NavMeshSettings:
   serializedVersion: 2
@@ -324,7 +324,7 @@ AudioSource:
   m_GameObject: {fileID: 6}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 92889c64a5eb2524a932ae037052b275, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 459ebcb69d2ec7749b3921a6a5b4ff11, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -585,8 +585,8 @@ MonoBehaviour:
       m_Calls: []
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ae68a8c0edc27c8459ea58ac5cdf9d19, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -741,7 +741,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3184969813ab0024a8bffbc5526f782b, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 67565b2ac0b97644d966d2cf4a9c1899, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -764,13 +764,13 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   images:
-  - {fileID: 21300000, guid: 3184969813ab0024a8bffbc5526f782b, type: 2}
-  - {fileID: 21300000, guid: 981e1687774bef342adbbb03fa7167e9, type: 2}
-  - {fileID: 21300000, guid: 1a443eb1bbfbbb2488449df02965cb1a, type: 2}
-  - {fileID: 21300000, guid: 19c7309b11a8ab346acfacb44c8a61fc, type: 2}
-  - {fileID: 21300000, guid: 537df50981af3b14a9be786de9c104b5, type: 2}
-  - {fileID: 21300000, guid: 92953dfab6e6431468ca174b1d3a24b3, type: 2}
-  rare: {fileID: 21300000, guid: de1f9d7bd43df334bb7eb2e0423a51fe, type: 2}
+  - {fileID: 21300000, guid: 67565b2ac0b97644d966d2cf4a9c1899, type: 2}
+  - {fileID: 21300000, guid: 621daf2d13264804dbbc1ea135216481, type: 2}
+  - {fileID: 21300000, guid: f6d25325178870c46a2c19359ac052ee, type: 2}
+  - {fileID: 21300000, guid: 02627e14fc189524794e8ac382834b72, type: 2}
+  - {fileID: 21300000, guid: 7c2cd04b5ea860649ab0fbdf7598aa9b, type: 2}
+  - {fileID: 21300000, guid: 3d3177f8b56368943b4f2826155cb102, type: 2}
+  rare: {fileID: 21300000, guid: 48e0f79734225f3439c6979e758ed3f1, type: 2}
   LoadScene: MainMenu
 --- !u!114 &34
 MonoBehaviour:

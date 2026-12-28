@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: COMIC_Pro
   m_EditorClassIdentifier:
   hashCode: -839609607
-  material: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  material: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   materialHashCode: 1045010617
   m_Version: 1.1.0
   m_SourceFontFileGUID: 58a822bcb8171d046a019ae1a2ca66d0
@@ -1906,7 +1906,7 @@ MonoBehaviour:
     m_GlyphIndex: 98
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 2800000, guid: 9b61fa1ca4a1c074a8f2f8f4d666332e, type: 3}
+  - {fileID: 2800000, guid: 61447e14b039b964e8a780642fadae08, type: 3}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 0
   m_ClearDynamicDataOnBuild: 0
@@ -1934,7 +1934,7 @@ MonoBehaviour:
     Padding: 2
     AtlasWidth: 128
     AtlasHeight: 256
-  atlas: {fileID: 2800000, guid: 9b61fa1ca4a1c074a8f2f8f4d666332e, type: 3}
+  atlas: {fileID: 2800000, guid: 61447e14b039b964e8a780642fadae08, type: 3}
   m_AtlasWidth: 128
   m_AtlasHeight: 256
   m_AtlasPadding: 2

@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: cb69c232564c18d4090c49af9a14f7cd
-timeCreated: 1798368532
+guid: 9644a55469d823d4fa10da14136c1a5b
+timeCreated: 1798485295
 licenseType: Free
 TextureImporter:
   serializedVersion: 13
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
+  alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
@@ -56,7 +56,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 8
+  textureType: 0
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 0

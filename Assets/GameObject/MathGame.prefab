@@ -720,43 +720,43 @@ MonoBehaviour:
   - {fileID: 114919942235722503}
   - {fileID: 114632746491512912}
   - {fileID: 114436073260064126}
-  correct: {fileID: 0}
-  incorrect: {fileID: 0}
+  correct: {fileID: 2800000, guid: a4090511e41370b4793e54ee17845d08, type: 3}
+  incorrect: {fileID: 2800000, guid: 473c8a84940c548468c3ffc146a03b11, type: 3}
   playerAnswer: {fileID: 114026196548002408}
   questionText: {fileID: 114581786255902400}
   questionText2: {fileID: 114722951815217645}
   questionText3: {fileID: 114689364072382846}
   baldiFeed: {fileID: 95829625606037309}
   baldiFeedTransform: {fileID: 224009931292380359}
-  bal_plus: {fileID: 8300000, guid: cb4fd961f4d6d4840ab9a4ee66415a26, type: 3}
-  bal_minus: {fileID: 8300000, guid: 5de2318adf747374dbdf525a62acd53e, type: 3}
-  bal_times: {fileID: 8300000, guid: bee6865b996fa8941b378a86ce8bb374, type: 3}
-  bal_divided: {fileID: 8300000, guid: d21a6ea49a2e0d34ba8653f8381db88b, type: 3}
-  bal_equals: {fileID: 8300000, guid: 21087b5537fff6a469c8cd3231561ad0, type: 3}
-  bal_howto: {fileID: 8300000, guid: 20b4f919034f3ad4b90f8c469152944f, type: 3}
-  bal_intro: {fileID: 8300000, guid: b77bf89d949016b49a4515c60aa39288, type: 3}
-  bal_screech: {fileID: 8300000, guid: db6b441fc6351bc4c8966e3471d46108, type: 3}
+  bal_plus: {fileID: 8300000, guid: 098529ceb5164764e907c29160aa6079, type: 3}
+  bal_minus: {fileID: 8300000, guid: 48bd408172716214bb1e849cc3363f1d, type: 3}
+  bal_times: {fileID: 8300000, guid: 1cd490cc9c8c6cf48860e1347e892f85, type: 3}
+  bal_divided: {fileID: 8300000, guid: 1e722d36559084442b5b2b19fe8e3560, type: 3}
+  bal_equals: {fileID: 8300000, guid: af361756573fdd447ba0b50ca9c144a5, type: 3}
+  bal_howto: {fileID: 8300000, guid: 2e92720c238ec9f469192d5ab0d54d8a, type: 3}
+  bal_intro: {fileID: 8300000, guid: 099e60403c57331479bebd0bcdababe3, type: 3}
+  bal_screech: {fileID: 8300000, guid: 7405c737a666040418657dab6cb40660, type: 3}
   bal_numbers:
-  - {fileID: 8300000, guid: a3a7dff4ae38f3c4f9acf6fb8b30fad6, type: 3}
-  - {fileID: 8300000, guid: 5fe59ef9170bf574bbf0ed800715e8c4, type: 3}
-  - {fileID: 8300000, guid: 71a2b5ed9f85b2d45abdd957b0b4f5f0, type: 3}
-  - {fileID: 8300000, guid: d1d968fda8ec3f54ea14c3d3b09087dd, type: 3}
-  - {fileID: 8300000, guid: 85cfc200aabd8944d84c4c6552f04f31, type: 3}
-  - {fileID: 8300000, guid: 8a1dbcd89a14eef40894d69ed31b884b, type: 3}
-  - {fileID: 8300000, guid: fceb5f1f30c69fe49b92310d96415b07, type: 3}
-  - {fileID: 8300000, guid: 4d517e6063e77874cbc8d56c6281df52, type: 3}
-  - {fileID: 8300000, guid: fe93993e10756c54aa282903f9a825de, type: 3}
-  - {fileID: 8300000, guid: 469fbf9bf05730a4a8d844fd9e416e75, type: 3}
+  - {fileID: 8300000, guid: 306de2999a75c174cb127ccc5b84929e, type: 3}
+  - {fileID: 8300000, guid: 56c6859a43fc75d4ca4bf8f0c13a00d6, type: 3}
+  - {fileID: 8300000, guid: 1ad3d56fcb9b19546a03bb0675fbb5e6, type: 3}
+  - {fileID: 8300000, guid: 688954a36edbf2746ad16fc358184cb5, type: 3}
+  - {fileID: 8300000, guid: bdc44a5c952063f4fae805a3fea0471b, type: 3}
+  - {fileID: 8300000, guid: 307c9bc4a27bbb147805674a1f020abe, type: 3}
+  - {fileID: 8300000, guid: aa48b6739d66b1a4fb416c5e0dd5f7c9, type: 3}
+  - {fileID: 8300000, guid: add52a412a7f6544f9b0d5a06e50899a, type: 3}
+  - {fileID: 8300000, guid: e1f1cdf3261ec5846a3b91e075899895, type: 3}
+  - {fileID: 8300000, guid: 3bef49bbce6384f4198599ed9e2d01df, type: 3}
   bal_praises:
-  - {fileID: 8300000, guid: 6bb608f7ed894d74caefc867a158b1c4, type: 3}
-  - {fileID: 8300000, guid: 862b82a9ae156e140a05c1531f795368, type: 3}
-  - {fileID: 8300000, guid: 8b39333cd293f6c41aedea74ff356182, type: 3}
-  - {fileID: 8300000, guid: 609debe7dd9af3b47b0cfccade751147, type: 3}
-  - {fileID: 8300000, guid: 295ee464f27f86c4a86ffc818b321ca3, type: 3}
+  - {fileID: 8300000, guid: d870436027b958d4a9bb8a12454db582, type: 3}
+  - {fileID: 8300000, guid: 82daca7c99dbc874aa4e7fd381ac5bc6, type: 3}
+  - {fileID: 8300000, guid: 002a47e9be499b24d9cc13c4979a58af, type: 3}
+  - {fileID: 8300000, guid: 63bbf5e3623453f48859a695f3beb8a0, type: 3}
+  - {fileID: 8300000, guid: ce4466e2d0c6aef47b46f568838224d4, type: 3}
   bal_problems:
-  - {fileID: 8300000, guid: 75a31a355975ac14d9cbe00e897b4fcf, type: 3}
-  - {fileID: 8300000, guid: d1ee5e9f78e862145b88b31493778dcd, type: 3}
-  - {fileID: 8300000, guid: 6c83df7cfa641f142b73de6fbdd81521, type: 3}
+  - {fileID: 8300000, guid: de776c9af38e0134284029a014ac4346, type: 3}
+  - {fileID: 8300000, guid: 6238a8739fc1849408e5565eaf2237df, type: 3}
+  - {fileID: 8300000, guid: 40adaec81bd791244aa67a308b88e319, type: 3}
   firstButton: {fileID: 114123703392571528}
   baldiAudio: {fileID: 82017697238300914}
 --- !u!82 &82017697238300914
@@ -1357,8 +1357,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "LOAD\nLOAD\nSTILL LOAD"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ae68a8c0edc27c8459ea58ac5cdf9d19, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1474,8 +1474,8 @@ MonoBehaviour:
       m_Calls: []
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ae68a8c0edc27c8459ea58ac5cdf9d19, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1591,8 +1591,8 @@ MonoBehaviour:
       m_Calls: []
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ae68a8c0edc27c8459ea58ac5cdf9d19, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1808,7 +1808,7 @@ MonoBehaviour:
   m_CaretWidth: 1
   m_ReadOnly: 0
   m_RichText: 1
-  m_GlobalFontAsset: {fileID: 11400000, guid: 61d0588e7e4b13e428e90dd384ff16a9, type: 2}
+  m_GlobalFontAsset: {fileID: 11400000, guid: 9d6eb67648e066d48bf44b96ce69636e, type: 2}
   m_OnFocusSelectAll: 1
   m_ResetOnDeActivation: 1
   m_RestoreOriginalTextOnEscape: 1
@@ -1901,8 +1901,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ENTER ANSWER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ae68a8c0edc27c8459ea58ac5cdf9d19, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2038,8 +2038,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ​
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ae68a8c0edc27c8459ea58ac5cdf9d19, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 000dece4d0b23fb458376df2e3d5d43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2153,7 +2153,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 69ef8a18876829c43a48bcb3e9e84e4f, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2173,7 +2173,7 @@ Animator:
   m_GameObject: {fileID: 1705390221481576}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 990c4da910b57bf429f1d33ee11e904b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 060ee9a54de22a844a33727093e818e6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 2
   m_ApplyRootMotion: 0
@@ -2233,7 +2233,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 4c50a41a8a2379a479dc7e5d8974ad62, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -2322,7 +2322,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: b36a5ff70d11c3d45b295833dd446de6, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2361,9 +2361,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 0777e158bf960e245882eae7779e663a, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 0777e158bf960e245882eae7779e663a, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 0777e158bf960e245882eae7779e663a, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2436,7 +2436,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 8b3d2cef3f381b34eb3b46ec27a55df6, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2475,9 +2475,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 01fd071523ca0704c82707053d21bf80, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 01fd071523ca0704c82707053d21bf80, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 01fd071523ca0704c82707053d21bf80, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2550,7 +2550,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 0cbf69082c075984685cd0849e762e3a, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2589,9 +2589,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 0e1100a5aa8e81c46b9e638959cf74e0, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 0e1100a5aa8e81c46b9e638959cf74e0, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 0e1100a5aa8e81c46b9e638959cf74e0, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2664,7 +2664,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 93510d9acddf6834b986e828f1553279, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2703,9 +2703,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 82c986611388c5b4e93f6b0c93bf2413, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 82c986611388c5b4e93f6b0c93bf2413, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 82c986611388c5b4e93f6b0c93bf2413, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2778,7 +2778,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 1adb565f328c7564e84f0687737e1efd, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2817,9 +2817,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 1c0acde4df9433b4a82dc6ecbf4b85f0, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 1c0acde4df9433b4a82dc6ecbf4b85f0, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 1c0acde4df9433b4a82dc6ecbf4b85f0, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2892,7 +2892,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: a2af6e306511b8646aa0a6e4ba7ff8e8, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2931,9 +2931,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 3cc03aae3e2870341882ab74da31571f, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 3cc03aae3e2870341882ab74da31571f, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 3cc03aae3e2870341882ab74da31571f, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3006,7 +3006,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: c453a80ec3fbf5b47b5d79536bc4d8c3, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3045,9 +3045,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 9023443b341b93843bf2510125d79a8d, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 9023443b341b93843bf2510125d79a8d, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 9023443b341b93843bf2510125d79a8d, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3120,7 +3120,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 70b635c30b866ca46931e391143b3ac6, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3159,9 +3159,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 63d0ebe73f0ed4447838b9e87bcf4a77, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 63d0ebe73f0ed4447838b9e87bcf4a77, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 63d0ebe73f0ed4447838b9e87bcf4a77, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3234,7 +3234,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 7d570ecdddf34364d8ce2b3114ae166e, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3273,9 +3273,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d8edf92b8b38b14459c3445a9d356d93, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: d8edf92b8b38b14459c3445a9d356d93, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: d8edf92b8b38b14459c3445a9d356d93, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3348,7 +3348,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: ffc4d45fd8c99314aab40c2e9f2b210e, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3387,9 +3387,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: b99e3122175de304da16e60b59aee91d, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: b99e3122175de304da16e60b59aee91d, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: b99e3122175de304da16e60b59aee91d, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3462,7 +3462,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 2fd788c7c826ec3408f934b9c7a74aae, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3501,9 +3501,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 32d4472526f52e34b943e3fd45862c19, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 32d4472526f52e34b943e3fd45862c19, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 32d4472526f52e34b943e3fd45862c19, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3576,7 +3576,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 154715f4c9d17b94f8abb38ab7f779c4, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3615,9 +3615,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 8a574f6b7f9990c4ab57897721260555, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 8a574f6b7f9990c4ab57897721260555, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 8a574f6b7f9990c4ab57897721260555, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3690,7 +3690,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 94f0de01091689743bf68effdc3141ca, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3729,9 +3729,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 05957ed859826c943a5449f4483bd496, type: 2}
+    m_PressedSprite: {fileID: 21300000, guid: 05957ed859826c943a5449f4483bd496, type: 2}
+    m_SelectedSprite: {fileID: 21300000, guid: 05957ed859826c943a5449f4483bd496, type: 2}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal

@@ -97,7 +97,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: d1f0ad464a7c9554ea6b008f16fd91a1, type: 2}
+  m_Motion: {fileID: 7400000, guid: 0e27ae3705cd2fe47ae8635772f6adc0, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:
@@ -110,7 +110,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Slime RUN
+  m_Name: DESE Run
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
@@ -123,7 +123,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: d1f0ad464a7c9554ea6b008f16fd91a1, type: 2}
+  m_Motion: {fileID: 7400000, guid: fce6fa819d52a13439dd158afd837291, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:

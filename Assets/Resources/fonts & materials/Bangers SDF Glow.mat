@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bangers SDF Glow
-  m_Shader: {fileID: 4800000, guid: 10eca7a1941806a4b89679305488c64e, type: 3}
+  m_Shader: {fileID: 4800000, guid: 98406a6cb0dac6246bcc76fcdd289bff, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -34,11 +34,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: 2e8b99ca63053f149aa975cd854c42cf, type: 3}
+        m_Texture: {fileID: 2800000, guid: 783b83725ec44234998452c2b39b6b3c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 71920961e0a0295499c2af4a4cd0c50e, type: 3}
+        m_Texture: {fileID: 2800000, guid: c0dc9cc31bdd69d4293606dce6c8a035, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:

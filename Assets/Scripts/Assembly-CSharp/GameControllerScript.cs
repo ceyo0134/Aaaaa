@@ -47,8 +47,6 @@ public class GameControllerScript : MonoBehaviour
 
 	public AudioClip ChaseMusic;
 
-	public AudioClip mus_ChaseIntro;
-
 	[Tooltip("Required amount of Notebooks to open the Yellow Swing Doors")]
 	public int SwingDoorsNotebooks;
 
@@ -79,8 +77,8 @@ public class GameControllerScript : MonoBehaviour
 	[Header("Item Settings")]
 	public string[] itemNames = new string[12]
 	{
-		"HicBisi", "TeoriÇikolata", "Yellow Door Lock", "Müdüsün Enahtar", "TeoriSoda", "TeoriCoin", "Outro Kaseti", "Saat", "WD-NoSquee (Door Type)", "Kurtarıcı Makas",
-		"Büyük Botlar", "Teleportation Teleporter"
+		"Nothing", "Energy flavored Zesty Bar", "Yellow Door Lock", "Principal's Keys", "BSODA", "Quarter", "Baldi Anti Hearing and Disorienting Tape", "Alarm Clock", "WD-NoSquee (Door Type)", "Safety Scissors",
+		"Big Ol' Boots", "Teleportation Teleporter"
 	};
 
 	[Header("Player Settings")]
@@ -205,8 +203,6 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject baldiTutor;
 
 	public GameObject baldi;
-
-	public BaldiScript baldiScr2;
 
 	public BaldiScript baldiScrpt;
 
@@ -465,7 +461,7 @@ public class GameControllerScript : MonoBehaviour
 
 	private void UpdateNotebookCount()
 	{
-		notebookCount.text = notebooks + "/14 ";
+		notebookCount.text = notebooks + "/14 ObezBooks";
 		if (notebooks == 14)
 		{
 			ActivateFinaleMode();
@@ -475,6 +471,10 @@ public class GameControllerScript : MonoBehaviour
 	public void CollectNotebook()
 	{
 		notebooks++;
+		if (notebooks == 2 && NotebookImageFade.Instance != null)
+		{
+			NotebookImageFade.Instance.Play();
+		}
 		if (showNumberSound)
 		{
 			audioDevice.PlayOneShot(NumberSound);
@@ -530,16 +530,8 @@ public class GameControllerScript : MonoBehaviour
 
 	private IEnumerator PlayChaseMusicAfterDelay()
 	{
-		yield return null;
-		if (mus_ChaseIntro != null)
-		{
-			chaseMusicSource.Stop();
-			chaseMusicSource.loop = false;
-			chaseMusicSource.clip = mus_ChaseIntro;
-			chaseMusicSource.Play();
-			yield return new WaitForSecondsRealtime(5.266f);
-		}
-		chaseMusicSource.clip = ChaseMusic;
+		float seconds = ((baldiSettingsList.Count > 0) ? baldiSettingsList[0].baldiWaitTime : 5f);
+		yield return new WaitForSeconds(seconds);
 		chaseMusicSource.loop = true;
 		chaseMusicSource.Play();
 	}

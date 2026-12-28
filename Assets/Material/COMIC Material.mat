@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: COMIC Material
-  m_Shader: {fileID: 4800000, guid: f65847fccb2e06448a0774cbf702c6b6, type: 3}
+  m_Shader: {fileID: 4800000, guid: 3aa9cc30ac54ef648a7cad31193e57f4, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -28,7 +28,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 032a744fb31e380439baab0a534e9ea8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1a41268a2f27b064b805e400da3abf7f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

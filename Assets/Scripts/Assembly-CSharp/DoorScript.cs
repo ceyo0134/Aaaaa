@@ -8,8 +8,6 @@ public class DoorScript : MonoBehaviour
 
 	public BaldiScript baldi;
 
-	public BaldiScript baldiScr2;
-
 	public MeshCollider barrier;
 
 	public MeshCollider trigger;

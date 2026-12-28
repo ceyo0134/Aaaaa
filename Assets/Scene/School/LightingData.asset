@@ -51,17 +51,8 @@ LightingDataAsset:
     m_SystemAtlases: []
     m_TerrainChunks: []
   m_EnlightenSceneMappingRendererIDs: []
-  m_Lights:
-  - targetObject: 20724
-    targetPrefab: 0
-  m_LightBakingOutputs:
-  - serializedVersion: 2
-    probeOcclusionLightIndex: -1
-    occlusionMaskChannel: -1
-    lightmapBakeMode:
-      lightmapBakeType: 4
-      mixedLightingMode: 2
-    isBaked: 0
+  m_Lights: []
+  m_LightBakingOutputs: []
   m_BakedReflectionProbeCubemapCacheFiles: []
   m_BakedReflectionProbeCubemaps: []
   m_BakedReflectionProbes: []

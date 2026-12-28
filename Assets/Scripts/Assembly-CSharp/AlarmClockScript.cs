@@ -6,8 +6,6 @@ public class AlarmClockScript : MonoBehaviour
 {
 	public BaldiScript baldi;
 
-	public BaldiScript baldiScr2;
-
 	public List<BaldiScript> baldiList;
 
 	[Header("Alarm Settings")]

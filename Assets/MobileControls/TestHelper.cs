@@ -48,7 +48,7 @@ public class TestHelper : MonoBehaviour
 		}
 		if (Input.GetKeyDown(KeyCode.F8))
 		{
-			string[] levels = { "School Easy", "Jan School", "Kolay Jan School", "Oğlum Salın Lan", "BEN TEORİ187" };
+			string[] levels = { "School Easy", "School BEN KURİM", "School Slime" };
 			string next = levels[level++ % levels.Length];
 			Debug.Log("Test: bolum " + next);
 			Time.timeScale = 1f;

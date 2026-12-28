@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Roboto-Bold SDF Material
-  m_Shader: {fileID: 4800000, guid: 5f27db8ec3e030948b4e7b225d4b1792, type: 3}
+  m_Shader: {fileID: 4800000, guid: 26993e6c19b144548bae321f973dc952, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 5c3d3145b697cb546a83e43e2d506584, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7acccb5ef6cb6e94489755425cc1635a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

@@ -6,8 +6,6 @@ public class SwingingDoorScript : MonoBehaviour
 
 	public BaldiScript baldi;
 
-	public BaldiScript baldiScr2;
-
 	public MeshCollider barrier;
 
 	public GameObject obstacle;

@@ -8,7 +8,7 @@ LightingDataAsset:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LightingData
-  m_Scene: {fileID: 102900000, guid: 63f17074ff7f5f7fb441cafeffe59be7, type: 3}
+  m_Scene: {fileID: 102900000, guid: 7ef5c9ad7e28579d986cad92ac7d7c03, type: 3}
   m_Lightmaps: []
   m_AOTextures: []
   m_LightmapsCacheFiles: []
@@ -51,17 +51,8 @@ LightingDataAsset:
     m_SystemAtlases: []
     m_TerrainChunks: []
   m_EnlightenSceneMappingRendererIDs: []
-  m_Lights:
-  - targetObject: 20689
-    targetPrefab: 0
-  m_LightBakingOutputs:
-  - serializedVersion: 2
-    probeOcclusionLightIndex: -1
-    occlusionMaskChannel: -1
-    lightmapBakeMode:
-      lightmapBakeType: 4
-      mixedLightingMode: 2
-    isBaked: 0
+  m_Lights: []
+  m_LightBakingOutputs: []
   m_BakedReflectionProbeCubemapCacheFiles: []
   m_BakedReflectionProbeCubemaps: []
   m_BakedReflectionProbes: []
