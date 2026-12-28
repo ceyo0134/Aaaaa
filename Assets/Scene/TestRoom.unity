@@ -86,8 +86,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 07a547a1ac00a1244b61f716c34e78bf, type: 2}
-  m_LightingSettings: {fileID: 850595691, guid: f9d67a16fafb28d4a9c856fd5b0c4c61, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: a7b2a090ca0988940b32b8e1bc1f76dd, type: 2}
+  m_LightingSettings: {fileID: 850595691, guid: a9b11d153790fce44a69a42386645bf1, type: 2}
 --- !u!196 &94
 NavMeshSettings:
   serializedVersion: 2
@@ -111,7 +111,7 @@ NavMeshSettings:
     preserveTilesOutsideBounds: 0
     debug:
       m_Flags: 0
-  m_NavMeshData: {fileID: 23800000, guid: 62e814331c0d7344f925db9abdc4bc1b, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: f56c5eddd41490c49a0ea816c5cf818f, type: 2}
 --- !u!1 &2
 GameObject:
   serializedVersion: 6
@@ -886,7 +886,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -928,7 +928,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1012,7 +1012,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1054,7 +1054,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1096,7 +1096,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1138,7 +1138,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1180,7 +1180,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1222,7 +1222,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1264,7 +1264,7 @@ MeshRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 34feadd7ad5c5314a866e6365e704415, type: 2}
+  - {fileID: 2100000, guid: b5769f1a5e3c6994ca8e17cca6d06c47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1812,7 +1812,7 @@ AudioSource:
   m_GameObject: {fileID: 4}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: f11336b497c8e244a862f9980f32e6d2, type: 3}
+  m_audioClip: {fileID: 8300000, guid: f0a2853c56d934b489f50b1785a550ec, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -2205,7 +2205,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 515e89c5eab8b6f45afaee2fc10193e5, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 66ac9578d4830094a9738611dabc7530, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2257,7 +2257,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 515e89c5eab8b6f45afaee2fc10193e5, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 66ac9578d4830094a9738611dabc7530, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2309,7 +2309,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: f1a27b56dbde1da419e5a73a5f2b6362, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 56900cc71d9bf1546b4a7e815ecd293b, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2370,7 +2370,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   test: {fileID: 83}
-  testHit: {fileID: 8300000, guid: 7a005687ba9a6444b936de994f005d81, type: 3}
+  testHit: {fileID: 8300000, guid: dc944c4a982650b4397c3bfb9d04aa55, type: 3}
 --- !u!114 &103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2383,7 +2383,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c5c17e316697fa6b656a99abdd16f4, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  gc: {fileID: 0}
   debug: 0
   turnSpeed: 15
   str: 0
@@ -2403,18 +2402,18 @@ MonoBehaviour:
   player: {fileID: 37}
   wanderTarget: {fileID: 28}
   aud_Found:
-  - {fileID: 8300000, guid: ca171805bebb2874c8513a2be23d006a, type: 3}
-  - {fileID: 8300000, guid: 7eabaf500e6998e41b4db00190fbb112, type: 3}
+  - {fileID: 8300000, guid: 3e6c33bd765f2be4d8c334506950755e, type: 3}
+  - {fileID: 8300000, guid: 6b10337b60c82264092f49c356b8810f, type: 3}
   aud_Lost:
-  - {fileID: 8300000, guid: b84165e269d95dc44860e26f14147084, type: 3}
-  - {fileID: 8300000, guid: e3045a1a29627944a95e000dc98e55ff, type: 3}
+  - {fileID: 8300000, guid: 8f2f6f6b1702f974e93cab8601f1a1aa, type: 3}
+  - {fileID: 8300000, guid: 511141c2f74c5194b9617d081281122d, type: 3}
   aud_Hug:
-  - {fileID: 8300000, guid: 19b7fbba11443054a8e4801595e1d20c, type: 3}
-  - {fileID: 8300000, guid: 5c110bb6ef36bf344949de153a0e0563, type: 3}
+  - {fileID: 8300000, guid: 1139404cd8bb8ec49a0dc1847728fda0, type: 3}
+  - {fileID: 8300000, guid: 8e77f54d390e48244a3018baef2e5460, type: 3}
   aud_Random:
-  - {fileID: 8300000, guid: 626769dc66f678848a2d42ea99c41011, type: 3}
-  - {fileID: 8300000, guid: c90c793c86695e045b391dd335ccb8d2, type: 3}
-  audBang: {fileID: 8300000, guid: d7310b7d027655d418884e4b7a6c56d7, type: 3}
+  - {fileID: 8300000, guid: e4581ce13c3614241b11a476b3620bde, type: 3}
+  - {fileID: 8300000, guid: 854be8bb18e185c4eaa8e1a039d753f8, type: 3}
+  audBang: {fileID: 8300000, guid: 6bb38a57591b9af49b3c4a9683ff19a0, type: 3}
   audioDevice: {fileID: 81}
   motorAudio: {fileID: 82}
 --- !u!114 &104
@@ -2455,7 +2454,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   aiLocation: {fileID: 28}
   sounds:
-  - {fileID: 8300000, guid: 7a005687ba9a6444b936de994f005d81, type: 3}
+  - {fileID: 8300000, guid: dc944c4a982650b4397c3bfb9d04aa55, type: 3}
   audioDevice: {fileID: 83}
 --- !u!114 &107
 MonoBehaviour:
@@ -2555,22 +2554,22 @@ MonoBehaviour:
   cam: {fileID: 34}
   body: {fileID: 24}
   sprites:
-  - {fileID: 21300000, guid: 6bc61a9e4edacec4eb6eabf9b9b4591e, type: 2}
-  - {fileID: 21300000, guid: 33d46ef6a58fa6b46aed7f61039cb190, type: 2}
-  - {fileID: 21300000, guid: ef14ead33978408418264f6c0c2dbd0e, type: 2}
-  - {fileID: 21300000, guid: ea7640fa261f46a488889edbdebae328, type: 2}
-  - {fileID: 21300000, guid: f1a27b56dbde1da419e5a73a5f2b6362, type: 2}
-  - {fileID: 21300000, guid: 50af68965eb639a4a90de21b80ff4ae1, type: 2}
-  - {fileID: 21300000, guid: ba39b95306447ae46986dc205565f762, type: 2}
-  - {fileID: 21300000, guid: c1c21758edfc07240b73824aa4712313, type: 2}
-  - {fileID: 21300000, guid: b2a37ff59538a0448ad8df64992a59b3, type: 2}
-  - {fileID: 21300000, guid: 17187e419572b504486c20901f571977, type: 2}
-  - {fileID: 21300000, guid: e96962fdea6bf0d4e9a4610710d5146a, type: 2}
-  - {fileID: 21300000, guid: ab5282d677a5d7849b1fb339f67658ef, type: 2}
-  - {fileID: 21300000, guid: f2e938280d7178d48bd7cc8a0db20585, type: 2}
-  - {fileID: 21300000, guid: 66eb62b66a8eafe4a99ed525ebac601b, type: 2}
-  - {fileID: 21300000, guid: e339c208e9fae5f47b107d2c4cb89fd9, type: 2}
-  - {fileID: 21300000, guid: ad442deae7751fc4799fd42ce34a8e1e, type: 2}
+  - {fileID: 21300000, guid: d34d07972aff8f944bf45b081c24e6ed, type: 2}
+  - {fileID: 21300000, guid: c73abccccc214ed4cab5855cd1d82ef5, type: 2}
+  - {fileID: 21300000, guid: c9364650350081548a13da5c896a9e4c, type: 2}
+  - {fileID: 21300000, guid: 301b5c1cee1c48a44a8dedb6a2790262, type: 2}
+  - {fileID: 21300000, guid: 56900cc71d9bf1546b4a7e815ecd293b, type: 2}
+  - {fileID: 21300000, guid: bf06c04952564e54294a4769847a2c0b, type: 2}
+  - {fileID: 21300000, guid: b5701ca6564ca0e4898476c46918e006, type: 2}
+  - {fileID: 21300000, guid: 39a5970b3278fad4e8f28edd998cf878, type: 2}
+  - {fileID: 21300000, guid: aabd226c338693547b4cb4b0896cee8f, type: 2}
+  - {fileID: 21300000, guid: bc2541d27ed3d0646be201d3d95e10e0, type: 2}
+  - {fileID: 21300000, guid: 1a1668c185cfba14a87954ceb1afadd5, type: 2}
+  - {fileID: 21300000, guid: 987ca85a2ff51a7429b8ce921a7740ab, type: 2}
+  - {fileID: 21300000, guid: 1f89180291b43af4b834ddc1846744f7, type: 2}
+  - {fileID: 21300000, guid: bc35b822ec8615043922271207e2910e, type: 2}
+  - {fileID: 21300000, guid: 66b5ccf0cf8d95a448b198ad3b628ab7, type: 2}
+  - {fileID: 21300000, guid: f08dfbdadbab8d3439efa27e0c370805, type: 2}
 --- !u!114 &111
 MonoBehaviour:
   m_ObjectHideFlags: 0

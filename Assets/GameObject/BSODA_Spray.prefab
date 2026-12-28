@@ -168,7 +168,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   speed: 20
-  lifeSpan: 30
 --- !u!4 &4061268324235159
 Transform:
   serializedVersion: 2
@@ -225,7 +224,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 6a13cd6db2a4fe049a03db76f0bfeee4, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 5af60db6a4f044e4a9f66e5fe0003cc0, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

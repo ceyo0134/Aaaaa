@@ -5,6 +5,23 @@ using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
+	[Header("Baslangic Hizlari")]
+	public float baslangicWalkSpeed = 12f;
+
+	public float baslangicRunSpeed = 18f;
+
+	[Header("Kovalamaca Hiz Ayari")]
+	public float chaseHizCarpani = 1f;
+
+	[Header("Kovalamaca Hareket Dongu Sesi")]
+	public AudioSource chaseHareketAudioSource;
+
+	public AudioClip chaseMusicClip;
+
+	public AudioClip yurumeDonguSesi;
+
+	public AudioClip kosmaDonguSesi;
+
 	public GameControllerScript gc;
 
 	public BaldiScript baldi;
@@ -39,9 +56,9 @@ public class PlayerScript : MonoBehaviour
 
 	public float mouseSensitivity;
 
-	public float walkSpeed;
+	public float walkSpeed = 12f;
 
-	public float runSpeed;
+	public float runSpeed = 18f;
 
 	public float slowSpeed;
 
@@ -83,6 +100,8 @@ public class PlayerScript : MonoBehaviour
 
 	private void Start()
 	{
+		walkSpeed = baslangicWalkSpeed;
+		runSpeed = baslangicRunSpeed;
 		height = transform.position.y;
 		stamina = maxStamina;
 		playerRotation = transform.rotation;
@@ -93,6 +112,17 @@ public class PlayerScript : MonoBehaviour
 		}
 		principalBugFixer = 1;
 		flipaturn = 1f;
+		if (chaseHareketAudioSource == null)
+		{
+			chaseHareketAudioSource = GetComponent<AudioSource>();
+		}
+		if (chaseHareketAudioSource == null)
+		{
+			chaseHareketAudioSource = gameObject.AddComponent<AudioSource>();
+		}
+		chaseHareketAudioSource.playOnAwake = false;
+		chaseHareketAudioSource.loop = true;
+		chaseHareketAudioSource.spatialBlend = 0f;
 	}
 
 	private void Update()
@@ -102,6 +132,7 @@ public class PlayerScript : MonoBehaviour
 		PlayerMove();
 		StaminaCheck();
 		GuiltCheck();
+		ChaseHareketSesiKontrol();
 		if (cc.velocity.magnitude > 0f)
 		{
 			gc.LockMouse();
@@ -117,6 +148,66 @@ public class PlayerScript : MonoBehaviour
 		}
 		sweeping = false;
 		hugging = false;
+	}
+
+	private bool ChaseMusicClipOynuyorMu()
+	{
+		if (gc == null || gc.chaseMusic == null || !gc.chaseMusic.isPlaying || gc.chaseMusic.clip == null)
+		{
+			return false;
+		}
+		if (chaseMusicClip != null)
+		{
+			return gc.chaseMusic.clip == chaseMusicClip;
+		}
+		return gc.chaseMusic.clip.name == "ChaseMusic";
+	}
+
+	private void ChaseHareketSesiKontrol()
+	{
+		if (chaseHareketAudioSource == null)
+		{
+			return;
+		}
+		bool flag = ChaseMusicClipOynuyorMu();
+		bool flag2 = Time.timeScale > 0f && !gameOver && !jumpRope && (gc == null || !gc.learningActive);
+		bool flag3 = cc != null && cc.velocity.magnitude > 0.1f;
+		bool flag4 = flag3 && stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run);
+		if (!flag || !flag2 || !flag3)
+		{
+			if (chaseHareketAudioSource.isPlaying)
+			{
+				chaseHareketAudioSource.Stop();
+			}
+			return;
+		}
+		AudioClip audioClip;
+		if (flag4)
+		{
+			audioClip = ((kosmaDonguSesi != null) ? kosmaDonguSesi : yurumeDonguSesi);
+		}
+		else
+		{
+			audioClip = ((yurumeDonguSesi != null) ? yurumeDonguSesi : kosmaDonguSesi);
+		}
+		if (audioClip == null)
+		{
+			if (chaseHareketAudioSource.isPlaying)
+			{
+				chaseHareketAudioSource.Stop();
+			}
+			return;
+		}
+		chaseHareketAudioSource.loop = true;
+		if (chaseHareketAudioSource.clip != audioClip)
+		{
+			chaseHareketAudioSource.clip = audioClip;
+			chaseHareketAudioSource.Play();
+		}
+		else if (!chaseHareketAudioSource.isPlaying)
+		{
+			chaseHareketAudioSource.Play();
+		}
 	}
 
 	private void MouseMove()
@@ -138,7 +229,7 @@ public class PlayerScript : MonoBehaviour
 		Vector3 movement = transform.right * smoothStick.x + transform.forward * smoothStick.y;
 		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
-			playerSpeed = gc.PlayerRunSpeed;
+			playerSpeed = runSpeed;
 			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
 			{
 				ResetGuilt("running", 0.1f);
@@ -146,7 +237,7 @@ public class PlayerScript : MonoBehaviour
 		}
 		else
 		{
-			playerSpeed = gc.PlayerSpeed;
+			playerSpeed = walkSpeed;
 		}
 		playerSpeed *= Time.deltaTime;
 		moveDirection = movement * playerSpeed;
@@ -174,7 +265,7 @@ public class PlayerScript : MonoBehaviour
 		{
 			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) & (stamina > 0f))
 			{
-				stamina -= gc.PlayerStaminaRate * Time.deltaTime;
+				stamina -= staminaRate * Time.deltaTime;
 			}
 			if ((stamina < 0f) & (stamina > -5f))
 			{
@@ -183,7 +274,7 @@ public class PlayerScript : MonoBehaviour
 		}
 		else if (stamina < maxStamina)
 		{
-			stamina += gc.PlayerStaminaRate * Time.deltaTime;
+			stamina += staminaRate * Time.deltaTime;
 		}
 		staminaBar.value = stamina / maxStamina * 100f;
 	}
@@ -196,7 +287,7 @@ public class PlayerScript : MonoBehaviour
 			RenderSettings.skybox = blackSky;
 			StartCoroutine(KeepTheHudOff());
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 1f))
+		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
 		{
 			ActivateJumpRope();
 		}
@@ -287,5 +378,17 @@ public class PlayerScript : MonoBehaviour
 			yield return null;
 		}
 		bootsActive = false;
+	}
+
+	public void SetHizlar(float yeniWalkSpeed, float yeniRunSpeed)
+	{
+		walkSpeed = yeniWalkSpeed;
+		runSpeed = yeniRunSpeed;
+	}
+
+	public void KovalamacaHizlariniUygula(float hedefWalkSpeed, float hedefRunSpeed)
+	{
+		walkSpeed = hedefWalkSpeed * chaseHizCarpani;
+		runSpeed = hedefRunSpeed * chaseHizCarpani;
 	}
 }

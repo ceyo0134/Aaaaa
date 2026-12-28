@@ -5,13 +5,27 @@ public class TextUnderliner : MonoBehaviour
 {
 	public TMP_Text text;
 
-	public void Underline()
+	private void Start()
 	{
-		text.fontStyle = FontStyles.Underline;
+		if (text != null)
+		{
+			text.enabled = false;
+		}
 	}
 
-	public void Ununderline()
+	public void ShowText()
 	{
-		text.fontStyle = FontStyles.Normal;
+		if (text != null)
+		{
+			text.enabled = true;
+		}
+	}
+
+	public void HideText()
+	{
+		if (text != null)
+		{
+			text.enabled = false;
+		}
 	}
 }

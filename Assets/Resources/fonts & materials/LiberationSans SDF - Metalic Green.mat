@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LiberationSans SDF - Metalic Green
-  m_Shader: {fileID: 4800000, guid: 10eca7a1941806a4b89679305488c64e, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6bd3415a548c1ff46bb6df5140e91b72, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -36,15 +36,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: da748c9a23009e2479771bb85c4761c5, type: 3}
+        m_Texture: {fileID: 2800000, guid: ba247c6b4fd30a7469daf315da5c5fe6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 59365330832de77498b5e527ba5e9871, type: 3}
+        m_Texture: {fileID: 2800000, guid: a5f6fca556c260f41bb3f8785b28003b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: de2529e2a6ae98442a077cca95d008da, type: 3}
+        m_Texture: {fileID: 2800000, guid: de6e51ed6fa1fbd4a9e76c60ff4455ca, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

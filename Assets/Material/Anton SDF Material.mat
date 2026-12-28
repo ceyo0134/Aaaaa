@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Anton SDF Material
-  m_Shader: {fileID: 4800000, guid: 5f27db8ec3e030948b4e7b225d4b1792, type: 3}
+  m_Shader: {fileID: 4800000, guid: a2e50b4dbc4805845a59989bbeacabd4, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: e916a063c736d874da3a024451789ec7, type: 3}
+        m_Texture: {fileID: 2800000, guid: e159d3178f1bcc6489946fc4ba4f5d2d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

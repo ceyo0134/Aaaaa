@@ -24,27 +24,27 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _BackTex:
-        m_Texture: {fileID: 2800000, guid: cfe86897855cb1847851fb776b74c98d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2ca3f06bf3a7c20479d8f918bd8098bb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _DownTex:
-        m_Texture: {fileID: 2800000, guid: 3dba09ab4b8b57c4da6dfa87f2af4656, type: 3}
+        m_Texture: {fileID: 2800000, guid: df5c87f222615cb40ab7788fa9889a7f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FrontTex:
-        m_Texture: {fileID: 2800000, guid: 8ee766f4bdc54c04c94bb89690915aea, type: 3}
+        m_Texture: {fileID: 2800000, guid: 99c7e48aaf2732242922508b3eae79dd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _LeftTex:
-        m_Texture: {fileID: 2800000, guid: 62d357d365f688b4c98580fab455dbf8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 74e0e89fa364bef4ebbebc4fa8c2f4c2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _RightTex:
-        m_Texture: {fileID: 2800000, guid: 498f7977b1bef804ebe7dfdbb772a17e, type: 3}
+        m_Texture: {fileID: 2800000, guid: c7237d15b8260e643b621aaecea9918a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _UpTex:
-        m_Texture: {fileID: 2800000, guid: 6976d1d3d87180445ad54fb4d784025d, type: 3}
+        m_Texture: {fileID: 2800000, guid: ef85c984d8a17dc4fa267baa4c61aaf3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

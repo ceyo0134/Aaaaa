@@ -7,44 +7,56 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scene/Warning.unity
-    guid: 8f5a88792c678c1499a3683a35f2307d
+    guid: 99286f9a2d8c89d4c95c87787dfa573b
   - enabled: 1
     path: Assets/Scene/MainMenu.unity
-    guid: a3d2380d8e6e51d449e3ae34ca836628
+    guid: 9c831aa655a131a469981a009dcdeced
   - enabled: 1
     path: Assets/Scene/School.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
     path: Assets/Scene/GameOver.unity
-    guid: c53823aedc88594458657e7c47d446a5
+    guid: 1f12f65b987cbf945b5f06770e3f356d
   - enabled: 1
     path: Assets/Scene/Results.unity
-    guid: 3396b3ff503ff1b4ea526cee1ec2b99e
+    guid: a223901c79e706240946e8764f16deba
   - enabled: 1
     path: Assets/Scene/Secret.unity
-    guid: 419f2cd3cf4de57408a540f37133be0a
+    guid: 199952e1d2a1454499a573c688a4f22b
   - enabled: 1
     path: Assets/Scene/TestRoom.unity
-    guid: 2a1fa60a199c7664fb39009b73eafdb6
+    guid: 27f05d9c4fd3c1e48b90e90d211f96b5
   - enabled: 1
-    path: Assets/Scene/GameOverVideo.unity
-    guid: d94474f365c921a46ae1a590506495dc
+    path: Assets/Scene/TUE AND TUA.unity
+    guid: a9a90078af9952f8a22861d5f82e01ed
   - enabled: 1
-    path: Assets/Scene/ResultsVideo.unity
-    guid: a1ef9e1fb5c641f439a5e62a7a7c7f9b
+    path: Assets/Scene/TEMU EYM.unity
+    guid: 5286efc404e057e18f2537d5f8d9ce8d
   - enabled: 1
-    path: Assets/Scene/School Easy.unity
-    guid: 63f17074ff7f5f7fb441cafeffe59be7
+    path: Assets/Scene/BENKELIMADAMIM.unity
+    guid: 1592a4cee31252f8b824247b206fd8ba
   - enabled: 1
-    path: Assets/Scene/Jan School.unity
-    guid: dcf76c2d1c5c5fc59d966eb5b3d0c984
+    path: Assets/Scene/TUD.unity
+    guid: 0ae636242ee753e2840317736b553bc0
   - enabled: 1
-    path: Assets/Scene/Oğlum Salın Lan.unity
-    guid: cfff0ce4ee955d5b8df4fcafd472ace3
+    path: Assets/Scene/Zom Zom.unity
+    guid: 7bdaa2c136ee53d9b33e254344416c18
   - enabled: 1
-    path: Assets/Scene/Kolay Jan School.unity
-    guid: c8a93326c3ea5fb29f2f344076979c22
+    path: Assets/Scene/Ne bilem olm.unity
+    guid: 95a779385d3159968ff2b191dbe28fcb
   - enabled: 1
-    path: Assets/Scene/BEN TEORİ187.unity
-    guid: 50b3f3d0798e5e22ad51dbc205b1593a
+    path: Assets/Scene/BBM.unity
+    guid: ca78a1c1c6e259ad8224ed8a9d567087
+  - enabled: 1
+    path: Assets/Scene/BebeAIA.unity
+    guid: b316079b0d5d5f5e90066e2f770079ec
+  - enabled: 1
+    path: Assets/Scene/KSE.unity
+    guid: 666021dd858950afacdc65bce61116a5
+  - enabled: 1
+    path: Assets/Scene/AIA.unity
+    guid: 459b9e1ba3ab5fa29505d30f501c513b
+  - enabled: 1
+    path: Assets/Scene/BELALILAR.unity
+    guid: afd54652c66b56c7b7bed04bf5bcdae7
   m_configObjects: {}

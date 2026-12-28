@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4f11fb842f6bb7c4f8dd80fe7377b13b, type: 2}
+  m_Sprite: {fileID: 21300000, guid: bb29dfef63c8c6c408847ec5c2711554, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -111,12 +111,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dd50e1208bcda29d9c61161ddea6534, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  timeLeft: 0
   baldi: {fileID: 0}
-  baldiScr2: {fileID: 0}
-  baldiList: []
-  alarmDuration: 5
-  alarmPriority: 100
-  alarmSound: {fileID: 0}
+  ring: {fileID: 8300000, guid: c3dc368459ff7c44f8f94c4f4ad1b871, type: 3}
+  audioDevice: {fileID: 82884547391421755}
 --- !u!82 &82884547391421755
 AudioSource:
   serializedVersion: 4
@@ -127,7 +125,7 @@ AudioSource:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 03a1b7a6d59a5ce468a1ae1901b2ce74, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 905fa76fa45dfbc4f98dc096197725e7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
