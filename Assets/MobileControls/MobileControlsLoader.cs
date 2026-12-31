@@ -86,6 +86,7 @@ public static class MobileControlsLoader
 		}
 		EnlargeInventory(game, 1.25f);
 		GameObject rig = Object.Instantiate(prefab);
+		WideScreenFix.FixHud(game);
 		rig.AddComponent<MobileControlsVisibility>();
 		TestHelper.AttachIfRequested(rig, game);
 		Debug.Log("Mobil kontroller eklendi");

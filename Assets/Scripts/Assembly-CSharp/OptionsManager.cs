@@ -13,7 +13,7 @@ public class OptionsManager : MonoBehaviour
 	{
 		if (PlayerPrefs.HasKey("OptionsSet"))
 		{
-			slider.value = PlayerPrefs.GetFloat("MouseSensitivity");
+			slider.value = PlayerPrefs.GetFloat("MouseSensitivity", 2f);
 			if (PlayerPrefs.GetInt("Rumble") == 1)
 			{
 				rumble.isOn = true;

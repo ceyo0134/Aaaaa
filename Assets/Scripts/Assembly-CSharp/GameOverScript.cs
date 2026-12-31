@@ -1,61 +1,78 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
+using UnityEngine.Video;
 
 public class GameOverScript : MonoBehaviour
 {
-	private Image image;
+	[Header("Ayarlar")]
+	public VideoPlayer videoPlayer;
 
-	private float delay;
+	public string LoadScene = "MainMenu";
 
-	public Sprite[] images = new Sprite[5];
+	private bool gecisYapildi;
 
-	public Sprite rare;
+	private bool videoBasladi;
 
-	private float chance;
-
-	private AudioSource audioDevice;
-
-	public string LoadScene;
+	private float gecenSure;
 
 	private void Start()
 	{
-		image = GetComponent<Image>();
-		audioDevice = GetComponent<AudioSource>();
-		delay = 5f;
-		chance = Random.Range(1f, 99f);
-		if (chance < 98f)
+		Time.timeScale = 1f;
+		if (videoPlayer == null)
 		{
-			int num = Mathf.RoundToInt(Random.Range(0f, 4f));
-			image.sprite = images[num];
+			videoPlayer = Object.FindObjectOfType<VideoPlayer>();
+		}
+		if (videoPlayer != null)
+		{
+			videoPlayer.isLooping = false;
+			videoPlayer.loopPointReached += VideoBitti;
+			videoPlayer.Play();
 		}
 		else
 		{
-			image.sprite = rare;
+			Debug.LogError("HATA: GameOver sahnesinde VideoPlayer bulunamadı!");
 		}
 	}
 
 	private void Update()
 	{
-		delay -= 1f * Time.deltaTime;
-		if (!(delay <= 0f))
+		gecenSure += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+		if (gecenSure > (videoBasladi ? 20f : 6f))
 		{
+			SahneyeGec();
 			return;
 		}
-		if (chance < 98f)
+		if (!gecisYapildi && !(videoPlayer == null))
 		{
+			if (videoPlayer.isPlaying)
+			{
+				videoBasladi = true;
+			}
+			if (videoBasladi && !videoPlayer.isPlaying)
+			{
+				SahneyeGec();
+			}
+		}
+	}
+
+	private void VideoBitti(VideoPlayer vp)
+	{
+		SahneyeGec();
+	}
+
+	private void SahneyeGec()
+	{
+		if (!gecisYapildi)
+		{
+			gecisYapildi = true;
+			if (videoPlayer != null)
+			{
+				videoPlayer.loopPointReached -= VideoBitti;
+			}
+			Time.timeScale = 1f;
+			Cursor.lockState = CursorLockMode.None;
+			Cursor.visible = true;
 			SceneManager.LoadScene(LoadScene);
-			return;
-		}
-		image.transform.localScale = new Vector3(5f, 5f, 1f);
-		image.color = Color.red;
-		if (!audioDevice.isPlaying)
-		{
-			audioDevice.Play();
-		}
-		if (delay <= -5f)
-		{
-			Application.Quit();
 		}
 	}
 }

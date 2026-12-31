@@ -17,7 +17,7 @@ public class BaldiScript : MonoBehaviour
 
 	public float baldiWait;
 
-	public float baldiSpeedScale = 1f;
+	public float baldiSpeedScale;
 
 	private float moveFrames;
 
@@ -59,35 +59,11 @@ public class BaldiScript : MonoBehaviour
 
 	private NavMeshAgent agent;
 
-	public GameControllerScript gc;
-
-	public float baldiSpeed = 35f;
-
-	private bool hasStartedChasing;
-
 	private void Start()
 	{
 		baldiAudio = GetComponent<AudioSource>();
 		agent = GetComponent<NavMeshAgent>();
-		if (gc != null && gc.baldiSettingsList != null)
-		{
-			foreach (BaldiSettings baldiSettings in gc.baldiSettingsList)
-			{
-				if (baldiSettings.baldiObject == gameObject)
-				{
-					baldiSpeed = baldiSettings.baldiSpeed;
-					baseTime = baldiSettings.baldiWaitTime;
-					baldiWait = baseTime;
-					break;
-				}
-			}
-		}
-		if (baldiWait == 0f)
-		{
-			baldiWait = baseTime;
-		}
-		timeToMove = baldiWait;
-		hasStartedChasing = false;
+		timeToMove = 3f;
 		Wander();
 		if (PlayerPrefs.GetInt("Rumble") == 1)
 		{
@@ -100,20 +76,23 @@ public class BaldiScript : MonoBehaviour
 		if (timeToMove > 0f)
 		{
 			timeToMove -= 1f * Time.deltaTime;
+			agent.speed = 0f;
 		}
 		else
 		{
-			if (!hasStartedChasing)
+			agent.speed = speed;
+			if (coolDown > 0f)
 			{
-				hasStartedChasing = true;
-				baldiWait = 0.03f;
-				timeToMove = baldiWait;
+				coolDown -= 1f * Time.deltaTime;
 			}
-			Move();
-		}
-		if (coolDown > 0f)
-		{
-			coolDown -= 1f * Time.deltaTime;
+			else
+			{
+				Move();
+			}
+			if (agent.remainingDistance <= agent.stoppingDistance && !agent.pathPending)
+			{
+				Wander();
+			}
 		}
 		if (baldiTempAnger > 0f)
 		{
@@ -146,17 +125,13 @@ public class BaldiScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (moveFrames > 0f)
+		if (baldiAnimator != null)
 		{
-			moveFrames--;
-			agent.speed = baldiSpeed;
-		}
-		else
-		{
-			agent.speed = 0f;
+			baldiAnimator.speed = 1f;
 		}
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
+		RaycastHit hitInfo;
+		if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && hitInfo.transform.tag == "Player")
 		{
 			db = true;
 			TargetPlayer();
@@ -169,52 +144,36 @@ public class BaldiScript : MonoBehaviour
 
 	private void Wander()
 	{
-		wanderer.GetNewTarget();
-		agent.SetDestination(wanderTarget.position);
-		coolDown = 1f;
+		if (wanderer != null && wanderTarget != null)
+		{
+			wanderer.GetNewTarget();
+			agent.SetDestination(wanderTarget.position);
+		}
 		currentPriority = 0f;
 	}
 
 	public void TargetPlayer()
 	{
-		agent.SetDestination(player.position);
-		coolDown = 1f;
+		if (player != null)
+		{
+			agent.SetDestination(player.position);
+		}
 		currentPriority = 0f;
 	}
 
 	private void Move()
 	{
-		if ((transform.position == previous) & (coolDown < 0f))
+		if (baldiAudio != null && slap != null)
 		{
-			Wander();
+			baldiAudio.PlayOneShot(slap);
 		}
-		moveFrames = 10f;
-		timeToMove = baldiWait - baldiTempAnger;
-		if (timeToMove < 0f)
-		{
-			timeToMove = 0f;
-		}
-		previous = transform.position;
-		AudioClip baldiSound = slap;
-		if (gc != null && gc.baldiSettingsList != null)
-		{
-			foreach (BaldiSettings baldiSettings in gc.baldiSettingsList)
-			{
-				if (baldiSettings.baldiObject == gameObject && baldiSettings.baldiSound != null)
-				{
-					baldiSound = baldiSettings.baldiSound;
-					break;
-				}
-			}
-		}
-		baldiAudio.PlayOneShot(baldiSound);
-		baldiAnimator.SetTrigger("slap");
+		coolDown = Mathf.Max(0.2f, baldiWait - baldiTempAnger);
 		if (rumble)
 		{
 			float num = Vector3.Distance(transform.position, player.position);
 			if (num < vibrationDistance)
 			{
-				_ = num / vibrationDistance;
+				float num2 = num / vibrationDistance;
 			}
 		}
 	}
@@ -226,27 +185,12 @@ public class BaldiScript : MonoBehaviour
 		{
 			baldiAnger = 0.5f;
 		}
-		if (hasStartedChasing)
-		{
-			baldiWait = -3f * baldiAnger / (baldiAnger + 2f / baldiSpeedScale) + 3f;
-			if (baldiWait < 0.03f)
-			{
-				baldiWait = 0.03f;
-			}
-			if (baldiWait > 3f)
-			{
-				baldiWait = 3f;
-			}
-		}
+		baldiWait = -3f * baldiAnger / (baldiAnger + 2f / baldiSpeedScale) + 3f;
 	}
 
 	public void GetTempAngry(float value)
 	{
 		baldiTempAnger += value;
-		if (baldiTempAnger > baldiWait * 0.8f)
-		{
-			baldiTempAnger = baldiWait * 0.8f;
-		}
 	}
 
 	public void Hear(Vector3 soundLocation, float priority)

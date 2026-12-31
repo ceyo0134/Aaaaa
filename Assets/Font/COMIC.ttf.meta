@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: 59d05b5105f2d2440bc0828c4a1cb086
-timeCreated: 1798368532
+guid: 7d3568f4b707c0a4f89dcb0df2e78f0b
+timeCreated: 1798746557
 licenseType: Free
 TrueTypeFontImporter:
   serializedVersion: 4
@@ -10,6 +10,7 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
+  fontName: Comic Sans MS
   fontNames:
   - Comic Sans MS
   fallbackFontReferences: []

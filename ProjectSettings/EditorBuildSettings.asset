@@ -7,44 +7,47 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scene/Warning.unity
-    guid: 8f5a88792c678c1499a3683a35f2307d
+    guid: 8ca16a62bf8c87a4b9f33ea1f94d90d3
   - enabled: 1
     path: Assets/Scene/MainMenu.unity
-    guid: a3d2380d8e6e51d449e3ae34ca836628
+    guid: cebb1c4761023fe489d77463f4985608
   - enabled: 1
     path: Assets/Scene/School.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
     path: Assets/Scene/GameOver.unity
-    guid: c53823aedc88594458657e7c47d446a5
+    guid: 4e690755bb9899746b74c6deba5211f6
   - enabled: 1
     path: Assets/Scene/Results.unity
-    guid: 3396b3ff503ff1b4ea526cee1ec2b99e
+    guid: c0ac3b566eebf5241880f7cb30716570
   - enabled: 1
     path: Assets/Scene/Secret.unity
-    guid: 419f2cd3cf4de57408a540f37133be0a
+    guid: 6d2df7a8f678542498a1fff0ba4fb4d3
   - enabled: 1
-    path: Assets/Scene/TestRoom.unity
-    guid: 2a1fa60a199c7664fb39009b73eafdb6
+    path: Assets/Scene/KolayMod.unity
+    guid: 68b1336c2bd35ca18e333958c8ab8868
   - enabled: 1
-    path: Assets/Scene/GameOverVideo.unity
-    guid: d94474f365c921a46ae1a590506495dc
+    path: Assets/Scene/ADAMKOTUADAM.unity
+    guid: 2a250f68e2ac50dfac6238bc279c2d74
   - enabled: 1
-    path: Assets/Scene/ResultsVideo.unity
-    guid: a1ef9e1fb5c641f439a5e62a7a7c7f9b
+    path: Assets/Scene/Geliyolarr!.unity
+    guid: 0f6b6c281abc57bf9a10f09a21f834cd
   - enabled: 1
-    path: Assets/Scene/School Easy.unity
-    guid: 63f17074ff7f5f7fb441cafeffe59be7
+    path: Assets/Scene/Teongucum.unity
+    guid: 9c24f7adc6685aaf839d961f4ae57a0b
   - enabled: 1
-    path: Assets/Scene/Jan School.unity
-    guid: dcf76c2d1c5c5fc59d966eb5b3d0c984
+    path: Assets/Scene/KahretWHAT.unity
+    guid: 58734d4bbd785d5c8df5010a26c3d19d
   - enabled: 1
-    path: Assets/Scene/Oğlum Salın Lan.unity
-    guid: cfff0ce4ee955d5b8df4fcafd472ace3
+    path: Assets/Scene/OHA!!!.unity
+    guid: edd9f7e94f6855a68e5abc7d677eefa3
   - enabled: 1
-    path: Assets/Scene/Kolay Jan School.unity
-    guid: c8a93326c3ea5fb29f2f344076979c22
+    path: Assets/Scene/Eski Dostlar.unity
+    guid: 6de4840720e8587a85bc49223ad89fb9
   - enabled: 1
-    path: Assets/Scene/BEN TEORİ187.unity
-    guid: 50b3f3d0798e5e22ad51dbc205b1593a
+    path: Assets/Scene/MrPuzzles.unity
+    guid: b107f9b10efa5ad3a817ca66987b1f86
+  - enabled: 1
+    path: Assets/Scene/One lan.unity
+    guid: 0030089fa6d356e8a449501e6ffc7e34
   m_configObjects: {}

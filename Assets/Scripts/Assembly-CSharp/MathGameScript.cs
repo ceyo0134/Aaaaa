@@ -110,11 +110,11 @@ public class MathGameScript : MonoBehaviour
 			{
 				PlayQueue();
 			}
-			baldiFeed.SetBool("talking", value: false);
+			baldiFeed.SetBool("talking", false);
 		}
 		else
 		{
-			baldiFeed.SetBool("talking", value: true);
+			baldiFeed.SetBool("talking", true);
 		}
 		if ((ControlFreak2.CF2Input.GetKeyDown("return") || ControlFreak2.CF2Input.GetKeyDown("enter")) & questionInProgress)
 		{

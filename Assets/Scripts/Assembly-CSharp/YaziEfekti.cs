@@ -58,8 +58,9 @@ public class YaziEfekti : MonoBehaviour
 
 	private IEnumerator SallanVeKaybol()
 	{
+		float toplamSure = sallanmaSuresi + kaybolmaSuresi;
 		float gecenSure = 0f;
-		while (gecenSure < sallanmaSuresi)
+		while (gecenSure < toplamSure)
 		{
 			gecenSure += Time.deltaTime;
 			if (rectTransform != null)
@@ -68,25 +69,29 @@ public class YaziEfekti : MonoBehaviour
 				float y = Random.Range(-1f, 1f) * sallanmaMiktari;
 				rectTransform.anchoredPosition = baslangicPozisyonu + new Vector3(x, y, 0f);
 			}
+			if (gecenSure > sallanmaSuresi)
+			{
+				float num = gecenSure - sallanmaSuresi;
+				float a = Mathf.Lerp(1f, 0f, num / kaybolmaSuresi);
+				if (tmpYazi != null)
+				{
+					Color color = tmpYazi.color;
+					color.a = a;
+					tmpYazi.color = color;
+				}
+			}
 			yield return null;
 		}
 		if (rectTransform != null)
 		{
 			rectTransform.anchoredPosition = baslangicPozisyonu;
 		}
-		float fadeSure = 0f;
-		while (fadeSure < kaybolmaSuresi)
+		if (tmpYazi != null)
 		{
-			fadeSure += Time.deltaTime;
-			float a = Mathf.Lerp(1f, 0f, fadeSure / kaybolmaSuresi);
-			if (tmpYazi != null)
-			{
-				Color color = tmpYazi.color;
-				color.a = a;
-				tmpYazi.color = color;
-			}
-			yield return null;
+			Color color2 = tmpYazi.color;
+			color2.a = 0f;
+			tmpYazi.color = color2;
 		}
-		gameObject.SetActive(value: false);
+		gameObject.SetActive(false);
 	}
 }

@@ -47,9 +47,8 @@ public class CraftersScript : MonoBehaviour
 	private void Start()
 	{
 		agent = GetComponent<NavMeshAgent>();
-		agent.speed = gc.CraftersSpeed;
 		audioDevice = GetComponent<AudioSource>();
-		sprite.SetActive(value: false);
+		sprite.SetActive(false);
 	}
 
 	private void Update()
@@ -76,15 +75,15 @@ public class CraftersScript : MonoBehaviour
 		{
 			if ((((transform.position - agent.destination).magnitude <= 20f) & ((transform.position - player.position).magnitude >= 60f)) || forceShowTime > 0f)
 			{
-				sprite.SetActive(value: true);
+				sprite.SetActive(true);
 			}
 			else
 			{
-				sprite.SetActive(value: false);
+				sprite.SetActive(false);
 			}
 			return;
 		}
-		agent.speed += gc.CraftersAngrySpeedIncrease * Time.deltaTime;
+		agent.speed += 60f * Time.deltaTime;
 		TargetPlayer();
 		if (!audioDevice.isPlaying)
 		{
@@ -94,10 +93,11 @@ public class CraftersScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (gc.notebooks >= gc.CraftersNotebooks)
+		if (gc.notebooks >= 14)
 		{
 			Vector3 direction = player.position - transform.position;
-			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
+			RaycastHit hitInfo;
+			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
 			{
 				gettingAngry = true;
 			}
@@ -133,12 +133,7 @@ public class CraftersScript : MonoBehaviour
 			player.position = new Vector3(playerTeleportPoint.position.x, 4f, playerTeleportPoint.position.z);
 			baldiAgent.Warp(baldiTeleportPoint.position);
 			cc.enabled = true;
-			angry = false;
-			agent.speed = gc.CraftersSpeed;
-			if (!gc.CraftersRespawn)
-			{
-				gameObject.SetActive(value: false);
-			}
+			gameObject.SetActive(false);
 		}
 	}
 }

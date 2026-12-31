@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CameraScript : MonoBehaviour
@@ -24,21 +25,28 @@ public class CameraScript : MonoBehaviour
 
 	public Vector3 jumpHeightV3;
 
-	public float bobSpeed;
+	[Header("Kalp Ritmi FOV Efekti")]
+	public Camera playerCamera;
 
-	public float bobHeight;
+	public GameControllerScript gameController;
 
-	public float swayAmount;
+	private float defaultFov = 60f;
 
-	public float runningBobSpeedMultiplier;
+	public float fovPulseStrength = 5f;
 
-	private float bobTimer;
-
-	private Vector3 bobPosition = Vector3.zero;
+	public float pulseSpeed = 4f;
 
 	private void Start()
 	{
 		offset = transform.position - player.transform.position;
+		if (playerCamera == null)
+		{
+			playerCamera = GetComponent<Camera>();
+		}
+		if (playerCamera != null)
+		{
+			defaultFov = playerCamera.fieldOfView;
+		}
 	}
 
 	private void Update()
@@ -65,20 +73,15 @@ public class CameraScript : MonoBehaviour
 		{
 			lookBehind = 0;
 		}
-		float magnitude = ps.cc.velocity.magnitude;
-		if (magnitude > 0.1f)
+		if (gameController != null && gameController.chaseMusic != null && gameController.chaseMusic.isPlaying && playerCamera != null && !ps.gameOver)
 		{
-			float num = ((Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) && ps.stamina > 0f) ? runningBobSpeedMultiplier : 1f);
-			bobTimer += Time.deltaTime * magnitude * bobSpeed * num;
-			float y = Mathf.Sin(bobTimer) * bobHeight;
-			bobPosition = new Vector3(0f, y, 0f);
-			float x = Mathf.Sin(bobTimer * 0.5f) * swayAmount;
-			bobPosition.x = x;
+			float num = Time.time * pulseSpeed;
+			float num2 = Mathf.Pow(Mathf.Abs(Mathf.Sin(num * (float)Math.PI * 0.75f)), 8f) * Mathf.Abs(Mathf.Cos(num * 0.5f)) * fovPulseStrength;
+			playerCamera.fieldOfView = defaultFov + num2;
 		}
-		else
+		else if (playerCamera != null)
 		{
-			bobPosition = Vector3.Lerp(bobPosition, Vector3.zero, Time.deltaTime * 5f);
-			bobTimer = 0f;
+			playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, defaultFov, Time.deltaTime * 5f);
 		}
 	}
 
@@ -87,7 +90,7 @@ public class CameraScript : MonoBehaviour
 		transform.position = player.transform.position + offset;
 		if (!ps.gameOver & !ps.jumpRope)
 		{
-			transform.position = player.transform.position + offset + bobPosition;
+			transform.position = player.transform.position + offset;
 			transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
 		}
 		else if (ps.gameOver)

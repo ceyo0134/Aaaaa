@@ -27,9 +27,8 @@ Sprite:
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: d9950da0abcb5044ba0d6b4ef0f36970, type: 3}
+    texture: {fileID: 2800000, guid: a95142f9a266c014f9936d784ad83eec, type: 3}
     alphaTexture: {fileID: 0}
-    secondaryTextures: []
     m_SubMeshes:
     - serializedVersion: 2
       firstByte: 0
@@ -43,7 +42,7 @@ Sprite:
         m_Extent: {x: 0, y: 0, z: 0}
     m_IndexBuffer: 080007000100060001000700050001000600040001000500030001000400000001000300020001000000
     m_VertexData:
-      serializedVersion: 3
+      serializedVersion: 2
       m_VertexCount: 9
       m_Channels:
       - stream: 0
@@ -103,28 +102,27 @@ Sprite:
         format: 0
         dimension: 0
       m_DataSize: 184
-      _typelessdata: c0a6893fa7c90dbf000000005a40a33fabee103f000000005a40a33f931b06bf00000000c390cf3ea7c90dbf000000004d7f39bf81c6cebe0000000069b585bf967496be000000002cab8ebf173b65be000000005fdea1bf56dda13e000000005fdea1bfabee103f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      _typelessdata: 974a8a3ff9810cbf0000000031e4a33f5936123f0000000031e4a33fe4d304bf000000001f20d23ef9810cbf000000009f3738bf2537ccbe00000000921185bf3ae593be0000000054078ebf5f1c60be00000000883aa1bfb26ca43e00000000883aa1bf5936123f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 2.5133538
-      y: 2.5380607
-      width: 254
-      height: 112
-    textureRectOffset: {x: 0.48660278, y: 0.46194077}
+      x: 2.026751
+      y: 2.07612
+      width: 253.9866
+      height: 111.961945
+    textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
-    uvTransform: {x: 100, y: 128.48662, z: 100, w: 57.46194}
+    uvTransform: {x: 100, y: 127.98662, z: 100, w: 56.96194}
     downscaleMultiplier: 1
   m_AtlasRD:
     serializedVersion: 3
     texture: {fileID: 0}
     alphaTexture: {fileID: 0}
-    secondaryTextures: []
     m_SubMeshes: []
     m_IndexBuffer:
     m_VertexData:
-      serializedVersion: 3
+      serializedVersion: 2
       m_VertexCount: 0
       m_Channels: []
       m_DataSize: 0
