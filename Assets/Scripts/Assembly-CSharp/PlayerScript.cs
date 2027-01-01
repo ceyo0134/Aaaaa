@@ -128,28 +128,23 @@ public class PlayerScript : MonoBehaviour
 
 	private void PlayerMove()
 	{
-		// Joystick: kendi olu bolgesi var; burada sadece kisa bir yumusatma, itme miktari hizi belirler.
+		// Joystick: kisa bir yumusatma, itme miktari hizi belirler.
 		Vector2 stick = Vector2.ClampMagnitude(new Vector2(ControlFreak2.CF2Input.GetAxis("Strafe"), ControlFreak2.CF2Input.GetAxis("Forward")), 1f);
 		smoothStick = Vector2.Lerp(smoothStick, stick, 1f - Mathf.Exp(-25f * Time.deltaTime));
 		if (stick == Vector2.zero && smoothStick.sqrMagnitude < 0.001f)
 		{
 			smoothStick = Vector2.zero;
 		}
-		Vector3 movement = transform.right * smoothStick.x + transform.forward * smoothStick.y;
+		playerSpeed = stamina > 0f ? walkSpeed : slowSpeed;
 		if (stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run))
 		{
-			playerSpeed = gc.PlayerRunSpeed;
+			playerSpeed = runSpeed;
 			if ((cc.velocity.magnitude > 0.1f) & !hugging & !sweeping)
 			{
 				ResetGuilt("running", 0.1f);
 			}
 		}
-		else
-		{
-			playerSpeed = gc.PlayerSpeed;
-		}
-		playerSpeed *= Time.deltaTime;
-		moveDirection = movement * playerSpeed;
+		moveDirection = (transform.right * smoothStick.x + transform.forward * smoothStick.y) * (playerSpeed * Time.deltaTime);
 		if (!(!jumpRope & !sweeping & !hugging))
 		{
 			if (sweeping && !bootsActive)
@@ -174,7 +169,7 @@ public class PlayerScript : MonoBehaviour
 		{
 			if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) & (stamina > 0f))
 			{
-				stamina -= gc.PlayerStaminaRate * Time.deltaTime;
+				stamina -= staminaRate * Time.deltaTime;
 			}
 			if ((stamina < 0f) & (stamina > -5f))
 			{
@@ -183,7 +178,7 @@ public class PlayerScript : MonoBehaviour
 		}
 		else if (stamina < maxStamina)
 		{
-			stamina += gc.PlayerStaminaRate * Time.deltaTime;
+			stamina += staminaRate * Time.deltaTime;
 		}
 		staminaBar.value = stamina / maxStamina * 100f;
 	}
@@ -196,7 +191,7 @@ public class PlayerScript : MonoBehaviour
 			RenderSettings.skybox = blackSky;
 			StartCoroutine(KeepTheHudOff());
 		}
-		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 1f))
+		else if ((other.transform.name == "Playtime") & !jumpRope & (playtime.playCool <= 0f))
 		{
 			ActivateJumpRope();
 		}

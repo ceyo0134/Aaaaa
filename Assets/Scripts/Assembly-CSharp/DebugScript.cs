@@ -36,7 +36,7 @@ public class DebugScript : MonoBehaviour
 
 	private void LogError(string logString, string stackTrace, LogType type)
 	{
-		if (type == LogType.Error || type == LogType.Exception)
+		if (errorText != null && errorSource != null && (type == LogType.Error || type == LogType.Exception))
 		{
 			errorText.text = logString + "\n" + stackTrace + "\n";
 			if (!errorSource.isPlaying)
@@ -86,14 +86,6 @@ public class DebugScript : MonoBehaviour
 			deltaTime += (Time.deltaTime - deltaTime) * 0.1f;
 			float f = 1f / deltaTime;
 			fpsText.text = Mathf.Ceil(f) + " :FPS";
-		}
-		foreach (KeyCode value in Enum.GetValues(typeof(KeyCode)))
-		{
-			if (ControlFreak2.CF2Input.GetKeyDown(value))
-			{
-				keyText.text = value.ToString() + " :Input";
-				break;
-			}
 		}
 	}
 }

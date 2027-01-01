@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LiberationSans SDF - Soft Mask
-  m_Shader: {fileID: 4800000, guid: 20728681fcb0cff49bbe3a7080e2c530, type: 3}
+  m_Shader: {fileID: 4800000, guid: bb2dbffb468faa646a280114bc152ea0, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 59365330832de77498b5e527ba5e9871, type: 3}
+        m_Texture: {fileID: 2800000, guid: 27e3c2db4d8b3c4428fbd3242f4fb5c2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MaskTex:
-        m_Texture: {fileID: 2800000, guid: 571b0ec284fad8748838b241496194c8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 324f3bb9ecf0acb4caf75786917038c8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

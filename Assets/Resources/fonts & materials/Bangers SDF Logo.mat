@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bangers SDF Logo
-  m_Shader: {fileID: 4800000, guid: fe2f6a966ff54eb4aa928bc7ba888cb0, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6c24acace22847842824a9575c9974f1, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _BumpMap:
-        m_Texture: {fileID: 2800000, guid: c740c73fa1260924b90f97a68f6944bf, type: 3}
+        m_Texture: {fileID: 2800000, guid: 76b330458aea09a4585aa9805aea67a1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _Cube:
@@ -33,15 +33,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: da748c9a23009e2479771bb85c4761c5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 5f11c0451f5486f49ab2cb2fa1c68334, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 71920961e0a0295499c2af4a4cd0c50e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7c349d8bbb08ad7479d449a624d387be, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 43abf621b323a6346976c558516954d3, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6fc737a0fc5b2824aa3c61c5814096b5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

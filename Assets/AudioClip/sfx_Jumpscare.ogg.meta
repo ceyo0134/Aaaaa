@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: b84cac67d34c2a946a2dd13df5c661ac
-timeCreated: 1798368528
+guid: 339a14dbbfa529d429c4380a4a6ec8a2
+timeCreated: 1798827800
 licenseType: Free
 AudioImporter:
   serializedVersion: 7
@@ -13,7 +13,7 @@ AudioImporter:
     compressionFormat: 1
     quality: 0
     conversionMode: 0
-    preloadAudioData: 0
+    preloadAudioData: 1
   platformSettingOverrides: {}
   forceToMono: 0
   normalize: 0

@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bangers SDF - Outline
-  m_Shader: {fileID: 4800000, guid: 5f27db8ec3e030948b4e7b225d4b1792, type: 3}
+  m_Shader: {fileID: 4800000, guid: 389afdab5b928f848b3af8420b04dd13, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 71920961e0a0295499c2af4a4cd0c50e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7c349d8bbb08ad7479d449a624d387be, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}

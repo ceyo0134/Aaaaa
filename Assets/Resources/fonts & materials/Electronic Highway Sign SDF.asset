@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Electronic Highway Sign SDF
   m_EditorClassIdentifier:
   hashCode: 1023178945
-  material: {fileID: 2100000, guid: f82d539b708c9244a90f65afde92381c, type: 2}
+  material: {fileID: 2100000, guid: 28745ccf3b1d06548a70ee6727b743e7, type: 2}
   materialHashCode: 225402433
   m_Version: 1.1.0
   m_SourceFontFileGUID:
@@ -1849,7 +1849,7 @@ MonoBehaviour:
     m_GlyphIndex: 95
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 2800000, guid: bb111aec4c2dee9468e9895885656d64, type: 3}
+  - {fileID: 2800000, guid: 5825019a8316da94da345a4e9e39786d, type: 3}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 0
   m_ClearDynamicDataOnBuild: 0
@@ -1877,7 +1877,7 @@ MonoBehaviour:
     Padding: 9
     AtlasWidth: 1024
     AtlasHeight: 1024
-  atlas: {fileID: 2800000, guid: bb111aec4c2dee9468e9895885656d64, type: 3}
+  atlas: {fileID: 2800000, guid: 5825019a8316da94da345a4e9e39786d, type: 3}
   m_AtlasWidth: 1024
   m_AtlasHeight: 1024
   m_AtlasPadding: 9

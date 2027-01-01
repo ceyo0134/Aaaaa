@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Default Sprite Asset
   m_EditorClassIdentifier:
   hashCode: 826640882
-  material: {fileID: 2100000, guid: 87668d0c1e01d494d972f15c0186179e, type: 2}
+  material: {fileID: 2100000, guid: 70156fb62824ed44789338be3c2ecab9, type: 2}
   materialHashCode: 0
   m_Version: 1.1.0
   m_FaceInfo:
@@ -38,89 +38,89 @@ MonoBehaviour:
     m_StrikethroughOffset: 0
     m_StrikethroughThickness: 0
     m_TabWidth: 0
-  spriteSheet: {fileID: 2800000, guid: 3193084229538fb45ac31279127abf80, type: 3}
+  spriteSheet: {fileID: 2800000, guid: c430a2167d04766498b0beb13a690760, type: 3}
   m_SpriteCharacterTable:
   - m_ElementType: 2
-    m_Unicode: 65534
+    m_Unicode: 0
     m_GlyphIndex: 0
     m_Scale: 1.25
     m_Name: Smiley
     m_HashCode: -992563897
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 1
     m_Scale: 1.25
     m_Name: Default Sprite Asset_1
     m_HashCode: -1731209668
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 2
     m_Scale: 1.25
     m_Name: Wink
     m_HashCode: 3171611
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 3
     m_Scale: 1.25
     m_Name: Default Sprite Asset_3
     m_HashCode: -1731209666
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 4
     m_Scale: 1.25
     m_Name: Whaaat!
     m_HashCode: -2000778261
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 5
     m_Scale: 1.25
     m_Name: Default Sprite Asset_5
     m_HashCode: -1731209672
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 6
     m_Scale: 1.25
     m_Name: Default Sprite Asset_6
     m_HashCode: -1731209669
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 7
     m_Scale: 1.25
     m_Name: Default Sprite Asset_7
     m_HashCode: -1731209670
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 8
     m_Scale: 1.25
     m_Name: Default Sprite Asset_8
     m_HashCode: -1731209675
   - m_ElementType: 2
     m_Unicode: 59801
-    m_GlyphIndex: 0
+    m_GlyphIndex: 9
     m_Scale: 1.25
     m_Name: Unity Logo
     m_HashCode: -1711635116
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 10
     m_Scale: 1.25
     m_Name: Default Sprite Asset_12
     m_HashCode: -1295344242
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 11
     m_Scale: 1.25
     m_Name: Default Sprite Asset_13
     m_HashCode: -1295344241
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 12
     m_Scale: 1.25
     m_Name: Default Sprite Asset_14
     m_HashCode: -1295344248
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 13
     m_Scale: 1.25
     m_Name: Default Sprite Asset_15
     m_HashCode: -1295344247

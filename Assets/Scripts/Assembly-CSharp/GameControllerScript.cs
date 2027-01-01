@@ -7,175 +7,6 @@ using UnityEngine.UI;
 
 public class GameControllerScript : MonoBehaviour
 {
-	[Header("Notebooks Settings")]
-	[Tooltip("The Notebooks name")]
-	public string NotebooksName;
-
-	[Tooltip("How many notebooks the Player has to collect to escape the Schoolhouse")]
-	public int NotebooksAmount;
-
-	[Tooltip("How many notebooks the Player has to collect to start the Chase mode")]
-	public int SpoopNotebooksAmount;
-
-	public bool LoopingNotebooks;
-
-	[Tooltip("How many notebooks the Player has to collect for them to appear again")]
-	public int[] NotebooksLoops = new int[1];
-
-	[Header("Number Settings")]
-	public GameObject PopupText;
-
-	[TextArea]
-	public string NumberText;
-
-	public Color NumberColor;
-
-	public float NumberSize;
-
-	public AudioClip NumberSound;
-
-	public float ShowTime;
-
-	public float FadeTime;
-
-	public bool showPopupText = true;
-
-	public bool showNumberSound = true;
-
-	[Header("School Settings")]
-	public AudioClip SchoolMusic;
-
-	public AudioClip ChaseMusic;
-
-	public AudioClip mus_ChaseIntro;
-
-	[Tooltip("Required amount of Notebooks to open the Yellow Swing Doors")]
-	public int SwingDoorsNotebooks;
-
-	public int ExitsAmount;
-
-	[Tooltip("You know these really loud sounds that play when you get enough exits?")]
-	public bool PlayExitsSounds;
-
-	public bool FinalFogOn;
-
-	public Color FinalFogColor;
-
-	public bool VideoGameOver;
-
-	public bool VideoResults;
-
-	public string GameOverSceneName;
-
-	public string VideoGameOverSceneName;
-
-	public string ResultsSceneName;
-
-	public string VideoResultsSceneName;
-
-	[Header("Baldi Settings")]
-	public List<BaldiSettings> baldiSettingsList = new List<BaldiSettings>();
-
-	[Header("Item Settings")]
-	public string[] itemNames = new string[12]
-	{
-		"HicBisi", "TeoriÇikolata", "Yellow Door Lock", "Müdüsün Enahtar", "TeoriSoda", "TeoriCoin", "Outro Kaseti", "Saat", "WD-NoSquee (Door Type)", "Kurtarıcı Makas",
-		"Büyük Botlar", "Teleportation Teleporter"
-	};
-
-	[Header("Player Settings")]
-	[Tooltip("How fast the Player walks")]
-	public float PlayerSpeed;
-
-	[Tooltip("How fast the Player runs")]
-	public float PlayerRunSpeed;
-
-	[Tooltip("How fast the Player's stamina drains (Default: 10)")]
-	public float PlayerStaminaRate;
-
-	[Header("Playtime Settings")]
-	public bool PlaytimeOn;
-
-	public int JumpsAmount;
-
-	[Tooltip("How fast Playtime always walks (Default: 15)")]
-	public float BasicPlaytimeSpeed;
-
-	[Tooltip("How fast Playtime walks when she notices the Player (Default: 20)")]
-	public float TargetPlaytimeSpeed;
-
-	[Header("Principal Settings")]
-	public bool PrincipalOn;
-
-	[Tooltip("How fast Principal walks (Default: 30)")]
-	public float PrincipalSpeed;
-
-	public int[] DetentionTimes = new int[5] { 15, 30, 45, 60, 99 };
-
-	[Header("Gotta Sweep Settings")]
-	public bool SweepOn;
-
-	[Tooltip("How fast Sweep walks (Default: 50)")]
-	public float SweepSpeed;
-
-	public float SweepWaitTime;
-
-	public float SweepCooldown;
-
-	[Header("First Prize Settings")]
-	public bool FirstPrizeOn;
-
-	[Tooltip("How fast First Prize walks normally (Default: 5)")]
-	public float PrizeNormalSpeed;
-
-	[Tooltip("First Prize's MAXIMAL speed (Default: 100)")]
-	public float PrizeRunSpeed;
-
-	[Tooltip("How fast First Prize turns (Default: 15)")]
-	public float PrizeTurnSpeed;
-
-	[Tooltip("How much First Prize waits until pushing the Player again when it hits the wall (Default: 1)")]
-	public float PrizeBrakeTime;
-
-	[Header("Bully Settings")]
-	public bool BullyOn;
-
-	[Tooltip("How long Bully waits before spawning (Default: 90)")]
-	public float BullyWaitTime;
-
-	[Header("Arts and Crafters Settings")]
-	public bool CraftersOn;
-
-	[Tooltip("Should Crafters respawn after he teleports you?")]
-	public bool CraftersRespawn;
-
-	[Tooltip("The amount of Notebooks to make Crafters angry")]
-	public int CraftersNotebooks;
-
-	[Tooltip("How fast Crafters walks normally (Default: 30)")]
-	public float CraftersSpeed;
-
-	[Tooltip("How faster Crafters becomes when player triggers him (Default: 60)")]
-	public float CraftersAngrySpeedIncrease;
-
-	[Header("Camera Settings")]
-	[Tooltip("Enable the FOV change effect when running")]
-	public bool enableRunningFOV = true;
-
-	[Tooltip("The camera's default field of view")]
-	public float defaultFOV = 60f;
-
-	[Tooltip("How much to add to the FOV when running (e.g., 15 = FOV increases by 15)")]
-	public float runningFOVModifier = 15f;
-
-	[Tooltip("How fast the FOV transitions when running (higher = faster)")]
-	public float fovTransitionSpeed = 5f;
-
-	private float currentFOV;
-
-	private float targetFOV;
-
-	[Header("Other Settings (You Can Ignore Them)")]
 	public CursorControllerScript cursorController;
 
 	public PlayerScript player;
@@ -205,8 +36,6 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject baldiTutor;
 
 	public GameObject baldi;
-
-	public BaldiScript baldiScr2;
 
 	public BaldiScript baldiScrpt;
 
@@ -262,9 +91,15 @@ public class GameControllerScript : MonoBehaviour
 
 	public int itemSelected;
 
-	public int[] item = new int[3];
+	public int[] item = new int[5];
 
-	public RawImage[] itemSlot = new RawImage[3];
+	public RawImage[] itemSlot = new RawImage[5];
+
+	private string[] itemNames = new string[12]
+	{
+		"Nothing", "Energy flavored Zesty Bar", "Yellow Door Lock", "Principal's Keys", "BSODA", "Quarter", "Baldi Anti Hearing and Disorienting Tape", "Alarm Clock", "WD-NoSquee (Door Type)", "Safety Scissors",
+		"Big Ol' Boots", "Teleportation Teleporter"
+	};
 
 	public TMP_Text itemText;
 
@@ -296,13 +131,17 @@ public class GameControllerScript : MonoBehaviour
 
 	private bool learningActive;
 
-	private float gameOverDelay;
+	public float gameOverDelay;
+
+	public string GameOverScene;
 
 	private AudioSource audioDevice;
 
 	public AudioClip aud_Soda;
 
 	public AudioClip aud_Spray;
+
+	public AudioClip aud_buzz;
 
 	public AudioClip aud_Hang;
 
@@ -320,28 +159,35 @@ public class GameControllerScript : MonoBehaviour
 
 	public AudioSource learnMusic;
 
-	public AudioSource chaseMusicSource;
+	public GameCustomerScript GameCustomer;
+
+	[HideInInspector]
+	public bool MathGameOnOff = true;
+
+	public List<AnimText> AnimTexts = new List<AnimText>();
+
+	public List<Baldis> ExtraBaldis = new List<Baldis>();
 
 	private void Start()
 	{
+		if (GetComponent<spoopmodeayari>() == null)
+		{
+			gameObject.AddComponent<spoopmodeayari>();
+		}
+		if (GetComponent<spoopmodeaudiosource>() == null)
+		{
+			gameObject.AddComponent<spoopmodeaudiosource>();
+		}
+		if (GetComponent<spoopmodehudoynama>() == null)
+		{
+			gameObject.AddComponent<spoopmodehudoynama>();
+		}
 		cullingMask = playerCamera.cullingMask;
 		audioDevice = GetComponent<AudioSource>();
 		mode = PlayerPrefs.GetString("CurrentMode");
-		schoolMusic.clip = SchoolMusic;
-		chaseMusicSource.clip = ChaseMusic;
-		currentFOV = defaultFOV;
-		targetFOV = defaultFOV;
-		if (playerCamera != null)
+		if (mode == "endless")
 		{
-			playerCamera.fieldOfView = defaultFOV;
-		}
-		if (mode == "endless" && baldiSettingsList.Count > 0 && baldiSettingsList[0].baldiObject != null)
-		{
-			BaldiScript component = baldiSettingsList[0].baldiObject.GetComponent<BaldiScript>();
-			if (component != null)
-			{
-				component.endless = true;
-			}
+			baldiScrpt.endless = true;
 		}
 		schoolMusic.Play();
 		LockMouse();
@@ -352,7 +198,6 @@ public class GameControllerScript : MonoBehaviour
 
 	private void Update()
 	{
-		UpdateFOV();
 		if (!learningActive)
 		{
 			if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.PauseOrCancel) && !player.gameOver)
@@ -407,6 +252,16 @@ public class GameControllerScript : MonoBehaviour
 					itemSelected = 2;
 					UpdateItemSelection();
 				}
+				else if (ControlFreak2.CF2Input.GetKey(KeyCode.Alpha4))
+				{
+					itemSelected = 3;
+					UpdateItemSelection();
+				}
+				else if (ControlFreak2.CF2Input.GetKey(KeyCode.Alpha5))
+				{
+					itemSelected = 4;
+					UpdateItemSelection();
+				}
 			}
 		}
 		else if (Time.timeScale != 0f)
@@ -430,10 +285,7 @@ public class GameControllerScript : MonoBehaviour
 			Time.timeScale = 0f;
 			gameOverDelay -= Time.unscaledDeltaTime * 0.5f;
 			playerCamera.farClipPlane = gameOverDelay * 400f;
-			if (baldiSettingsList.Count > 0 && baldiSettingsList[0].baldiKillSound != null)
-			{
-				audioDevice.PlayOneShot(baldiSettingsList[0].baldiKillSound);
-			}
+			audioDevice.PlayOneShot(aud_buzz);
 			if (gameOverDelay <= 0f)
 			{
 				if (mode == "endless")
@@ -445,17 +297,10 @@ public class GameControllerScript : MonoBehaviour
 					PlayerPrefs.SetInt("CurrentBooks", notebooks);
 				}
 				Time.timeScale = 1f;
-				if (!VideoGameOver)
-				{
-					SceneManager.LoadScene(GameOverSceneName);
-				}
-				else
-				{
-					SceneManager.LoadScene(VideoGameOverSceneName);
-				}
+				SceneManager.LoadScene(GameOverScene);
 			}
 		}
-		if (PlayExitsSounds && finaleMode && !audioDevice.isPlaying && exitsReached == 3)
+		if (finaleMode && !audioDevice.isPlaying && exitsReached == 3)
 		{
 			audioDevice.clip = aud_MachineLoop;
 			audioDevice.loop = true;
@@ -465,24 +310,33 @@ public class GameControllerScript : MonoBehaviour
 
 	private void UpdateNotebookCount()
 	{
-		notebookCount.text = notebooks + "/14 ";
-		if (notebooks == 14)
+		if (mode == "story")
 		{
+			notebookCount.text = notebooks + GameCustomer.NoteBookCountName + "/" + GameCustomer.MaxNoteBooks + " " + GameCustomer.NoteBookName;
+		}
+		else
+		{
+			notebookCount.text = notebooks + " " + GameCustomer.NoteBookName;
+		}
+		if ((notebooks == GameCustomer.MaxNoteBooks) & (mode == "story"))
+		{
+			audioDevice.PlayOneShot(aud_AllNotebooks, 0.8f);
 			ActivateFinaleMode();
+		}
+		if ((notebooks == 1) & !spoopMode)
+		{
+			quarter.SetActive(value: true);
+			tutorBaldi.PlayOneShot(aud_Prize);
+		}
+		if (notebooks == GameCustomer.SpoopModeActivatorNoteBookCount)
+		{
+			ActivateSpoopMode();
 		}
 	}
 
 	public void CollectNotebook()
 	{
 		notebooks++;
-		if (showNumberSound)
-		{
-			audioDevice.PlayOneShot(NumberSound);
-		}
-		if (showPopupText)
-		{
-			PopupText.SetActive(value: true);
-		}
 		UpdateNotebookCount();
 	}
 
@@ -528,20 +382,25 @@ public class GameControllerScript : MonoBehaviour
 		LockMouse();
 	}
 
-	private IEnumerator PlayChaseMusicAfterDelay()
+	private IEnumerator BaldisEnable()
 	{
-		yield return null;
-		if (mus_ChaseIntro != null)
+		if (GameCustomer != null && GameCustomer.WaitStart > 0f)
 		{
-			chaseMusicSource.Stop();
-			chaseMusicSource.loop = false;
-			chaseMusicSource.clip = mus_ChaseIntro;
-			chaseMusicSource.Play();
-			yield return new WaitForSecondsRealtime(5.266f);
+			yield return new WaitForSeconds(GameCustomer.WaitStart);
 		}
-		chaseMusicSource.clip = ChaseMusic;
-		chaseMusicSource.loop = true;
-		chaseMusicSource.Play();
+		baldiTutor.SetActive(value: false);
+		baldi.SetActive(value: true);
+		foreach (Baldis extraBaldi in ExtraBaldis)
+		{
+			if (extraBaldi.TutorBaldi != null)
+			{
+				extraBaldi.TutorBaldi.SetActive(value: false);
+			}
+			if (extraBaldi.Baldi != null)
+			{
+				extraBaldi.Baldi.SetActive(value: true);
+			}
+		}
 	}
 
 	public void ActivateSpoopMode()
@@ -551,53 +410,21 @@ public class GameControllerScript : MonoBehaviour
 		entrance_1.Lower();
 		entrance_2.Lower();
 		entrance_3.Lower();
-		foreach (BaldiSettings baldiSettings in baldiSettingsList)
-		{
-			if (baldiSettings.tutorBaldiObject != null)
-			{
-				baldiSettings.tutorBaldiObject.SetActive(value: false);
-			}
-		}
-		foreach (BaldiSettings baldiSettings2 in baldiSettingsList)
-		{
-			if (baldiSettings2.baldiObject != null)
-			{
-				baldiSettings2.baldiObject.SetActive(value: true);
-				BaldiScript component = baldiSettings2.baldiObject.GetComponent<BaldiScript>();
-				if (component != null)
-				{
-					component.gc = this;
-				}
-			}
-		}
-		if (PrincipalOn)
-		{
-			principal.SetActive(value: true);
-		}
-		if (CraftersOn)
-		{
-			crafters.SetActive(value: true);
-		}
-		if (PlaytimeOn)
-		{
-			playtime.SetActive(value: true);
-		}
-		if (SweepOn)
-		{
-			gottaSweep.SetActive(value: true);
-		}
-		if (BullyOn)
-		{
-			bully.SetActive(value: true);
-		}
-		if (FirstPrizeOn)
-		{
-			firstPrize.SetActive(value: true);
-		}
+		StartCoroutine(BaldisEnable());
+		principal.SetActive(value: true);
+		crafters.SetActive(value: true);
+		playtime.SetActive(value: true);
+		gottaSweep.SetActive(value: true);
+		bully.SetActive(value: true);
+		firstPrize.SetActive(value: true);
 		audioDevice.PlayOneShot(aud_Hang);
+		tutorBaldi.enabled = false;
 		learnMusic.Stop();
 		schoolMusic.Stop();
-		StartCoroutine(PlayChaseMusicAfterDelay());
+		if (GameCustomer.baldiSong != null)
+		{
+			GameCustomer.baldiSong.Play();
+		}
 	}
 
 	private void ActivateFinaleMode()
@@ -615,34 +442,14 @@ public class GameControllerScript : MonoBehaviour
 		{
 			ActivateSpoopMode();
 		}
-		foreach (BaldiSettings baldiSettings in baldiSettingsList)
-		{
-			if (baldiSettings.baldiObject != null)
-			{
-				BaldiScript component = baldiSettings.baldiObject.GetComponent<BaldiScript>();
-				if (component != null)
-				{
-					component.GetAngry(value);
-				}
-			}
-		}
+		baldiScrpt.GetAngry(value);
 	}
 
 	public void ActivateLearningGame()
 	{
 		learningActive = true;
 		UnlockMouse();
-		foreach (BaldiSettings baldiSettings in baldiSettingsList)
-		{
-			if (baldiSettings.tutorBaldiObject != null)
-			{
-				AudioSource component = baldiSettings.tutorBaldiObject.GetComponent<AudioSource>();
-				if (component != null)
-				{
-					component.Stop();
-				}
-			}
-		}
+		tutorBaldi.Stop();
 		if (!spoopMode)
 		{
 			schoolMusic.Stop();
@@ -665,35 +472,12 @@ public class GameControllerScript : MonoBehaviour
 			schoolMusic.Play();
 			learnMusic.Stop();
 		}
-		if ((notebooks == 1) & !spoopMode)
-		{
-			quarter.SetActive(value: true);
-			{
-				foreach (BaldiSettings baldiSettings in baldiSettingsList)
-				{
-					if (baldiSettings.tutorBaldiObject != null)
-					{
-						AudioSource component = baldiSettings.tutorBaldiObject.GetComponent<AudioSource>();
-						if (component != null)
-						{
-							component.PlayOneShot(aud_Prize);
-							break;
-						}
-					}
-				}
-				return;
-			}
-		}
-		if ((notebooks == 7) & (mode == "story"))
-		{
-			audioDevice.PlayOneShot(aud_AllNotebooks, 0.8f);
-		}
 	}
 
 	private void IncreaseItemSelection()
 	{
 		itemSelected++;
-		if (itemSelected > 2)
+		if (itemSelected > 4)
 		{
 			itemSelected = 0;
 		}
@@ -706,7 +490,7 @@ public class GameControllerScript : MonoBehaviour
 		itemSelected--;
 		if (itemSelected < 0)
 		{
-			itemSelected = 2;
+			itemSelected = 4;
 		}
 		itemSelect.anchoredPosition = new Vector3(itemSelectOffset[itemSelected], itemSelectPosition);
 		UpdateItemName();
@@ -734,6 +518,16 @@ public class GameControllerScript : MonoBehaviour
 		{
 			item[2] = item_ID;
 			itemSlot[2].texture = itemTextures[item_ID];
+		}
+		else if (item[3] == 0)
+		{
+			item[3] = item_ID;
+			itemSlot[3].texture = itemTextures[item_ID];
+		}
+		else if (item[4] == 0)
+		{
+			item[4] = item_ID;
+			itemSlot[4].texture = itemTextures[item_ID];
 		}
 		else
 		{
@@ -813,25 +607,7 @@ public class GameControllerScript : MonoBehaviour
 		}
 		else if (item[itemSelected] == 7)
 		{
-			GameObject gameObject = Object.Instantiate(alarmClock, playerTransform.position, cameraTransform.rotation);
-			List<BaldiScript> list = new List<BaldiScript>();
-			foreach (BaldiSettings baldiSettings in baldiSettingsList)
-			{
-				if (baldiSettings.baldiObject != null)
-				{
-					BaldiScript component2 = baldiSettings.baldiObject.GetComponent<BaldiScript>();
-					if (component2 != null)
-					{
-						list.Add(component2);
-					}
-				}
-			}
-			AlarmClockScript component3 = gameObject.GetComponent<AlarmClockScript>();
-			if (component3 != null && list.Count > 0)
-			{
-				component3.baldi = list[0];
-				component3.baldiList = list;
-			}
+			Object.Instantiate(alarmClock, playerTransform.position, cameraTransform.rotation).GetComponent<AlarmClockScript>().baldi = baldiScrpt;
 			ResetItem();
 		}
 		else if (item[itemSelected] == 8)
@@ -911,6 +687,243 @@ public class GameControllerScript : MonoBehaviour
 		boots.gameObject.SetActive(value: false);
 	}
 
+	public void NoteBookText(int index = 0)
+	{
+		if (AnimTexts == null || AnimTexts.Count <= index)
+		{
+			Debug.LogWarning("Geçersiz AnimText index'i veya liste boş!");
+			return;
+		}
+		StopAllCoroutines();
+		foreach (AnimText animText in AnimTexts)
+		{
+			if (animText.AnimationIndex == 1)
+			{
+				StartCoroutine(CenterExpandSequence(animText));
+			}
+			else if (animText.AnimationIndex == 2)
+			{
+				StartCoroutine(TopToBottomSequence(animText));
+			}
+			else
+			{
+				StartCoroutine(ShakeAndFadeSequence(animText));
+			}
+		}
+	}
+
+	private IEnumerator TopToBottomSequence(AnimText animData)
+	{
+		if (animData == null)
+		{
+			yield break;
+		}
+		TextMeshProUGUI textComp = ((animData.TextMeshPro != null) ? animData.TextMeshPro.GetComponent<TextMeshProUGUI>() : null);
+		AudioSource audioComp = animData.AudioClip;
+		if (textComp == null)
+		{
+			yield break;
+		}
+		Vector2 targetPos = textComp.rectTransform.anchoredPosition;
+		Vector2 startPos = targetPos + new Vector2(0f, 300f);
+		Vector2 endPos = targetPos - new Vector2(0f, 300f);
+		textComp.rectTransform.anchoredPosition = startPos;
+		textComp.transform.localScale = Vector3.one;
+		textComp.gameObject.SetActive(value: true);
+		if (audioComp != null)
+		{
+			audioComp.Play();
+		}
+		float dropDuration = 0.4f;
+		float elapsed = 0f;
+		Color baseColor = textComp.color;
+		while (elapsed < dropDuration)
+		{
+			elapsed += Time.deltaTime;
+			float num = elapsed / dropDuration;
+			float t = 1f - Mathf.Pow(1f - num, 3f);
+			baseColor.a = Mathf.Lerp(0f, 1f, t);
+			textComp.color = baseColor;
+			textComp.rectTransform.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
+			yield return null;
+		}
+		textComp.rectTransform.anchoredPosition = targetPos;
+		baseColor.a = 1f;
+		textComp.color = baseColor;
+		if (audioComp != null)
+		{
+			while (audioComp.isPlaying)
+			{
+				yield return null;
+			}
+		}
+		else
+		{
+			yield return new WaitForSeconds(1f);
+		}
+		float exitDuration = 0.4f;
+		elapsed = 0f;
+		while (elapsed < exitDuration)
+		{
+			elapsed += Time.deltaTime;
+			float t2 = Mathf.Pow(elapsed / exitDuration, 3f);
+			baseColor.a = Mathf.Lerp(1f, 0f, t2);
+			textComp.color = baseColor;
+			textComp.rectTransform.anchoredPosition = Vector2.Lerp(targetPos, endPos, t2);
+			yield return null;
+		}
+		ResetTextComponent(textComp, targetPos);
+	}
+
+	private IEnumerator ShakeAndFadeSequence(AnimText animData)
+	{
+		if (animData == null)
+		{
+			yield break;
+		}
+		TextMeshProUGUI textComp = ((animData.TextMeshPro != null) ? animData.TextMeshPro.GetComponent<TextMeshProUGUI>() : null);
+		AudioSource audioComp = animData.AudioClip;
+		if (textComp == null)
+		{
+			yield break;
+		}
+		Vector2 originalPos = textComp.rectTransform.anchoredPosition;
+		textComp.gameObject.SetActive(value: true);
+		if (audioComp != null)
+		{
+			audioComp.Play();
+		}
+		float enterDuration = 0.25f;
+		float elapsed = 0f;
+		Color baseColor = textComp.color;
+		while (elapsed < enterDuration)
+		{
+			elapsed += Time.deltaTime;
+			float t = elapsed / enterDuration;
+			baseColor.a = Mathf.Lerp(0f, 1f, t);
+			textComp.color = baseColor;
+			textComp.transform.localScale = Vector3.Lerp(Vector3.one, Vector3.one * 1f, t);
+			ApplyObjShake(textComp, originalPos, 0f);
+			yield return null;
+		}
+		textComp.transform.localScale = Vector3.one;
+		if (audioComp != null)
+		{
+			while (audioComp.isPlaying)
+			{
+				baseColor.a = 1f;
+				textComp.color = baseColor;
+				ApplyObjShake(textComp, originalPos, 0f);
+				yield return null;
+			}
+		}
+		else
+		{
+			yield return new WaitForSeconds(1f);
+		}
+		float slowdownDuration = 0.4f;
+		elapsed = 0f;
+		while (elapsed < slowdownDuration)
+		{
+			elapsed += Time.deltaTime;
+			float t2 = elapsed / slowdownDuration;
+			ApplyObjShake(textComp, originalPos, Mathf.Lerp(0f, 0f, t2));
+			yield return null;
+		}
+		textComp.rectTransform.anchoredPosition = originalPos;
+		float fadeOutDuration = 0.5f;
+		elapsed = 0f;
+		while (elapsed < fadeOutDuration)
+		{
+			elapsed += Time.deltaTime;
+			float num = elapsed / fadeOutDuration;
+			float t3 = 1f - Mathf.Pow(1f - num, 3f);
+			baseColor.a = Mathf.Lerp(1f, 0f, t3);
+			textComp.color = baseColor;
+			textComp.transform.localScale = Vector3.Lerp(Vector3.one, Vector3.one * 1f, t3);
+			yield return null;
+		}
+		ResetTextComponent(textComp, originalPos);
+	}
+
+	private IEnumerator CenterExpandSequence(AnimText animData)
+	{
+		if (animData == null)
+		{
+			yield break;
+		}
+		TextMeshProUGUI textComp = ((animData.TextMeshPro != null) ? animData.TextMeshPro.GetComponent<TextMeshProUGUI>() : null);
+		AudioSource audioComp = animData.AudioClip;
+		if (textComp == null)
+		{
+			yield break;
+		}
+		Vector2 originalPos = textComp.rectTransform.anchoredPosition;
+		textComp.gameObject.SetActive(value: true);
+		if (audioComp != null)
+		{
+			audioComp.Play();
+		}
+		float expandDuration = 0.4f;
+		float elapsed = 0f;
+		Color baseColor = textComp.color;
+		Vector3 startScale = new Vector3(0.1f, 1f, 1f);
+		Vector3 targetScale = Vector3.one;
+		while (elapsed < expandDuration)
+		{
+			elapsed += Time.deltaTime;
+			float num = elapsed / expandDuration;
+			float t = 1f - Mathf.Pow(1f - num, 3f);
+			baseColor.a = Mathf.Lerp(0f, 1f, t);
+			textComp.color = baseColor;
+			textComp.transform.localScale = Vector3.Lerp(startScale, targetScale, t);
+			yield return null;
+		}
+		textComp.transform.localScale = Vector3.one;
+		baseColor.a = 1f;
+		textComp.color = baseColor;
+		if (audioComp != null)
+		{
+			while (audioComp.isPlaying)
+			{
+				yield return null;
+			}
+		}
+		else
+		{
+			yield return new WaitForSeconds(1f);
+		}
+		float exitDuration = 0.4f;
+		elapsed = 0f;
+		Vector3 exitScale = new Vector3(1.5f, 1f, 1f);
+		while (elapsed < exitDuration)
+		{
+			elapsed += Time.deltaTime;
+			float t2 = elapsed / exitDuration;
+			baseColor.a = Mathf.Lerp(1f, 0f, t2);
+			textComp.color = baseColor;
+			textComp.transform.localScale = Vector3.Lerp(targetScale, exitScale, t2);
+			yield return null;
+		}
+		ResetTextComponent(textComp, originalPos);
+	}
+
+	private void ResetTextComponent(TextMeshProUGUI txt, Vector2 origPos)
+	{
+		Color color = txt.color;
+		color.a = 0f;
+		txt.color = color;
+		txt.transform.localScale = Vector3.zero;
+		txt.rectTransform.anchoredPosition = origPos;
+		txt.gameObject.SetActive(value: false);
+	}
+
+	private void ApplyObjShake(TextMeshProUGUI txt, Vector2 origPos, float amount)
+	{
+		Vector2 vector = Random.insideUnitCircle * amount;
+		txt.rectTransform.anchoredPosition = origPos + vector;
+	}
+
 	private IEnumerator Teleporter()
 	{
 		playerCharacter.enabled = false;
@@ -973,32 +986,26 @@ public class GameControllerScript : MonoBehaviour
 	public void ExitReached()
 	{
 		exitsReached++;
-		if (exitsReached == 1 && FinalFogOn)
+		if (exitsReached == 1)
 		{
-			RenderSettings.ambientLight = FinalFogColor;
+			RenderSettings.ambientLight = Color.white;
+			audioDevice.PlayOneShot(aud_Switch, 0.8f);
+			audioDevice.clip = aud_MachineQuiet;
+			audioDevice.loop = true;
+			audioDevice.Play();
 		}
-		if (PlayExitsSounds)
+		if (exitsReached == 2)
 		{
-			if (exitsReached == 1)
-			{
-				audioDevice.PlayOneShot(aud_Switch, 0.8f);
-				audioDevice.clip = aud_MachineQuiet;
-				audioDevice.loop = true;
-				audioDevice.Play();
-			}
-			if (exitsReached == 2)
-			{
-				audioDevice.volume = 0.8f;
-				audioDevice.clip = aud_MachineStart;
-				audioDevice.loop = true;
-				audioDevice.Play();
-			}
-			if (exitsReached == 3)
-			{
-				audioDevice.clip = aud_MachineRev;
-				audioDevice.loop = false;
-				audioDevice.Play();
-			}
+			audioDevice.volume = 0.8f;
+			audioDevice.clip = aud_MachineStart;
+			audioDevice.loop = true;
+			audioDevice.Play();
+		}
+		if (exitsReached == 3)
+		{
+			audioDevice.clip = aud_MachineRev;
+			audioDevice.loop = false;
+			audioDevice.Play();
 		}
 	}
 
@@ -1009,23 +1016,5 @@ public class GameControllerScript : MonoBehaviour
 		player.fliparoo = 180f;
 		player.flipaturn = -1f;
 		Camera.main.GetComponent<CameraScript>().offset = new Vector3(0f, -1f, 0f);
-	}
-
-	private void UpdateFOV()
-	{
-		if (!enableRunningFOV)
-		{
-			if (playerCamera != null && playerCamera.fieldOfView != defaultFOV)
-			{
-				playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, defaultFOV, Time.deltaTime * fovTransitionSpeed);
-			}
-		}
-		else if (!(playerCamera == null))
-		{
-			bool flag = player != null && player.stamina > 0f && Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) && player.cc.velocity.magnitude > 0.1f;
-			targetFOV = (flag ? (defaultFOV + runningFOVModifier) : defaultFOV);
-			currentFOV = Mathf.Lerp(currentFOV, targetFOV, Time.deltaTime * fovTransitionSpeed);
-			playerCamera.fieldOfView = currentFOV;
-		}
 	}
 }

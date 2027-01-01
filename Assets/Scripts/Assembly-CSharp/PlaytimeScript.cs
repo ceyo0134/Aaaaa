@@ -3,8 +3,6 @@ using UnityEngine.AI;
 
 public class PlaytimeScript : MonoBehaviour
 {
-	public GameControllerScript gc;
-
 	public bool db;
 
 	public bool playerSeen;
@@ -112,7 +110,7 @@ public class PlaytimeScript : MonoBehaviour
 	{
 		wanderer.GetNewTargetHallway();
 		agent.SetDestination(wanderTarget.position);
-		agent.speed = gc.BasicPlaytimeSpeed;
+		agent.speed = 15f;
 		playerSpotted = false;
 		audVal = Mathf.RoundToInt(Random.Range(0f, 1f));
 		if (!audioDevice.isPlaying)
@@ -126,7 +124,7 @@ public class PlaytimeScript : MonoBehaviour
 	{
 		animator.SetBool("disappointed", value: false);
 		agent.SetDestination(player.position);
-		agent.speed = gc.TargetPlaytimeSpeed;
+		agent.speed = 20f;
 		coolDown = 0.2f;
 		if (!playerSpotted)
 		{

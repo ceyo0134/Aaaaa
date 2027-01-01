@@ -86,8 +86,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 21e106d85b7447842888176c7109b5ed, type: 2}
-  m_LightingSettings: {fileID: 850595691, guid: 3858931174264c84dbee4c9499153763, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 830a00b61cab88b4eb12a77f5071df00, type: 2}
+  m_LightingSettings: {fileID: 850595691, guid: f7007fd6df4ab824782d1b7696854ee4, type: 2}
 --- !u!196 &16
 NavMeshSettings:
   serializedVersion: 2
@@ -199,7 +199,6 @@ GameObject:
   - component: {fileID: 32}
   - component: {fileID: 31}
   - component: {fileID: 12}
-  - component: {fileID: 33}
   m_Layer: 5
   m_Name: RandomImage
   m_TagString: Untagged
@@ -217,7 +216,7 @@ GameObject:
   m_Component:
   - component: {fileID: 24}
   - component: {fileID: 19}
-  - component: {fileID: 34}
+  - component: {fileID: 33}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -324,7 +323,7 @@ AudioSource:
   m_GameObject: {fileID: 6}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 92889c64a5eb2524a932ae037052b275, type: 3}
+  m_audioClip: {fileID: 8300000, guid: f6386237cc4856d4d96a56e8d5ff4429, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -585,8 +584,8 @@ MonoBehaviour:
       m_Calls: []
   m_text:
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 46067163ba7dd4a42acc737e2eb54503, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e21034eda62d2c54eba492bbf11fcc49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f14511043fb254d44a6c4220bc24f607, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39f15ebc4cdc9a24a9c24b73ccf4c202, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -605,7 +604,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
+  m_TextStyleHashCode: 0
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -643,7 +642,7 @@ MonoBehaviour:
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
   m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
+  m_VertexBufferAutoSizeReduction: 1
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
   m_margin: {x: 0, y: 0, z: 0, w: 0}
@@ -718,9 +717,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 6}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 68dda4fccf52c3477d00ca663ce62443, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  images:
+  - {fileID: 21300000, guid: 7ee79cae84797554fb4ea987ee453310, type: 2}
+  - {fileID: 21300000, guid: c3596fc4118e8544ca8f3abcede46434, type: 2}
+  - {fileID: 21300000, guid: 1170749baed764b4c9b514686ceba37e, type: 2}
+  - {fileID: 21300000, guid: ea22a1817b4134e42852d9f65cfe3546, type: 2}
+  - {fileID: 21300000, guid: 81a084dd60f497c4d93605cee3a0463b, type: 2}
+  rare: {fileID: 21300000, guid: e56cc18d15fdddb49a1e35c3067d5765, type: 2}
+  LoadScene: MainMenu
 --- !u!114 &32
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -741,7 +748,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3184969813ab0024a8bffbc5526f782b, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7ee79cae84797554fb4ea987ee453310, type: 2}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -752,27 +759,6 @@ MonoBehaviour:
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
 --- !u!114 &33
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68dda4fccf52c3477d00ca663ce62443, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  images:
-  - {fileID: 21300000, guid: 3184969813ab0024a8bffbc5526f782b, type: 2}
-  - {fileID: 21300000, guid: 981e1687774bef342adbbb03fa7167e9, type: 2}
-  - {fileID: 21300000, guid: 1a443eb1bbfbbb2488449df02965cb1a, type: 2}
-  - {fileID: 21300000, guid: 19c7309b11a8ab346acfacb44c8a61fc, type: 2}
-  - {fileID: 21300000, guid: 537df50981af3b14a9be786de9c104b5, type: 2}
-  - {fileID: 21300000, guid: 92953dfab6e6431468ca174b1d3a24b3, type: 2}
-  rare: {fileID: 21300000, guid: de1f9d7bd43df334bb7eb2e0423a51fe, type: 2}
-  LoadScene: MainMenu
---- !u!114 &34
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

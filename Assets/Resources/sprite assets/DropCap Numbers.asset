@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DropCap Numbers
   m_EditorClassIdentifier:
   hashCode: 874831499
-  material: {fileID: 2100000, guid: e494d3100ee3a844d91a7def0969d7dc, type: 2}
+  material: {fileID: 2100000, guid: 2313e33e373a0a94687499bd8d347907, type: 2}
   materialHashCode: 0
   m_Version: 1.1.0
   m_FaceInfo:
@@ -38,89 +38,89 @@ MonoBehaviour:
     m_StrikethroughOffset: 0
     m_StrikethroughThickness: 0
     m_TabWidth: 0
-  spriteSheet: {fileID: 2800000, guid: 1f704c7c611a6904a8a20d621b2c3d4f, type: 3}
+  spriteSheet: {fileID: 2800000, guid: e74e23209af257b4691eea342fd1b749, type: 3}
   m_SpriteCharacterTable:
   - m_ElementType: 2
-    m_Unicode: 65534
+    m_Unicode: 0
     m_GlyphIndex: 0
     m_Scale: 1
     m_Name: 03A5
     m_HashCode: 1673815
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 1
     m_Scale: 1
     m_Name: 1
     m_HashCode: 49
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 2
     m_Scale: 1
     m_Name: 2
     m_HashCode: 50
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 3
     m_Scale: 1
     m_Name: 3
     m_HashCode: 51
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 4
     m_Scale: 1
     m_Name: 4
     m_HashCode: 52
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 5
     m_Scale: 1
     m_Name: 5
     m_HashCode: 53
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 6
     m_Scale: 1
     m_Name: 6
     m_HashCode: 54
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 7
     m_Scale: 1
     m_Name: 7
     m_HashCode: 55
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 8
     m_Scale: 1
     m_Name: 8
     m_HashCode: 56
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 9
     m_Scale: 1
     m_Name: 9
     m_HashCode: 57
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 10
     m_Scale: 2.2
     m_Name: 0-Large
     m_HashCode: 1182309024
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 11
     m_Scale: 2.2
     m_Name: 1-Large
     m_HashCode: 451176033
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 12
     m_Scale: 2.2
     m_Name: 2-Large
     m_HashCode: -534322270
   - m_ElementType: 2
-    m_Unicode: 65534
-    m_GlyphIndex: 0
+    m_Unicode: 0
+    m_GlyphIndex: 13
     m_Scale: 2.2
     m_Name: 3-Large
     m_HashCode: -1265455261
