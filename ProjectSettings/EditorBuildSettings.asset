@@ -7,44 +7,14 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scene/Warning.unity
-    guid: 8f5a88792c678c1499a3683a35f2307d
+    guid: 22fc2b9ce325b2342a6a83603d69ba0e
   - enabled: 1
     path: Assets/Scene/MainMenu.unity
-    guid: a3d2380d8e6e51d449e3ae34ca836628
+    guid: c59ceb23542b58a4ea4ad682cdec12b5
   - enabled: 1
     path: Assets/Scene/School.unity
     guid: 02778db063e5ee846980944a550e48a8
   - enabled: 1
-    path: Assets/Scene/GameOver.unity
-    guid: c53823aedc88594458657e7c47d446a5
-  - enabled: 1
     path: Assets/Scene/Results.unity
-    guid: 3396b3ff503ff1b4ea526cee1ec2b99e
-  - enabled: 1
-    path: Assets/Scene/Secret.unity
-    guid: 419f2cd3cf4de57408a540f37133be0a
-  - enabled: 1
-    path: Assets/Scene/TestRoom.unity
-    guid: 2a1fa60a199c7664fb39009b73eafdb6
-  - enabled: 1
-    path: Assets/Scene/GameOverVideo.unity
-    guid: d94474f365c921a46ae1a590506495dc
-  - enabled: 1
-    path: Assets/Scene/ResultsVideo.unity
-    guid: a1ef9e1fb5c641f439a5e62a7a7c7f9b
-  - enabled: 1
-    path: Assets/Scene/School Easy.unity
-    guid: 63f17074ff7f5f7fb441cafeffe59be7
-  - enabled: 1
-    path: Assets/Scene/Jan School.unity
-    guid: dcf76c2d1c5c5fc59d966eb5b3d0c984
-  - enabled: 1
-    path: Assets/Scene/Oğlum Salın Lan.unity
-    guid: cfff0ce4ee955d5b8df4fcafd472ace3
-  - enabled: 1
-    path: Assets/Scene/Kolay Jan School.unity
-    guid: c8a93326c3ea5fb29f2f344076979c22
-  - enabled: 1
-    path: Assets/Scene/BEN TEORİ187.unity
-    guid: 50b3f3d0798e5e22ad51dbc205b1593a
+    guid: 65d682ec0b78fd243b5245b0b5e4172c
   m_configObjects: {}

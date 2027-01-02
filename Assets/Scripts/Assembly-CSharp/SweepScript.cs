@@ -3,8 +3,6 @@ using UnityEngine.AI;
 
 public class SweepScript : MonoBehaviour
 {
-	public GameControllerScript gc;
-
 	public Transform wanderTarget;
 
 	public AILocationSelectorScript wanderer;
@@ -32,8 +30,7 @@ public class SweepScript : MonoBehaviour
 		agent = GetComponent<NavMeshAgent>();
 		audioDevice = GetComponent<AudioSource>();
 		origin = transform.position;
-		waitTime = gc.SweepWaitTime;
-		agent.speed = gc.SweepSpeed;
+		waitTime = Random.Range(120f, 180f);
 	}
 
 	private void Update()
@@ -71,14 +68,14 @@ public class SweepScript : MonoBehaviour
 	{
 		wanderer.GetNewTargetHallway();
 		agent.SetDestination(wanderTarget.position);
-		coolDown = gc.SweepWaitTime;
+		coolDown = 1f;
 		wanders++;
 	}
 
 	private void GoHome()
 	{
 		agent.SetDestination(origin);
-		waitTime = gc.SweepWaitTime;
+		waitTime = Random.Range(120f, 180f);
 		wanders = 0;
 		active = false;
 	}

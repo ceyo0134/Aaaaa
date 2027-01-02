@@ -8,7 +8,7 @@ public class DoorScript : MonoBehaviour
 
 	public BaldiScript baldi;
 
-	public BaldiScript baldiScr2;
+	public BaldiScript baldiPISSED;
 
 	public MeshCollider barrier;
 
@@ -44,7 +44,13 @@ public class DoorScript : MonoBehaviour
 
 	private AudioSource myAudio;
 
-	public bool DoorLocked => bDoorLocked;
+	public bool DoorLocked
+	{
+		get
+		{
+			return bDoorLocked;
+		}
+	}
 
 	private void Start()
 	{
@@ -77,11 +83,16 @@ public class DoorScript : MonoBehaviour
 				myAudio.PlayOneShot(doorClose, 1f);
 			}
 		}
-		if (Singleton<InputManager>.Instance.GetActionKey(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out var hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & !bDoorLocked) && !bDoorOpen)
+		RaycastHit hitInfo;
+		if (Singleton<InputManager>.Instance.GetActionKeyDown(InputAction.Interact) && Time.timeScale != 0f && Physics.Raycast(Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0f)), out hitInfo) && ((hitInfo.collider == trigger) & (Vector3.Distance(player.position, transform.position) < openingDistance) & !bDoorLocked))
 		{
 			if (baldi.isActiveAndEnabled & (silentOpens <= 0))
 			{
 				baldi.Hear(transform.position, 1f);
+			}
+			if (baldiPISSED.isActiveAndEnabled & (silentOpens <= 0))
+			{
+				baldiPISSED.Hear(transform.position, 1f);
 			}
 			OpenDoor();
 			if (silentOpens > 0)

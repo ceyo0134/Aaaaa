@@ -11,7 +11,7 @@ public class DefaultSettingsScript : MonoBehaviour
 	{
 		if (!PlayerPrefs.HasKey("OptionsSet"))
 		{
-			options.SetActive(value: true);
+			options.SetActive(true);
 			StartCoroutine(CloseOptions());
 			canvas.enabled = false;
 		}
@@ -21,6 +21,6 @@ public class DefaultSettingsScript : MonoBehaviour
 	{
 		yield return new WaitForEndOfFrame();
 		canvas.enabled = true;
-		options.SetActive(value: false);
+		options.SetActive(false);
 	}
 }

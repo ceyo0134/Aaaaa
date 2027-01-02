@@ -2,52 +2,47 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 8
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Skybox
   m_Shader: {fileID: 104, guid: 0000000000000000f000000000000000, type: 0}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_ShaderKeywords:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
       _BackTex:
-        m_Texture: {fileID: 2800000, guid: cfe86897855cb1847851fb776b74c98d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4ff4280fb175d294abefc7d36c7b1cd3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _DownTex:
-        m_Texture: {fileID: 2800000, guid: 3dba09ab4b8b57c4da6dfa87f2af4656, type: 3}
+        m_Texture: {fileID: 2800000, guid: 66e383334a0e8cc44b95e0f99d31ba48, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FrontTex:
-        m_Texture: {fileID: 2800000, guid: 8ee766f4bdc54c04c94bb89690915aea, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3c32d3ee845df4548b5a9b67b2a23f4f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _LeftTex:
-        m_Texture: {fileID: 2800000, guid: 62d357d365f688b4c98580fab455dbf8, type: 3}
+        m_Texture: {fileID: 2800000, guid: c67f8725b74657c49961af1b9dbf6d19, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _RightTex:
-        m_Texture: {fileID: 2800000, guid: 498f7977b1bef804ebe7dfdbb772a17e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 72602e09649707c48ab89ec8f4cc77cd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _UpTex:
-        m_Texture: {fileID: 2800000, guid: 6976d1d3d87180445ad54fb4d784025d, type: 3}
+        m_Texture: {fileID: 2800000, guid: ef91a292fe9c9cc4dbf1bf1bca2b872a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Ints: {}
     m_Floats:
       _BumpScale: 1
       _Cutoff: 0.5
@@ -71,4 +66,3 @@ Material:
       _Color: {r: 0, g: 0, b: 0, a: 1}
       _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
       _Tint: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.5019608}
-  m_BuildTextureStacks: []

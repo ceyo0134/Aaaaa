@@ -1,9 +1,9 @@
-name: Slime V4 APK Derle
+name: JOHNALDI V33 APK Derle
 
 on:
   workflow_dispatch:
   push:
-    branches: [slime]
+    branches: [johnaldi]
     paths: ['Assets/**', 'Packages/**', 'ProjectSettings/**', '.github/workflows/build-apk.yml', '.github/fix_shaders.py']
 
 permissions:
@@ -65,8 +65,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-Slime-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: Library-Slime-
+          key: Library-Johnaldi-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-Johnaldi-
 
       - name: Gercek TMP shader'larini koy
         run: python3 .github/fix_shaders.py
@@ -81,13 +81,13 @@ jobs:
           unityVersion: 2022.3.62f3
           targetPlatform: Android
           androidExportType: androidPackage
-          buildName: SLIME_V4
+          buildName: JOHNALDI_V33
           versioning: None
 
       - name: APK'yı yükle
         uses: actions/upload-artifact@v4
         with:
-          name: SLIME_V4-apk
+          name: JOHNALDI_V33-apk
           path: build/Android/*.apk
           if-no-files-found: error
 
@@ -95,9 +95,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="slime-${{ github.run_number }}"
-          sudo cp build/Android/SLIME_V4.apk SLIME_V4.apk
-          gh release create "$TAG" SLIME_V4.apk --repo "${{ github.repository }}" --title "SLIME_V4 APK #${{ github.run_number }}" --notes "SLIME_V4 + mobil kontroller. Doğrudan indir: SLIME_V4.apk" --target slime --latest=false
+          TAG="johnaldi-${{ github.run_number }}"
+          sudo cp build/Android/JOHNALDI_V33.apk JOHNALDI_V33.apk
+          gh release create "$TAG" JOHNALDI_V33.apk --repo "${{ github.repository }}" --title "JOHNALDI_V33 APK #${{ github.run_number }}" --notes "JOHNALDI_V33 + mobil kontroller. Doğrudan indir: JOHNALDI_V33.apk" --target johnaldi --latest=false
 
   test:
     if: false # kullanici telefonda kendisi deniyor
@@ -110,8 +110,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: SLIME_V4-apk
-      - run: mv SLIME_V4.apk app.apk || mv */SLIME_V4.apk app.apk
+          name: JOHNALDI_V33-apk
+      - run: mv JOHNALDI_V33.apk app.apk || mv */JOHNALDI_V33.apk app.apk
       - name: KVM ac
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -130,12 +130,12 @@ jobs:
         with:
           name: test-goruntuleri
           path: shots
-      - name: Sonuclari test-slime dalina yaz
+      - name: Sonuclari test-johnaldi dalina yaz
         if: always()
         run: |
           cp -r shots /tmp/shots
           cd /tmp/shots
-          git init -q -b test-slime
+          git init -q -b test-johnaldi
           git add -A
           git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "Test sonucu"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-slime
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-johnaldi

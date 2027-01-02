@@ -11,7 +11,7 @@ public class ScoreScript : MonoBehaviour
 	{
 		if (PlayerPrefs.GetString("CurrentMode") == "endless")
 		{
-			scoreText.SetActive(value: true);
+			scoreText.SetActive(true);
 			text.text = "Score:\n" + PlayerPrefs.GetInt("CurrentBooks") + " Notebooks";
 		}
 	}

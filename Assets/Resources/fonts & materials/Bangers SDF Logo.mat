@@ -2,30 +2,25 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 8
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bangers SDF Logo
-  m_Shader: {fileID: 4800000, guid: fe2f6a966ff54eb4aa928bc7ba888cb0, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - GLOW_ON
-  m_InvalidKeywords: []
+  m_Shader: {fileID: 4800000, guid: f53777ec891ca374687690f0619e7c9e, type: 3}
+  m_ShaderKeywords: GLOW_ON
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
       _BumpMap:
-        m_Texture: {fileID: 2800000, guid: c740c73fa1260924b90f97a68f6944bf, type: 3}
+        m_Texture: {fileID: 2800000, guid: d1208313193c2134c973f1519c78820e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _Cube:
@@ -33,18 +28,17 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _FaceTex:
-        m_Texture: {fileID: 2800000, guid: da748c9a23009e2479771bb85c4761c5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4995c1eade473944a97f8f57ad9f854d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 71920961e0a0295499c2af4a4cd0c50e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9db7b633fbdcc0545a76b4a0de8d2e2d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 43abf621b323a6346976c558516954d3, type: 3}
+        m_Texture: {fileID: 2800000, guid: 548a6ceb4c813bc48b7fe877dc859610, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Ints: {}
     m_Floats:
       _Ambient: 0.5
       _Bevel: 0.461
@@ -103,4 +97,3 @@ Material:
       _SpecColor: {r: 1, g: 1, b: 1, a: 1}
       _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
       _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
-  m_BuildTextureStacks: []

@@ -6,8 +6,6 @@ public class CameraScript : MonoBehaviour
 
 	public PlayerScript ps;
 
-	public Transform baldi;
-
 	public Vector3 BaldiOffset;
 
 	public float initVelocity;
@@ -24,21 +22,13 @@ public class CameraScript : MonoBehaviour
 
 	public Vector3 jumpHeightV3;
 
-	public float bobSpeed;
-
-	public float bobHeight;
-
-	public float swayAmount;
-
-	public float runningBobSpeedMultiplier;
-
-	private float bobTimer;
-
-	private Vector3 bobPosition = Vector3.zero;
-
 	private void Start()
 	{
 		offset = transform.position - player.transform.position;
+		if (PlayerPrefs.GetString("CurrentMode") == "3^3")
+		{
+			BaldiOffset = new Vector3(6f, 3.5f, 1.5f);
+		}
 	}
 
 	private void Update()
@@ -65,40 +55,23 @@ public class CameraScript : MonoBehaviour
 		{
 			lookBehind = 0;
 		}
-		float magnitude = ps.cc.velocity.magnitude;
-		if (magnitude > 0.1f)
-		{
-			float num = ((Singleton<InputManager>.Instance.GetActionKey(InputAction.Run) && ps.stamina > 0f) ? runningBobSpeedMultiplier : 1f);
-			bobTimer += Time.deltaTime * magnitude * bobSpeed * num;
-			float y = Mathf.Sin(bobTimer) * bobHeight;
-			bobPosition = new Vector3(0f, y, 0f);
-			float x = Mathf.Sin(bobTimer * 0.5f) * swayAmount;
-			bobPosition.x = x;
-		}
-		else
-		{
-			bobPosition = Vector3.Lerp(bobPosition, Vector3.zero, Time.deltaTime * 5f);
-			bobTimer = 0f;
-		}
 	}
 
 	private void LateUpdate()
 	{
-		transform.position = player.transform.position + offset;
 		if (!ps.gameOver & !ps.jumpRope)
 		{
-			transform.position = player.transform.position + offset + bobPosition;
-			transform.rotation = player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f);
+			transform.SetPositionAndRotation(player.transform.position + offset, player.transform.rotation * Quaternion.Euler(0f, lookBehind, 0f));
 		}
 		else if (ps.gameOver)
 		{
-			transform.position = baldi.transform.position + baldi.transform.forward * BaldiOffset.z + new Vector3(0f, BaldiOffset.y, 0f);
-			transform.LookAt(new Vector3(baldi.position.x, baldi.position.y + BaldiOffset.y, baldi.position.z));
+			Transform deadTrans = ps.deadTrans;
+			transform.position = deadTrans.position + deadTrans.forward * BaldiOffset.z + new Vector3(0f, BaldiOffset.y, 0f);
+			transform.LookAt(new Vector3(deadTrans.position.x, deadTrans.position.y + BaldiOffset.y, deadTrans.position.z));
 		}
 		else if (ps.jumpRope)
 		{
-			transform.position = player.transform.position + offset + jumpHeightV3;
-			transform.rotation = player.transform.rotation;
+			transform.SetPositionAndRotation(player.transform.position + offset + jumpHeightV3, player.transform.rotation);
 		}
 	}
 }

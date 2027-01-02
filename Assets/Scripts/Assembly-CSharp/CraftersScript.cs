@@ -19,9 +19,9 @@ public class CraftersScript : MonoBehaviour
 
 	public Transform playerCamera;
 
-	public Transform baldiTeleportPoint;
+	public Transform[] baldiTeleportPoint = new Transform[5];
 
-	public Transform playerTeleportPoint;
+	public Transform[] playerTeleportPoint = new Transform[5];
 
 	public NavMeshAgent baldiAgent;
 
@@ -36,6 +36,8 @@ public class CraftersScript : MonoBehaviour
 
 	public SpriteRenderer spriteImage;
 
+	public Sprite normalSprite;
+
 	public Sprite angrySprite;
 
 	private AudioSource audioDevice;
@@ -44,12 +46,15 @@ public class CraftersScript : MonoBehaviour
 
 	public AudioClip aud_Loop;
 
+	private int id;
+
+	private int id2;
+
 	private void Start()
 	{
 		agent = GetComponent<NavMeshAgent>();
-		agent.speed = gc.CraftersSpeed;
 		audioDevice = GetComponent<AudioSource>();
-		sprite.SetActive(value: false);
+		sprite.SetActive(false);
 	}
 
 	private void Update()
@@ -76,15 +81,15 @@ public class CraftersScript : MonoBehaviour
 		{
 			if ((((transform.position - agent.destination).magnitude <= 20f) & ((transform.position - player.position).magnitude >= 60f)) || forceShowTime > 0f)
 			{
-				sprite.SetActive(value: true);
+				sprite.SetActive(true);
 			}
 			else
 			{
-				sprite.SetActive(value: false);
+				sprite.SetActive(false);
 			}
 			return;
 		}
-		agent.speed += gc.CraftersAngrySpeedIncrease * Time.deltaTime;
+		agent.speed += 60f * Time.deltaTime;
 		TargetPlayer();
 		if (!audioDevice.isPlaying)
 		{
@@ -94,10 +99,11 @@ public class CraftersScript : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		if (gc.notebooks >= gc.CraftersNotebooks)
+		if (gc.notebooks >= 1)
 		{
 			Vector3 direction = player.position - transform.position;
-			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
+			RaycastHit hitInfo;
+			if (Physics.Raycast(transform.position + Vector3.up * 2f, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & craftersRenderer.isVisible & sprite.activeSelf)
 			{
 				gettingAngry = true;
 			}
@@ -130,15 +136,27 @@ public class CraftersScript : MonoBehaviour
 		if ((other.tag == "Player") & angry)
 		{
 			cc.enabled = false;
-			player.position = new Vector3(playerTeleportPoint.position.x, 4f, playerTeleportPoint.position.z);
-			baldiAgent.Warp(baldiTeleportPoint.position);
+			Teleported();
 			cc.enabled = true;
-			angry = false;
-			agent.speed = gc.CraftersSpeed;
-			if (!gc.CraftersRespawn)
-			{
-				gameObject.SetActive(value: false);
-			}
+			Reset();
 		}
+	}
+
+	public void Teleported()
+	{
+		id = Mathf.RoundToInt(Random.Range(0f, 4f));
+		baldiAgent.Warp(baldiTeleportPoint[id].position);
+		id2 = Mathf.RoundToInt(Random.Range(0f, 4f));
+		player.transform.position = new Vector3(playerTeleportPoint[id2].position.x, 4f, playerTeleportPoint[id2].position.z);
+	}
+
+	private void Reset()
+	{
+		angry = false;
+		anger = 0f;
+		agent.speed = 60f;
+		spriteImage.sprite = normalSprite;
+		gameObject.SetActive(false);
+		gameObject.SetActive(true);
 	}
 }

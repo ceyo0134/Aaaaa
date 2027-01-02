@@ -3,8 +3,6 @@ using UnityEngine.AI;
 
 public class PrincipalScript : MonoBehaviour
 {
-	public GameControllerScript gc;
-
 	public bool seesRuleBreak;
 
 	public Transform player;
@@ -23,11 +21,11 @@ public class PrincipalScript : MonoBehaviour
 
 	public AILocationSelectorScript wanderer;
 
-	public DoorScript officeDoor;
+	public DoorScript[] officeDoor = new DoorScript[5];
 
-	public Transform principalDetentionPoint;
+	public Transform[] principalDetentionPoint = new Transform[5];
 
-	public Transform playerDetentionPoint;
+	public Transform[] playerDetentionPoint = new Transform[5];
 
 	public float coolDown;
 
@@ -39,7 +37,7 @@ public class PrincipalScript : MonoBehaviour
 
 	private int detentions;
 
-	public int[] lockTime;
+	public int[] lockTime = new int[5] { 15, 30, 45, 60, 99 };
 
 	public AudioClip[] audTimes = new AudioClip[5];
 
@@ -81,13 +79,15 @@ public class PrincipalScript : MonoBehaviour
 
 	public CharacterController cc;
 
+	private int id;
+
+	private int id2;
+
 	private void Start()
 	{
 		agent = GetComponent<NavMeshAgent>();
 		audioQueue = GetComponent<AudioQueueScript>();
 		audioDevice = GetComponent<AudioSource>();
-		lockTime = gc.DetentionTimes;
-		agent.speed = gc.PrincipalSpeed;
 	}
 
 	private void Update()
@@ -202,46 +202,29 @@ public class PrincipalScript : MonoBehaviour
 		{
 			inOffice = true;
 		}
-		if (!((other.tag == "Player") & angry))
+		if ((other.tag == "Player") & angry)
 		{
-			return;
-		}
-		inOffice = true;
-		playerScript.principalBugFixer = 0;
-		agent.Warp(principalDetentionPoint.position);
-		agent.isStopped = true;
-		other.transform.position = new Vector3(playerDetentionPoint.position.x, 4f, playerDetentionPoint.position.z);
-		audioQueue.QueueAudio(aud_Delay);
-		if (detentions < audTimes.Length && detentions < lockTime.Length)
-		{
+			inOffice = true;
+			playerScript.principalBugFixer = 0;
+			Teleported();
+			agent.isStopped = true;
+			audioQueue.QueueAudio(aud_Delay);
 			audioQueue.QueueAudio(audTimes[detentions]);
+			audioQueue.QueueAudio(audDetention);
 			int num = Mathf.RoundToInt(Random.Range(0f, 2f));
 			audioQueue.QueueAudio(audScolds[num]);
-			officeDoor.LockDoor(lockTime[detentions]);
-		}
-		else
-		{
-			int num2 = Mathf.Min(audTimes.Length - 1, lockTime.Length - 1);
-			if (num2 >= 0)
+			DetentionStart();
+			if (baldiScript.isActiveAndEnabled)
 			{
-				audioQueue.QueueAudio(audTimes[num2]);
-				int num3 = Mathf.RoundToInt(Random.Range(0f, 2f));
-				audioQueue.QueueAudio(audScolds[num3]);
-				officeDoor.LockDoor(lockTime[num2]);
+				baldiScript.Hear(transform.position, 8f);
 			}
-		}
-		audioQueue.QueueAudio(audDetention);
-		if (baldiScript.isActiveAndEnabled)
-		{
-			baldiScript.Hear(transform.position, 8f);
-		}
-		coolDown = 5f;
-		angry = false;
-		detentions++;
-		int num4 = Mathf.Min(audTimes.Length, lockTime.Length) - 1;
-		if (detentions > num4)
-		{
-			detentions = num4;
+			coolDown = 5f;
+			angry = false;
+			detentions++;
+			if (detentions > 4)
+			{
+				detentions = 4;
+			}
 		}
 	}
 
@@ -254,6 +237,26 @@ public class PrincipalScript : MonoBehaviour
 		if (other.name == "Its a Bully")
 		{
 			bullySeen = false;
+		}
+	}
+
+	public void Teleported()
+	{
+		id = Mathf.RoundToInt(Random.Range(0f, 4f));
+		agent.Warp(principalDetentionPoint[id].position);
+		id2 = Mathf.RoundToInt(Random.Range(0f, 4f));
+		player.transform.position = new Vector3(playerDetentionPoint[id2].position.x, 4f, playerDetentionPoint[id2].position.z);
+	}
+
+	public void DetentionStart()
+	{
+		DoorScript[] array = officeDoor;
+		foreach (DoorScript doorScript in array)
+		{
+			if (doorScript != null)
+			{
+				doorScript.LockDoor(lockTime[detentions]);
+			}
 		}
 	}
 }

@@ -12,6 +12,6 @@ public class PickupAnimationScript : MonoBehaviour
 
 	private void Update()
 	{
-		itemPosition.localPosition = new Vector3(0f, Mathf.Sin((float)Time.frameCount * (MathF.PI / 180f)) / 2f + 1f, 0f);
+		itemPosition.localPosition = new Vector3(0f, Mathf.Sin((float)Time.frameCount * ((float)Math.PI / 180f)) / 2f + 1f, 0f);
 	}
 }

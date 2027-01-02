@@ -21,7 +21,7 @@ namespace TMPro.Examples
 		{
 			TMP_TextInfo textInfo = m_TextComponent.textInfo;
 			int currentCharacter = 0;
-			_ = (Color32)m_TextComponent.color;
+			Color32 color = (Color32)m_TextComponent.color;
 			while (true)
 			{
 				int characterCount = textInfo.characterCount;

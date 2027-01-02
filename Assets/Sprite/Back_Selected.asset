@@ -27,9 +27,8 @@ Sprite:
   m_SpriteAtlas: {fileID: 0}
   m_RD:
     serializedVersion: 3
-    texture: {fileID: 2800000, guid: 13b0d0b203b984c4a812debabf77c922, type: 3}
+    texture: {fileID: 2800000, guid: c94f457f5bb37f54189a597ce7a96558, type: 3}
     alphaTexture: {fileID: 0}
-    secondaryTextures: []
     m_SubMeshes:
     - serializedVersion: 2
       firstByte: 0
@@ -43,7 +42,7 @@ Sprite:
         m_Extent: {x: 0, y: 0, z: 0}
     m_IndexBuffer: 090001000e00230022001f0008001f0022000c001f0008000b000f0013001d001b002000210020001b001f000c001d000a001d000c000b001d000a0013001d000b0011001d00130012001d0011001e001d0012001c001d001e001b001d001c0017001b001c001a001b00170018001a0017001900180017000d00160010001500100016001400100015001200100014000e000d000f0010000f000d0013000f00100011001300100012001100100009000e000b000f000b000e000e0001000d000c0008000a0009000a0008000100090008000b000a000900070004000800010008000400050004000700060004000500030001000400000001000300020001000000
     m_VertexData:
-      serializedVersion: 3
+      serializedVersion: 2
       m_VertexCount: 36
       m_Channels:
       - stream: 0
@@ -120,11 +119,10 @@ Sprite:
     serializedVersion: 3
     texture: {fileID: 0}
     alphaTexture: {fileID: 0}
-    secondaryTextures: []
     m_SubMeshes: []
     m_IndexBuffer:
     m_VertexData:
-      serializedVersion: 3
+      serializedVersion: 2
       m_VertexCount: 0
       m_Channels: []
       m_DataSize: 0

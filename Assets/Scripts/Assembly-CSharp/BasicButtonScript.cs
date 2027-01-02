@@ -15,6 +15,6 @@ public class BasicButtonScript : MonoBehaviour
 
 	private void OpenScreen()
 	{
-		screen.SetActive(value: true);
+		screen.SetActive(true);
 	}
 }

@@ -12,7 +12,7 @@ public class CraftersTriggerScript : MonoBehaviour
 	{
 		if (other.tag == "Player")
 		{
-			crafters.GiveLocation(goTarget.position, flee: false);
+			crafters.GiveLocation(goTarget.position, false);
 		}
 	}
 
@@ -20,7 +20,7 @@ public class CraftersTriggerScript : MonoBehaviour
 	{
 		if (other.tag == "Player")
 		{
-			crafters.GiveLocation(fleeTarget.position, flee: true);
+			crafters.GiveLocation(fleeTarget.position, true);
 		}
 	}
 }

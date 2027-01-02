@@ -13,7 +13,7 @@ public class AgentTest : MonoBehaviour
 
 	public float coolDown;
 
-	private NavMeshAgent agent;
+	public NavMeshAgent agent;
 
 	private void Start()
 	{
@@ -32,7 +32,8 @@ public class AgentTest : MonoBehaviour
 	private void FixedUpdate()
 	{
 		Vector3 direction = player.position - transform.position;
-		if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 3, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
+		RaycastHit hitInfo;
+		if (Physics.Raycast(transform.position, direction, out hitInfo, float.PositiveInfinity, 3, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player"))
 		{
 			db = true;
 			TargetPlayer();

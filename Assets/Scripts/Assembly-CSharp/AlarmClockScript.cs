@@ -1,92 +1,54 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class AlarmClockScript : MonoBehaviour
 {
+	public float timeLeft;
+
+	private float lifeSpan;
+
+	private bool rang;
+
 	public BaldiScript baldi;
 
-	public BaldiScript baldiScr2;
+	public AudioClip ring;
 
-	public List<BaldiScript> baldiList;
-
-	[Header("Alarm Settings")]
-	[Tooltip("How long the alarm rings before destroying itself")]
-	public float alarmDuration = 5f;
-
-	[Tooltip("The priority of the alarm sound (higher = more attention)")]
-	public float alarmPriority = 100f;
-
-	[Tooltip("Sound effect to play when alarm goes off")]
-	public AudioClip alarmSound;
-
-	private AudioSource audioSource;
+	public AudioSource audioDevice;
 
 	private void Start()
 	{
-		audioSource = GetComponent<AudioSource>();
-		if (audioSource == null)
-		{
-			audioSource = gameObject.AddComponent<AudioSource>();
-		}
-		if (alarmSound != null)
-		{
-			audioSource.PlayOneShot(alarmSound);
-		}
-		if (baldi != null && (baldiList == null || baldiList.Count == 0))
-		{
-			baldiList = new List<BaldiScript> { baldi };
-		}
-		StartCoroutine(AlarmClockRoutine());
+		timeLeft = 30f;
+		lifeSpan = 35f;
 	}
 
-	private IEnumerator AlarmClockRoutine()
+	private void Update()
 	{
-		Vector3 position = transform.position;
-		if (baldiList != null && baldiList.Count > 0)
+		if (timeLeft >= 0f)
 		{
-			foreach (BaldiScript baldi in baldiList)
-			{
-				if (baldi != null)
-				{
-					baldi.Hear(position, alarmPriority);
-				}
-			}
+			timeLeft -= Time.deltaTime;
+		}
+		else if (!rang)
+		{
+			Alarm();
+		}
+		if (lifeSpan >= 0f)
+		{
+			lifeSpan -= Time.deltaTime;
 		}
 		else
 		{
-			Debug.LogWarning("AlarmClockScript: No Baldis assigned to hear the alarm!");
+			Object.Destroy(gameObject, 0f);
 		}
-		yield return new WaitForSeconds(alarmDuration);
-		Object.Destroy(gameObject);
 	}
 
-	public void AddBaldi(BaldiScript newBaldi)
+	private void Alarm()
 	{
-		if (!(newBaldi == null))
+		rang = true;
+		if (baldi.isActiveAndEnabled)
 		{
-			if (baldiList == null)
-			{
-				baldiList = new List<BaldiScript>();
-			}
-			if (!baldiList.Contains(newBaldi))
-			{
-				baldiList.Add(newBaldi);
-			}
+			baldi.Hear(transform.position, 8f);
 		}
-	}
-
-	public void RemoveBaldi(BaldiScript baldiToRemove)
-	{
-		if (baldiList != null && baldiToRemove != null)
-		{
-			baldiList.Remove(baldiToRemove);
-		}
-	}
-
-	public void TriggerAlarm()
-	{
-		StopAllCoroutines();
-		StartCoroutine(AlarmClockRoutine());
+		audioDevice.clip = ring;
+		audioDevice.loop = false;
+		audioDevice.Play();
 	}
 }

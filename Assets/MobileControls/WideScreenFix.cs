@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,37 +11,25 @@ public static class WideScreenFix
 	{
 		LetTouchesThroughTexts(scene);
 		float aspect = (float)Mathf.Max(Screen.width, Screen.height) / Mathf.Min(Screen.width, Screen.height);
-		if (aspect <= Design + 0.01f)
-		{
-			return;
-		}
 		foreach (GameObject root in scene.GetRootGameObjects())
 		{
-			Canvas canvas = root.GetComponent<Canvas>();
-			CanvasScaler scaler = root.GetComponent<CanvasScaler>();
-			if (canvas == null || scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
+			foreach (RectTransform part in root.GetComponentsInChildren<RectTransform>(true))
 			{
-				continue;
-			}
-			// Kapali ekranlarin olculeri henuz hesaplanmadigi icin yukseklik ayardan bulunur (Expand).
-			Vector2 reference = scaler.referenceResolution;
-			float height = Mathf.Max(reference.y, reference.x / aspect);
-			float extra = height * (aspect - Design);
-			if (scene.name != "MainMenu")
-			{
-				if (root.name == "Hud")
+				// 16:9 arka plan resmi genis telefonda kenarlari bos birakmasin.
+				if (aspect > Design && (part.name == "TitleImage" || part.name == "WOW"))
 				{
-					Shift(root.transform, "RawImage", -extra * 0.5f);
-					Shift(root.transform, "LIVE SLIME REACTION", -extra * 0.5f);
+					part.localScale *= aspect / Design;
 				}
-			}
-			else if (root.name == "MainMenu")
-			{
-				FixTitle(root.transform, extra, height * aspect);
-			}
-			else
-			{
-				Frame(root.transform, height * Design);
+				// Oyunda karsiligi olmayan ayar.
+				if (part.name == "UISizeButton")
+				{
+					part.gameObject.SetActive(false);
+				}
+				// Duraklatma perdesi butun ekrani kaplasin.
+				if (part.name == "BG Blocker")
+				{
+					part.sizeDelta = new Vector2(3000f, 2000f);
+				}
 			}
 		}
 	}
@@ -55,7 +42,19 @@ public static class WideScreenFix
 			foreach (Graphic graphic in root.GetComponentsInChildren<Graphic>(true))
 			{
 				bool isText = graphic is Text || graphic is TMPro.TMP_Text;
-				if (isText && graphic.GetComponentInParent<Selectable>(true) == null)
+				// Oyun ici resimler kontrollerin onunu kapatmasin.
+				Canvas owner = graphic.GetComponentInParent<Canvas>(true);
+				Button above = graphic.GetComponentInParent<Button>(true);
+				bool picture = owner != null && owner.name == "Hud" && above == null;
+				// Mod dugmesinin altinda acilan isim kutusu yandaki dugmenin ustune tasiyor; basisi yutmasin.
+				if (scene.name == "MainMenu" && above != null && graphic.GetComponent<Selectable>() == null && above.targetGraphic != graphic)
+				{
+					picture = true;
+				}
+				// Menudeki karakter resimleri bos birer dugme; yandaki mod dugmesinin ustune tasip basisi yutuyordu.
+				Button button = scene.name == "MainMenu" ? graphic.GetComponent<Button>() : null;
+				bool empty = button != null && button.onClick.GetPersistentEventCount() == 0;
+				if (isText || picture || empty)
 				{
 					graphic.raycastTarget = false;
 				}
@@ -63,65 +62,45 @@ public static class WideScreenFix
 		}
 	}
 
-	// Resimler sola yaslanir, yesil bolum kalan yeri doldurur, yazilar yesilin ortasinda kalir.
-	private static void FixTitle(Transform menu, float extra, float width)
+	// Oyun ekrani: PC'de 16:9'daki boya yakin (1.2 kat) ve dokunmatik dugmelerle cakismayacak yerlesim.
+	public static void FixHud(GameControllerScript game)
 	{
-		foreach (Transform child in menu)
+		if (game.player == null || game.player.hud == null)
 		{
-			if (child.name.StartsWith("TitleImage"))
+			return;
+		}
+		CanvasScaler scaler = game.player.hud.GetComponent<CanvasScaler>();
+		if (scaler == null)
+		{
+			return;
+		}
+		scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+		scaler.referenceResolution = new Vector2(400f * Design, 400f);
+		Transform hud = game.player.hud.transform;
+		Move(hud, "NotebookCount", 25f);
+		// Kosu cubugu joystigin sagina.
+		Move(hud, "StaminaSlider", 142f);
+		// Uzaklik yazilari kos/ayna dugmelerinin altinda kaliyordu; esya adinin altina alinir.
+		foreach (string name in new[] { "DistanceText", "DistanceText1", "DistanceText2", "DistanceText3", "DistanceText4" })
+		{
+			RectTransform text = hud.Find(name) as RectTransform;
+			if (text != null)
 			{
-				Move(child, -extra * 0.5f);
-			}
-			else if (child.name.StartsWith("Giri"))
-			{
-				RectTransform curtain = (RectTransform)child;
-				curtain.sizeDelta = new Vector2(Mathf.Max(curtain.sizeDelta.x, width + 60f), curtain.sizeDelta.y);
+				text.anchorMin = Vector2.one;
+				text.anchorMax = Vector2.one;
+				text.pivot = Vector2.one;
+				text.anchoredPosition = new Vector2(-10f, name == "DistanceText2" ? -170f : -110f);
 			}
 		}
-		Shift(menu, "Menu Text (1)", -extra * 0.5f);
-		Shift(menu, "Menu Button", -extra * 0.5f);
+		Canvas.ForceUpdateCanvases();
 	}
 
-	// Arka plan tum ekranda kalir, geri kalan her sey ortada 16:9 bir cerceveye alinir.
-	private static void Frame(Transform canvas, float width)
+	private static void Move(Transform box, string name, float x)
 	{
-		List<Transform> parts = new List<Transform>();
-		foreach (Transform child in canvas)
+		RectTransform part = box.Find(name) as RectTransform;
+		if (part != null)
 		{
-			if (child is RectTransform && child.name != "Background")
-			{
-				parts.Add(child);
-			}
-		}
-		RectTransform frame = new GameObject("Cerceve", typeof(RectTransform)).GetComponent<RectTransform>();
-		frame.gameObject.layer = canvas.gameObject.layer;
-		frame.SetParent(canvas, false);
-		frame.anchorMin = new Vector2(0.5f, 0f);
-		frame.anchorMax = new Vector2(0.5f, 1f);
-		frame.pivot = new Vector2(0.5f, 0.5f);
-		frame.anchoredPosition = Vector2.zero;
-		frame.sizeDelta = new Vector2(width, 0f);
-		foreach (Transform part in parts)
-		{
-			part.SetParent(frame, false);
-		}
-	}
-
-	private static void Shift(Transform parent, string name, float x)
-	{
-		Transform child = parent.Find(name);
-		if (child != null)
-		{
-			Move(child, x);
-		}
-	}
-
-	private static void Move(Transform child, float x)
-	{
-		RectTransform rect = child as RectTransform;
-		if (rect != null)
-		{
-			rect.anchoredPosition += new Vector2(x, 0f);
+			part.anchoredPosition += new Vector2(x, 0f);
 		}
 	}
 }

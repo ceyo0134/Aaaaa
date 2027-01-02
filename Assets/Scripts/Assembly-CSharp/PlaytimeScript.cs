@@ -3,8 +3,6 @@ using UnityEngine.AI;
 
 public class PlaytimeScript : MonoBehaviour
 {
-	public GameControllerScript gc;
-
 	public bool db;
 
 	public bool playerSeen;
@@ -71,7 +69,7 @@ public class PlaytimeScript : MonoBehaviour
 		else if (animator.GetBool("disappointed"))
 		{
 			playCool = 0f;
-			animator.SetBool("disappointed", value: false);
+			animator.SetBool("disappointed", false);
 		}
 	}
 
@@ -80,7 +78,8 @@ public class PlaytimeScript : MonoBehaviour
 		if (!ps.jumpRope)
 		{
 			Vector3 direction = player.position - transform.position;
-			if (Physics.Raycast(transform.position, direction, out var hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
+			RaycastHit hitInfo;
+			if (Physics.Raycast(transform.position, direction, out hitInfo, float.PositiveInfinity, 769, QueryTriggerInteraction.Ignore) && (hitInfo.transform.tag == "Player") & ((transform.position - player.position).magnitude <= 80f) & (playCool <= 0f))
 			{
 				playerSeen = true;
 				TargetPlayer();
@@ -112,7 +111,7 @@ public class PlaytimeScript : MonoBehaviour
 	{
 		wanderer.GetNewTargetHallway();
 		agent.SetDestination(wanderTarget.position);
-		agent.speed = gc.BasicPlaytimeSpeed;
+		agent.speed = 50f;
 		playerSpotted = false;
 		audVal = Mathf.RoundToInt(Random.Range(0f, 1f));
 		if (!audioDevice.isPlaying)
@@ -124,9 +123,9 @@ public class PlaytimeScript : MonoBehaviour
 
 	private void TargetPlayer()
 	{
-		animator.SetBool("disappointed", value: false);
+		animator.SetBool("disappointed", false);
 		agent.SetDestination(player.position);
-		agent.speed = gc.TargetPlaytimeSpeed;
+		agent.speed = 35f;
 		coolDown = 0.2f;
 		if (!playerSpotted)
 		{
@@ -137,7 +136,7 @@ public class PlaytimeScript : MonoBehaviour
 
 	public void Disappoint()
 	{
-		animator.SetBool("disappointed", value: true);
+		animator.SetBool("disappointed", true);
 		audioDevice.Stop();
 		audioDevice.PlayOneShot(aud_Sad);
 	}
